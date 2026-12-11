@@ -29,8 +29,8 @@ UA = ("Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36")
 NOW = datetime.now(timezone.utc).replace(microsecond=0)
 TODAY = NOW.date().isoformat()
-MAX_DETAIL_FETCHES = 50          # per run, for new listings / photo galleries
-MAX_DETAIL_PER_SOURCE = 14
+MAX_DETAIL_FETCHES = 90          # per run, for new listings / photo galleries
+MAX_DETAIL_PER_SOURCE = 20
 GALLERY_SIZE = 5
 GALLERY_RETRY_DAYS = 14
 ECB_URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
@@ -617,9 +617,15 @@ def page_images(root, base, skip):
                 for k in ("data-srcset", "srcset", "data-lazy-srcset"):
                     if n.a(k):
                         out.append(best_from_srcset(n.a(k)))
-                for k in ("data-src", "data-lazy-src", "data-original", "data-full", "data-large", "data-bg", "src"):
+                for k in ("data-opt-src", "data-src-img", "data-src", "data-lazy-src", "data-original", "data-full", "data-large", "data-bg", "src"):
                     if n.a(k):
                         out.append(n.a(k))
+        else:
+            # gallery items often keep the picture in a data attribute (data-src, data-thumb, data-src-img, ...)
+            for k in ("data-src", "data-src-img", "data-full", "data-large", "data-image", "data-zoom-image", "data-thumb", "data-opt-src"):
+                v = n.a(k)
+                if v and re.search(r"\.(jpe?g|png|webp|avif)(\?|$)", v, re.I):
+                    out.append(v)
         if n.tag == "a" and re.search(r"\.(jpe?g|png|webp)(\?|$)", n.a("href"), re.I):
             out.append(n.a("href"))
         m = re.search(r"url\(['\"]?([^'\")]+)", n.a("style"))
@@ -705,7 +711,11 @@ def detail_info(url):
     out["plot"] = pl
     out["status"] = "x" if re.search(r"\b(sold|verkocht|te huur|for rent)\b", out["title"] or "", re.I) else "a"
     og = urljoin(url, out["photo"]) if out.get("photo") else None
-    out["gallery"] = pick_gallery(page_images(main, url, noise), url, og, GALLERY_SIZE + 3)
+    gal = pick_gallery(page_images(main, url, noise), url, og, GALLERY_SIZE + 6)
+    if len(gal) < 3 and main is not root:      # some themes put the gallery outside <main>
+        light = lambda n: re.search(r"related|similar|footer|navbar|menu|sidebar|widget|cookie|recent", n.a("class") + " " + n.a("id"), re.I)
+        gal = pick_gallery(page_images(root, url, light), url, og, GALLERY_SIZE + 6)
+    out["gallery"] = gal
     return out
 
 # --------------------------------------------------------------------------- dates from photo paths
@@ -722,6 +732,26 @@ def ulid_date(photo):
 def upload_date(photo):
     m = re.search(r"/(20\d\d)/(\d\d)/(\d\d)/", photo or "")
     return "-".join(m.groups()) if m else None
+
+def clean_galleries(listings):
+    """Drop pictures that belong to other listings (\"similar homes\" strips) or appear on many pages (banners)."""
+    from collections import Counter
+    mains = Counter(img_key(x["photo"]) for x in listings if x.get("photo"))
+    shared = Counter(k for x in listings for k in {img_key(u) for u in (x.get("photos") or [])[1:]})
+    for x in listings:
+        ph = x.get("photos") or []
+        if not ph:
+            continue
+        own = img_key(x.get("photo") or ph[0])
+        keep, seen = [], set()
+        for i, u in enumerate(ph):
+            k = img_key(u)
+            if k in seen:
+                continue
+            if i == 0 or k == own or (shared[k] < 2 and mains[k] == 0):
+                keep.append(u)
+                seen.add(k)
+        x["photos"] = keep[:GALLERY_SIZE]
 
 # --------------------------------------------------------------------------- diagnostics
 def debug_pages(path):
@@ -841,7 +871,7 @@ def run(only=None, dry=False, verbose=False):
         if d is None:
             return
         x["gal"] = TODAY
-        g = pick_gallery(d.get("gallery") or [], x["url"], x.get("photo") or None)
+        g = pick_gallery(d.get("gallery") or [], x["url"], x.get("photo") or None, GALLERY_SIZE + 6)
         if g:
             x["photos"] = g
             if not x.get("photo"):
@@ -1010,6 +1040,7 @@ def run(only=None, dry=False, verbose=False):
             status[code] = dict(status.get(code, {}), name=cfg["name"], ok=False, checked=NOW.isoformat().replace("+00:00", "Z"),
                                 msg=f"updater error ({type(e).__name__}); kept previous listings")
 
+    clean_galleries(old)
     write_news(news, cuts, fx)
     db["listings"] = sorted(old, key=lambda x: (list(SOURCES).index(x["src"]) if x["src"] in SOURCES else 99,
                                                   x.get("price") or 10**12, x["url"]))
