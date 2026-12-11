@@ -711,10 +711,10 @@ def detail_info(url):
     out["plot"] = pl
     out["status"] = "x" if re.search(r"\b(sold|verkocht|te huur|for rent)\b", out["title"] or "", re.I) else "a"
     og = urljoin(url, out["photo"]) if out.get("photo") else None
-    gal = pick_gallery(page_images(main, url, noise), url, og, GALLERY_SIZE + 6)
+    gal = pick_gallery(page_images(main, url, noise), url, og, 24)
     if len(gal) < 3 and main is not root:      # some themes put the gallery outside <main>
-        light = lambda n: re.search(r"related|similar|footer|navbar|menu|sidebar|widget|cookie|recent", n.a("class") + " " + n.a("id"), re.I)
-        gal = pick_gallery(page_images(root, url, light), url, og, GALLERY_SIZE + 6)
+        light = lambda n: re.search(r"related|similar|footer|navbar|menu|sidebar|cookie|recent", n.a("class") + " " + n.a("id"), re.I)
+        gal = pick_gallery(page_images(root, url, light), url, og, 24)
     out["gallery"] = gal
     return out
 
@@ -734,10 +734,18 @@ def upload_date(photo):
     return "-".join(m.groups()) if m else None
 
 def clean_galleries(listings):
-    """Drop pictures that belong to other listings (\"similar homes\" strips) or appear on many pages (banners)."""
-    from collections import Counter
-    mains = Counter(img_key(x["photo"]) for x in listings if x.get("photo"))
-    shared = Counter(k for x in listings for k in {img_key(u) for u in (x.get("photos") or [])[1:]})
+    """Drop pictures that belong to other listings ("similar homes" strips) or that appear on many pages (banners).
+    A picture found on exactly two listing pages stays with the page where it comes first (its own gallery
+    is near the top; the other page shows it lower down as a related home)."""
+    from collections import defaultdict
+    mains = defaultdict(set)
+    for x in listings:
+        if x.get("photo"):
+            mains[img_key(x["photo"])].add(id(x))
+    where = defaultdict(list)            # key -> [(position, listing id)]
+    for x in listings:
+        for i, u in enumerate(x.get("photos") or []):
+            where[img_key(u)].append((i, id(x)))
     for x in listings:
         ph = x.get("photos") or []
         if not ph:
@@ -748,7 +756,15 @@ def clean_galleries(listings):
             k = img_key(u)
             if k in seen:
                 continue
-            if i == 0 or k == own or (shared[k] < 2 and mains[k] == 0):
+            others = {lid for _, lid in where[k] if lid != id(x)}
+            ok = i == 0 or k == own
+            if not ok and not (mains[k] - {id(x)}):
+                if not others:
+                    ok = True
+                elif len(others) == 1:
+                    other_pos = min(p for p, lid in where[k] if lid != id(x))
+                    ok = i < other_pos
+            if ok:
                 keep.append(u)
                 seen.add(k)
         x["photos"] = keep[:GALLERY_SIZE]
@@ -781,6 +797,10 @@ def debug_pages(path):
             if e.tag in ("img", "a", "div", "li") and re.search(r"gallery|slide|carousel|swiper|lightbox|fancybox|photo|image", e.a("class"), re.I):
                 classes[(e.tag, e.a("class")[:60])] += 1
         print("   gallery-like elements:", classes.most_common(12))
+        try:
+            print("   gallery found:", [g[-70:] for g in detail_info(url)["gallery"]])
+        except Exception as e:
+            print("   detail_info failed:", e)
         for k in ("data-images", "data-gallery", "data-photos"):
             for e in elems(root):
                 if e.a(k):
@@ -871,7 +891,7 @@ def run(only=None, dry=False, verbose=False):
         if d is None:
             return
         x["gal"] = TODAY
-        g = pick_gallery(d.get("gallery") or [], x["url"], x.get("photo") or None, GALLERY_SIZE + 6)
+        g = pick_gallery(d.get("gallery") or [], x["url"], x.get("photo") or None, 24)
         if g:
             x["photos"] = g
             if not x.get("photo"):
