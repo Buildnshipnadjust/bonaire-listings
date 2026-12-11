@@ -25,6 +25,35 @@ def diagnose(code):
         f.close()
 
 
+def links(urls):
+    """Print the links on a page after JavaScript has run (to find listing and page-number URLs)."""
+    import html as H, re
+    from urllib.parse import urljoin
+    from .core.dom import parse_html, elems, text
+    f = Fetcher(verbose=True)
+    try:
+        for url in urls:
+            try:
+                page = f.render(url)
+            except Exception as e:
+                print(f"== {url}: {type(e).__name__}: {e}")
+                continue
+            root = parse_html(page)
+            seen = []
+            for e in elems(root):
+                if e.tag == "a" and e.a("href"):
+                    u = urljoin(url, H.unescape(e.a("href")))
+                    if u not in seen:
+                        seen.append(u)
+                        print(f"   {u}  [{text(e)[:50]}]")
+            title = re.search(r"<title>(.*?)</title>", page, re.S | re.I)
+            print(f"== {url}: {len(seen)} links, {len(page)} bytes, title: {title.group(1).strip()[:80] if title else '-'}")
+            for m in sorted(set(re.findall(r'(?:href|data-href|data-url|to)="([^"]*(?:page|pagina|offset|start)[^"]*)"', page)))[:20]:
+                print("   paging?", m)
+    finally:
+        f.close()
+
+
 def main():
     ap = argparse.ArgumentParser(prog="python -m scraper")
     ap.add_argument("--only", help="comma-separated agency codes, e.g. SB,RM")
@@ -34,7 +63,11 @@ def main():
     ap.add_argument("--site", default=os.path.join(HERE, "index.html"), help="index.html to refresh ('' to skip)")
     ap.add_argument("--fixtures", help="folder with index.json mapping URLs to saved pages (tests)")
     ap.add_argument("--diagnose", help="comma-separated agency codes: print what the list pages look like, change nothing")
+    ap.add_argument("--links", help="comma-separated URLs: print the links on each page (rendered), change nothing")
     a = ap.parse_args()
+    if a.links:
+        links([u.strip() for u in a.links.split(",") if u.strip()])
+        return
     if a.diagnose:
         for code in a.diagnose.split(","):
             diagnose(code.strip())

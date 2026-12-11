@@ -9,6 +9,10 @@ on:
         description: "Only test how agency pages are read, change nothing (e.g. RM,CH,RX or ALL)"
         required: false
         default: ""
+      links:
+        description: "Only list the links on these pages, change nothing (comma-separated URLs)"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths:
@@ -48,12 +52,16 @@ jobs:
           if [ "$codes" = "ALL" ]; then codes="SB,RM,HT,BR,QV,LX,RX,CH"; fi
           python -m scraper --diagnose "$codes"
 
+      - name: List links on pages (no changes)
+        if: github.event_name == 'workflow_dispatch' && inputs.links != ''
+        run: python -m scraper --links "${{ inputs.links }}"
+
       - name: Read the agency websites
-        if: github.event_name != 'workflow_dispatch' || inputs.diagnose == ''
+        if: github.event_name != 'workflow_dispatch' || (inputs.diagnose == '' && inputs.links == '')
         run: python -m scraper --verbose
 
       - name: Save listings.json and the website
-        if: github.event_name != 'workflow_dispatch' || inputs.diagnose == ''
+        if: github.event_name != 'workflow_dispatch' || (inputs.diagnose == '' && inputs.links == '')
         run: |
           git config user.name "listings-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
