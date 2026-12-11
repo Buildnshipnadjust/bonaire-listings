@@ -716,11 +716,11 @@ def detail_info(url):
     out["plot"] = pl
     out["status"] = "x" if re.search(r"\b(sold|verkocht|te huur|for rent)\b", out["title"] or "", re.I) else "a"
     og = urljoin(url, out["photo"]) if out.get("photo") else None
-    gal = pick_gallery(page_images(main, url, noise), url, og, 24)
-    if len(gal) < 3 and main is not root:      # some themes put the gallery outside <main>
+    cands = page_images(main, url, noise)
+    if main is not root:      # some themes put the gallery, or its phone-sized copies, outside <main>
         light = lambda n: n.tag not in ("html", "body") and NOISE_RE.search(n.a("class") + " " + n.a("id"))
-        gal = pick_gallery(page_images(root, url, light), url, og, 24)
-    out["gallery"] = gal
+        cands += page_images(root, url, light)
+    out["gallery"] = pick_gallery(cands, url, og, 24)
     return out
 
 # --------------------------------------------------------------------------- dates from photo paths
