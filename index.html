@@ -690,6 +690,10 @@ a{color:inherit}
 .band{padding:clamp(18px,3vw,40px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header.band{padding-bottom:12px}
+.hwrap{position:relative}.hwrap h1{padding-right:104px}
+.lang{position:absolute;top:2px;right:0;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.lang button{min-width:44px;min-height:40px;padding:0 10px;border:0;background:transparent;color:var(--mut);font:600 14px Outfit,system-ui,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--card)}
 h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
 .meta{color:var(--mut);margin:0;font-size:15px}
 /* update status */
@@ -870,7 +874,8 @@ h2{font-size:24px;margin:0;line-height:1.2}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
+<header class="band"><div class="wrap hwrap">
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="nl" aria-pressed="false">NL</button></div>
   <h1>Bonaire property for sale</h1>
   <p class="meta" id="meta"></p>
   <section class="upd" id="upd" data-s="idle" aria-live="polite">
@@ -1151,9 +1156,38 @@ const KIND={h:"House / villa",a:"Apartment",l:"Land",c:"Commercial / multi-unit"
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let FX=1.0864; const DAY=864e5, H6=6*3600e3;
-const num=s=>+String(s).replace(/,/g,"");
+const num=s=>+String(s).replace(/,/g,"");   /* sizes in listings.json use 1,234 */
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},
   set(k,v){try{localStorage.setItem(k,v);return localStorage.getItem(k)===v}catch(e){return false}}};
+
+/* language: ?lang= in the link, else the saved choice, else the phone's language */
+const NL={"Bonaire property for sale": "Vastgoed te koop op Bonaire", "Bonaire Property Map": "Bonaire vastgoedkaart", "Language": "Taal", "Loading…": "Laden…", "Check now": "Nu controleren", "Settings": "Instellingen", "Automatic updates": "Automatische updates", "New listings come from the GitHub repository Buildnshipnadjust/bonaire-listings, which reads the agency websites every 6 hours. Only change this if you made your own copy (fork) of it.": "Nieuwe woningen komen uit de GitHub-repository Buildnshipnadjust/bonaire-listings, die de websites van de makelaars elke 6 uur uitleest. Wijzig dit alleen als je er een eigen kopie (fork) van hebt gemaakt.", "GitHub username": "GitHub-gebruikersnaam", "Repository name": "Naam van de repository", "Advanced: use a different data link": "Geavanceerd: een andere datalink gebruiken", "Link to listings.json": "Link naar listings.json", "Save and check now": "Opslaan en nu controleren", "Close": "Sluiten", "Settings are kept by this browser. If it forgets them each time, download your own copy: it has your username and the newest listings built in.": "Deze browser onthoudt je instellingen. Vergeet hij ze telkens, download dan je eigen kopie: daarin zitten je gebruikersnaam en de nieuwste woningen.", "Download my copy": "Mijn kopie downloaden", "Homes": "Woningen", "Can I afford it?": "Kan ik het betalen?", "Costs & loan": "Kosten & lening", "Banks": "Banken", "Co-investors": "Mede-investeerders", "Pinch to zoom · tap a circle": "Knijp om te zoomen · tik op een cirkel", "See listings": "Bekijk woningen", "Clear": "Wissen", "Your budget": "Je budget", "Any price": "Elke prijs", "All types": "Alle types", "Houses & villas": "Huizen & villa's", "Apartments": "Appartementen", "Land": "Grond", "Commercial": "Commercieel", "Bedrooms": "Slaapkamers", "Any": "Maakt niet uit", "Agency": "Makelaar", "All agencies": "Alle makelaars", "Search": "Zoeken", "Also show listings under offer or coming soon": "Toon ook woningen onder bod of binnenkort te koop", "Loading listings…": "Woningen laden…", "Reset": "Filters wissen", "Price: low to high": "Prijs: laag naar hoog", "Price: high to low": "Prijs: hoog naar laag", "Newest first": "Nieuwste eerst", "Oldest first": "Oudste eerst", "Price per m²: lowest": "Prijs per m²: laagste eerst", "Largest living area": "Grootste woonoppervlakte", "Largest plot": "Grootste perceel", "Most bedrooms": "Meeste slaapkamers", "Neighbourhood A–Z": "Buurt A–Z", "Show more": "Meer tonen", "About this data": "Over deze gegevens", "Set your filters and tap Search. Tap a listing to open the agency's own page in a new tab, with all photos and the current price. Photos load straight from the agency websites, so they need an internet connection; if a picture is missing, the listing page has it.": "Stel je filters in en tik op Zoeken. Tik op een woning om de pagina van de makelaar in een nieuw tabblad te openen, met alle foto's en de actuele prijs. Foto's komen rechtstreeks van de websites van de makelaars en hebben dus een internetverbinding nodig; ontbreekt er een foto, dan staat die op de pagina van de woning.", "Updates.": "Updates.", "With automatic updates set up, a small program on your free GitHub page reads the agency websites every 6 hours. This page fetches the result each time you open it, and again every 6 hours while it stays open. Without it, you see the built-in list. Status per agency is shown below.": "Met automatische updates leest een klein programma op je gratis GitHub-pagina de websites van de makelaars elke 6 uur. Deze pagina haalt het resultaat op telkens je ze opent, en opnieuw elke 6 uur zolang ze openstaat. Zonder updates zie je de ingebouwde lijst. De status per makelaar staat hieronder.", "The map": "De kaart", "shows satellite imagery from Esri. Circles mark the neighbourhood, not the exact plot; use the Google Earth or Maps button on a listing for its street.": "toont satellietbeelden van Esri. Cirkels duiden de buurt aan, niet het exacte perceel; gebruik de knop Google Earth of Maps bij een woning om de straat te zien.", "Listing dates": "Datums", "come from what each agency shows or reveals through its photo and record dates; 7th Heaven's are estimates (≈). “Listed before” means the home was already online by then. Homes found by the updater get the date it first saw them. A few homes are listed by two agencies and appear twice. Prices stay in the agency's own currency; the smaller amount next to it is the conversion.": "komen uit wat elke makelaar toont of prijsgeeft via de datums van foto's en gegevens; die van 7th Heaven zijn schattingen (≈). “Online vóór” betekent dat de woning toen al online stond. Woningen die de updater vindt, krijgen de datum waarop hij ze voor het eerst zag. Een paar woningen staan bij twee makelaars en verschijnen twee keer. Prijzen blijven in de munt van de makelaar; het kleinere bedrag ernaast is de omrekening.", "Buying costs and loan calculator": "Aankoopkosten en leningcalculator", "What a home on Bonaire costs on top of the price, and what a loan would cost per month. Tap “Costs” on a listing to fill in its price. These are estimates; the notary and your bank give the exact amounts.": "Wat een woning op Bonaire kost bovenop de prijs, en wat een lening per maand kost. Tik op “Kosten” bij een woning om de prijs in te vullen. Dit zijn schattingen; de notaris en je bank geven de exacte bedragen.", "Purchase price (US$)": "Aankoopprijs (US$)", "The home will be": "De woning wordt", "Our main home (living on Bonaire)": "Ons hoofdverblijf (we wonen op Bonaire)", "A second / holiday home": "Een tweede verblijf / vakantiewoning", "Own money (% of price)": "Eigen inbreng (% van de prijs)", "Fill in a percentage here…": "Vul hier een percentage in…", "…or own money as an amount (€)": "…of je eigen inbreng als bedrag (€)", "The other field follows automatically.": "Het andere veld past zich automatisch aan.", "Interest rate (% per year)": "Rentevoet (% per jaar)", "Loan term (years)": "Looptijd (jaren)", "Change the cost assumptions": "Kostenaannames aanpassen", "Transfer tax (%)": "Overdrachtsbelasting (%)", "Notary (% of price)": "Notaris (% van de prijs)", "Land registry & searches (US$, estimate)": "Kadaster & opzoekingen (US$, schatting)", "Mortgage deed & bank fees (% of loan, estimate)": "Hypotheekakte & bankkosten (% van de lening, schatting)", "Yearly tax, main home (% of value)": "Jaarlijkse belasting, hoofdverblijf (% van de waarde)", "Yearly tax, second home (% of value)": "Jaarlijkse belasting, tweede verblijf (% van de waarde)", "Transfer tax, notary and yearly tax rates are those Sunbelt Realty prints on its listing sheets (": "De tarieven voor overdrachtsbelasting, notaris en jaarlijkse belasting zijn die van de verkoopfiches van Sunbelt Realty (", "example": "voorbeeld", "). Land registry, search and mortgage-deed amounts are estimates. Interest: Bonaire banks have charged around 6.5–8% and often ask buyers who live abroad for 30–40% own money; a loan from your own bank at home may be cheaper. Homes on long-lease land also pay a yearly ground rent (canon), and apartments in a complex usually a monthly owners' association fee; both are on the listing. Not financial or legal advice.": "). De bedragen voor kadaster, opzoekingen en hypotheekakte zijn schattingen. Rente: banken op Bonaire rekenden ongeveer 6,5–8% en vragen kopers die in het buitenland wonen vaak 30–40% eigen inbreng; een lening bij je eigen bank thuis kan goedkoper zijn. Woningen op erfpachtgrond betalen ook een jaarlijkse canon, en appartementen in een complex meestal een maandelijkse bijdrage aan de vereniging van eigenaars; beide staan in de advertentie. Geen financieel of juridisch advies.", "Fill in your own numbers in euros. The calculator works out how much you could borrow and the highest asking price you could pay on Bonaire. It shows that price and the total with all buying costs and taxes. Your numbers stay on this device.": "Vul je eigen bedragen in euro in. De calculator berekent hoeveel je zou kunnen lenen en welke vraagprijs je op Bonaire maximaal kunt betalen. Je ziet die prijs en het totaal met alle aankoopkosten en belastingen. Je cijfers blijven op dit toestel.", "Savings you have (€)": "Je spaargeld (€)", "Savings to keep as a safety buffer (€)": "Spaargeld dat je als buffer houdt (€)", "Money you don't want to spend on the house.": "Geld dat je niet aan de woning wilt besteden.", "Net income per month, household (€)": "Netto-inkomen per maand, gezin (€)", "What arrives in your account each month, both partners together.": "Wat er elke maand op je rekening komt, beide partners samen.", "Monthly living costs, without loans (€)": "Maandelijkse levenskosten, zonder leningen (€)", "Food, energy, insurance, car, rent if you rent, and so on.": "Eten, energie, verzekeringen, auto, huur als je huurt, enzovoort.", "Loan payments you already make (€ per month)": "Afbetalingen die je al hebt (€ per maand)", "Mortgage on your Belgian home, car loan, credit cards.": "Woonkrediet op je Belgische woning, autolening, kredietkaarten.", "Rental income from the Bonaire home (€ per month)": "Huurinkomsten uit de woning op Bonaire (€ per maand)", "Optional. Enter a careful amount; banks often count only part of it.": "Optioneel. Vul een voorzichtig bedrag in; banken tellen vaak maar een deel mee.", "How you would borrow": "Hoe je zou lenen", "Bonaire bank, mortgage on the Bonaire home": "Bank op Bonaire, hypotheek op de woning op Bonaire", "Belgian bank, extra mortgage on your Belgian home": "Belgische bank, extra hypotheek op je Belgische woning", "No loan, savings only": "Geen lening, alleen spaargeld", "Most of your net income for all loan payments (%)": "Maximaal deel van je netto-inkomen voor alle afbetalingen (%)", "Bank lends at most (% of the price)": "Bank leent maximaal (% van de prijs)", "Bonaire banks ask non-residents for 30–40% own money.": "Banken op Bonaire vragen niet-inwoners 30–40% eigen inbreng.", "Equity in your Belgian home (€)": "Overwaarde van je Belgische woning (€)", "Its value minus what you still owe. Belgian banks usually lend no more than the part you've already repaid.": "De waarde min wat je nog moet afbetalen. Belgische banken lenen meestal niet meer dan het deel dat je al hebt afbetaald.", "The Bonaire home will be": "De woning op Bonaire wordt", "Our main home": "Ons hoofdverblijf", "Yearly upkeep and insurance (% of price)": "Jaarlijks onderhoud en verzekering (% van de prijs)", "Estimate; the yearly tax is added on top.": "Schatting; de jaarlijkse belasting komt erbovenop.", "Buying costs use the assumptions on the Costs & loan tab (5% transfer tax, about 1.5% notary, land registry, mortgage deed). Starting values: Bonaire banks lend up to about 30% of income for 10–30 years and ask non-residents for 30–40% own money; Belgian mortgage rates were 3.53–4.69% in August 2026; the Belgian National Bank treats loans that take more than 50% of income as risky. These are estimates, not a loan offer and not financial advice; a bank decides with your full file. Euros are converted at the rate shown at the bottom of the Homes tab.": "De aankoopkosten gebruiken de aannames van het tabblad Kosten & lening (5% overdrachtsbelasting, ongeveer 1,5% notaris, kadaster, hypotheekakte). Startwaarden: banken op Bonaire lenen tot ongeveer 30% van het inkomen voor 10–30 jaar en vragen niet-inwoners 30–40% eigen inbreng; Belgische hypotheekrentes lagen in augustus 2026 tussen 3,53% en 4,69%; de Nationale Bank van België beschouwt leningen die meer dan 50% van het inkomen opslorpen als risicovol. Dit zijn schattingen, geen leningsofferte en geen financieel advies; een bank beslist op basis van je volledige dossier. Euro's worden omgerekend aan de koers onderaan het tabblad Woningen.", "Sources:": "Bronnen:", "HomeFinance – mortgage on Bonaire": "HomeFinance – hypotheek op Bonaire", "hypotheek.winkel – second home abroad": "hypotheek.winkel – tweede verblijf in het buitenland", "Bouwinfo – Belgian mortgage rates, Oct 2026": "Bouwinfo – Belgische hypotheekrentes, okt 2026", "Belgian Chamber – NBB lending limits": "Kamer – kredietgrenzen van de NBB", "Banks that can finance a Bonaire home": "Banken die een woning op Bonaire kunnen financieren", "From Belgium there are two realistic loan routes: an extra mortgage on your Belgian home, or a mortgage from a bank on Bonaire. Dutch banks generally don't finance homes abroad.": "Vanuit België zijn er twee realistische manieren om te lenen: een extra hypotheek op je Belgische woning, of een hypotheek bij een bank op Bonaire. Nederlandse banken financieren meestal geen woningen in het buitenland.", "Route": "Route", "Own money": "Eigen inbreng", "Interest": "Rente", "Good to know": "Goed om te weten", "Belgian bank": "Belgische bank", ": extra mortgage on your Belgian home": ": extra hypotheek op je Belgische woning", "Depends on the equity in your Belgian home": "Hangt af van de overwaarde van je Belgische woning", "Belgian home loans: 3.53–4.69% (Aug 2026)": "Belgische woonkredieten: 3,53–4,69% (aug 2026)", "A Belgian bank won't take the Bonaire home as security, so it takes a second mortgage on your Belgian home, usually up to what you've already repaid.": "Een Belgische bank aanvaardt de woning op Bonaire niet als waarborg en neemt dus een tweede hypotheek op je Belgische woning, meestal tot het bedrag dat je al hebt afbetaald.", "Bonaire bank": "Bank op Bonaire", ": mortgage on the Bonaire home": ": hypotheek op de woning op Bonaire", "30–40% of the price for non-residents": "30–40% van de prijs voor niet-inwoners", "Higher than in Belgium; ask each bank for a quote": "Hoger dan in België; vraag elke bank een offerte", "Loans of 10–30 years, payments up to about 30% of income; banks have limited the term to around age 65.": "Leningen van 10–30 jaar, afbetalingen tot ongeveer 30% van het inkomen; banken beperken de looptijd tot ongeveer 65 jaar oud.", ": business loan funded by private investors": ": zakelijke lening, gefinancierd door particuliere investeerders", "Depends on the property": "Hangt af van het pand", "Ask for a quote": "Vraag een offerte", "Only for business or rental property, from €50,000. Active on Bonaire, Curaçao and in Belgium.": "Alleen voor zakelijk of verhuurd vastgoed, vanaf €50.000. Actief op Bonaire, Curaçao en in België.", "Savings only": "Alleen spaargeld", "None": "Geen", "Fastest; no bank conditions.": "Het snelst; geen voorwaarden van een bank.", "On Bonaire": "Op Bonaire", "Part of the Maduro & Curiel's Bank group from Curaçao; on Bonaire since 1962. It is the only bank that offers the Bonaire mortgage guarantee (HGB): loans for the full price on homes up to $305,000, but only for people who live and work on Bonaire on a permanent contract.": "Onderdeel van de Maduro & Curiel's Bank-groep uit Curaçao; sinds 1962 op Bonaire. Het is de enige bank met de Hypotheekgarantie Bonaire (HGB): leningen voor de volledige prijs op woningen tot $305.000, maar alleen voor wie op Bonaire woont en werkt met een vast contract.", "Email": "E-mail", "Offers mortgages besides everyday banking; offices on Curaçao, Bonaire and St. Maarten.": "Biedt naast gewone bankdiensten ook hypotheken aan; kantoren op Curaçao, Bonaire en Sint Maarten.", "Main branch on Kaya Grandi; loans and everyday banking.": "Hoofdkantoor aan de Kaya Grandi; leningen en gewone bankdiensten.", "Offers home mortgages on Bonaire. Its mortgage checklist asks for ID, proof of income, three months of bank statements, existing debts and proof of the down payment.": "Biedt woninghypotheken aan op Bonaire. De checklist vraagt een identiteitsbewijs, inkomensbewijs, rekeninguittreksels van drie maanden, bestaande schulden en een bewijs van de eigen inbreng.", "Deposits at the Bonaire offices of these four banks are covered by the deposit guarantee for the Caribbean Netherlands.": "Tegoeden bij de kantoren op Bonaire van deze vier banken vallen onder de depositogarantie voor Caribisch Nederland.", "In Belgium": "In België", "Belgian banks": "Belgische banken", "Your own bank first": "Eerst je eigen bank", "Ask for an extra mortgage loan on your Belgian home to buy a second home abroad. The bank that holds your current mortgage can usually do this most easily. Compare at least two banks.": "Vraag een extra hypothecaire lening op je Belgische woning om een tweede verblijf in het buitenland te kopen. De bank waar je huidige lening loopt, kan dat meestal het makkelijkst. Vergelijk minstens twee banken.", "Broker": "Kredietmakelaar", "Belgian mortgage broker that explains and arranges financing for a second home abroad. If you borrow in Belgium, the money goes to a Belgian notary, who transfers it to the notary abroad.": "Belgische kredietmakelaar die financiering voor een tweede verblijf in het buitenland uitlegt en regelt. Leen je in België, dan gaat het geld naar een Belgische notaris, die het overmaakt aan de notaris in het buitenland.", "Second home abroad": "Tweede verblijf in het buitenland", "Business loan": "Zakelijke lening", "Dutch lender whose business mortgages are funded by private investors. Started financing on Bonaire and Curaçao around 2022 and later added Belgium. Loans from €50,000 for business or rental property, not for a private holiday home.": "Nederlandse kredietverstrekker waarvan de zakelijke hypotheken gefinancierd worden door particuliere investeerders. Begon rond 2022 met financieringen op Bonaire en Curaçao en voegde later België toe. Leningen vanaf €50.000 voor zakelijk of verhuurd vastgoed, niet voor een privé-vakantiewoning.", "Ask every lender": "Vraag elke kredietverstrekker", "How much will you lend, as a share of the price and of our income?": "Hoeveel leent u, als deel van de prijs en van ons inkomen?", "What is the interest rate, and for how long is it fixed? Can it go up?": "Wat is de rentevoet, en hoe lang ligt die vast? Kan ze stijgen?", "What are the one-off costs: valuation, arrangement fee, mortgage deed?": "Wat zijn de eenmalige kosten: schatting, dossierkosten, hypotheekakte?", "Can we repay early, and what does that cost?": "Kunnen we vervroegd terugbetalen, en wat kost dat?", "Do you count rental income? If so, how much of it?": "Telt u huurinkomsten mee? Zo ja, welk deel?", "Which documents do you need, and in which language?": "Welke documenten heeft u nodig, en in welke taal?", "Sunbelt – mortgage guarantee": "Sunbelt – hypotheekgarantie", "Rijksdienst CN – HGB up to $305,000": "Rijksdienst CN – HGB tot $305.000", "DNB – banks in the Caribbean Netherlands": "DNB – banken in Caribisch Nederland", "RBC mortgage checklist": "RBC-hypotheekchecklist", "Knab – loans abroad": "Knab – lenen in het buitenland", "Bouwinfo – Belgian rates": "Bouwinfo – Belgische rentes", ". Not financial advice.": ". Geen financieel advies.", "Buying with co-investors": "Kopen met mede-investeerders", "There is no marketplace that matches co-investors for Bonaire homes. These are the routes that exist, with what each takes.": "Er bestaat geen platform dat mede-investeerders voor woningen op Bonaire samenbrengt. Dit zijn de mogelijkheden die er wel zijn, en wat elk ervan vraagt.", "Most common": "Meest gebruikelijk", "Buy together with family or friends": "Samen kopen met familie of vrienden", "Each person owns a share of the home. The Bonaire notary records the shares in the deed. Agree in writing beforehand:": "Iedereen bezit een deel van de woning. De notaris op Bonaire legt de delen vast in de akte. Spreek vooraf schriftelijk af:", "who pays what, now and every year": "wie wat betaalt, nu en elk jaar", "who uses the home when": "wie de woning wanneer gebruikt", "how someone can sell their share, and at what price": "hoe iemand zijn deel kan verkopen, en tegen welke prijs", "what happens if someone dies or can't pay": "wat er gebeurt als iemand overlijdt of niet meer kan betalen", "Notaris.be guide for co-owners": "Gids van Notaris.be voor mede-eigenaars", "Platforms": "Platformen", "Co-ownership companies": "Bedrijven voor mede-eigendom", "These sell shares in managed holiday homes. None offers Bonaire today, but they show how co-ownership can work:": "Deze verkopen aandelen in beheerde vakantiewoningen. Geen enkel biedt vandaag Bonaire aan, maar ze tonen hoe mede-eigendom kan werken:", ": co-owned luxury homes, with Caribbean listings in Anguilla, the Bahamas, the British Virgin Islands, Cayman and St Barts": ": luxewoningen in mede-eigendom, met aanbod in de Caraïben op Anguilla, de Bahama's, de Britse Maagdeneilanden, de Kaaimaneilanden en Saint-Barthélemy", ": 21 families jointly own 5 holiday homes in Europe": ": 21 gezinnen bezitten samen 5 vakantiewoningen in Europa", ": co-ownership of holiday homes, matching owners with different holiday times": ": mede-eigendom van vakantiewoningen, met eigenaars die op verschillende momenten op vakantie gaan", "Private lenders": "Particuliere kredietgevers", "Mogelijk: investors who lend": "Mogelijk: investeerders die uitlenen", "Private investors fund business mortgages, secured by a first mortgage on the property. It's active on Bonaire and Curaçao. Borrowers get loans from €50,000 for business or rental property; investors put in from €25,000.": "Particuliere investeerders financieren zakelijke hypotheken, met een eerste hypotheek op het pand als zekerheid. Actief op Bonaire en Curaçao. Leners krijgen leningen vanaf €50.000 voor zakelijk of verhuurd vastgoed; investeerders stappen in vanaf €25.000.", "Let guests co-pay": "Laat gasten meebetalen", "Rental programmes": "Verhuurprogramma's", "In some resorts the resort runs the holiday rental for owners, and you can still book your own weeks. Resort Bonaire works this way. Rental managers such as Sunwise do the same for houses. The rent helps pay the loan.": "In sommige resorts regelt het resort de vakantieverhuur voor de eigenaars, en kun je nog steeds je eigen weken boeken. Resort Bonaire werkt zo. Verhuurbeheerders zoals Sunwise doen hetzelfde voor huizen. De huur helpt de lening af te betalen.", "Resort Bonaire listings": "Woningen in Resort Bonaire", "Meet people": "Mensen ontmoeten", "Second Home fair": "Second Home-beurs", "A fair for people buying holiday homes abroad. Sunbelt Realty exhibits at these dates:": "Een beurs voor wie een vakantiewoning in het buitenland wil kopen. Sunbelt Realty staat er op deze data:", "23–24 January 2027, MECC Maastricht": "23–24 januari 2027, MECC Maastricht", "12–14 March 2027, Jaarbeurs Utrecht": "12–14 maart 2027, Jaarbeurs Utrecht", "1–3 October 2027, Brabanthallen Den Bosch": "1–3 oktober 2027, Brabanthallen Den Bosch", "Fair details": "Info over de beurs", "For projects only": "Alleen voor projecten", "Belgian crowdfunding platforms": "Belgische crowdfundingplatformen", "Look&Fin and BeeBonds are FSMA-licensed and fund property projects of professionals with a track record, not private home purchases. They only fit if you'd build or renovate as a business.": "Look&Fin en BeeBonds hebben een FSMA-vergunning en financieren vastgoedprojecten van professionals met ervaring, geen aankopen van particuliere woningen. Ze passen alleen als je als onderneming zou bouwen of renoveren.", "FSMA register": "FSMA-register", "Wikifin on crowdfunding": "Wikifin over crowdfunding", "Before you sign with anyone": "Voor je met iemand tekent", "Put the deal in writing with a notary, including how to step out.": "Leg de afspraken schriftelijk vast bij een notaris, ook hoe iemand kan uitstappen.", "Check that platforms and lenders are registered (FSMA in Belgium, AFM or DNB in the Netherlands).": "Controleer of platformen en kredietgevers geregistreerd zijn (FSMA in België, AFM of DNB in Nederland).", "Ask a tax adviser about declaring a foreign home in Belgium.": "Vraag een belastingadviseur hoe je een buitenlandse woning in België aangeeft.", "Never pay money to people you only know online.": "Betaal nooit geld aan mensen die je alleen online kent.", "Pacaso press release": "Persbericht van Pacaso", "Banken.nl – Mogelijk on Bonaire": "Banken.nl – Mogelijk op Bonaire", "Sunbelt – Resort Bonaire rental": "Sunbelt – verhuur in Resort Bonaire", "Second Home – fair dates": "Second Home – beursdata", ". Not financial or legal advice.": ". Geen financieel of juridisch advies.", "Update settings": "Instellingen voor updates", "e.g. jef-bonaire": "bv. jef-bonaire", "Sections": "Onderdelen", "Satellite map of Bonaire with listings per neighbourhood": "Satellietkaart van Bonaire met woningen per buurt", "Budget": "Budget", "Budget presets": "Snelle budgetkeuzes", "Property type": "Type woning", "Street, resort, area": "Straat, resort, buurt", "Sort listings": "Woningen sorteren", "Listings": "Woningen", "e.g. 150,000": "bv. 150.000", "just now": "zonet", "{n} min ago": "{n} min geleden", "{n} h ago": "{n} u geleden", "{n} days ago": "{n} dagen geleden", "earlier": "eerder", "House / villa": "Huis / villa", "Apartment": "Appartement", "Commercial / multi-unit": "Commercieel / meerdere units", "Kralendijk centre": "Kralendijk centrum", "Kralendijk south (boulevard)": "Kralendijk zuid (boulevard)", "Area not stated": "Buurt niet vermeld", "Lux Realty Bonaire (on Second Home)": "Lux Realty Bonaire (via Second Home)", "Private seller (on Second Home)": "Particuliere verkoper (via Second Home)", "Listed before {m}": "Online vóór {m}", "Listed ≈ {m}": "Online sinds ≈ {m}", "Added {d}": "Toegevoegd op {d}", "Listed {m}": "Online sinds {m}", "Up to {v}": "Tot {v}", "{n} of {t} listings": "{n} van {t} woningen", " (+{n} price on request)": " (+{n} prijs op aanvraag)", "1 listing": "1 woning", "{n} listings": "{n} woningen", "Filters changed — tap Search to update the list and map.": "Filters gewijzigd — tik op Zoeken om de lijst en de kaart bij te werken.", "Photos on the agency's page": "Foto's op de pagina van de makelaar", "{n} bedroom": "{n} slaapkamer", "{n} bedrooms": "{n} slaapkamers", "Price on request": "Prijs op aanvraag", "All listings on one map: {u}": "Alle woningen op één kaart: {u}", "Under offer": "Onder bod", "Coming soon": "Binnenkort", "New for you": "Nieuw voor jou", "New": "Nieuw", "Price cut": "Prijsverlaging", "was {p}": "voorheen {p}", "{n} bd": "{n} slpk", "{n} ba": "{n} badk", "checked {d}": "gecontroleerd op {d}", "Open {t} on {s} in a new tab": "Open {t} bij {s} in een nieuw tabblad", "Previous photo": "Vorige foto", "Next photo": "Volgende foto", "Share {t} on WhatsApp": "Deel {t} via WhatsApp", "Costs": "Kosten", "Show on the island map": "Toon op de eilandkaart", "plot": "perceel", " · new for you": " · nieuw voor jou", "Nothing matches. Try a higher budget or switch on listings under offer.": "Niets gevonden. Probeer een hoger budget of zet woningen onder bod aan.", "Show {n} more": "Toon {n} meer", "Map could not load": "De kaart kon niet laden", "Island": "Eiland", "Show the whole island": "Toon het hele eiland", "Names": "Namen", "Show or hide road and place names": "Toon of verberg straat- en plaatsnamen", "Open this view in Google Earth": "Open dit beeld in Google Earth", "{s} doesn't allow automatic updates. Its {n} listings here are as checked on {d}.": "{s} staat automatische updates niet toe. De {n} woningen hier zijn zoals gecontroleerd op {d}.", "{s} couldn't be read for a while. Its {n} listings here are as checked on {d}.": "{s} kon een tijd niet gelezen worden. De {n} woningen hier zijn zoals gecontroleerd op {d}.", "See all current {s} listings on their website →": "Bekijk alle actuele woningen van {s} op hun website →", "Showing the built-in list, checked {d}. Automatic updates aren't set up yet — see Settings.": "Je ziet de ingebouwde lijst, gecontroleerd op {d}. Automatische updates zijn nog niet ingesteld — zie Instellingen.", "Checking for new listings…": "Zoeken naar nieuwe woningen…", "Couldn't get new listings ({e}). Showing the list from {t}.": "Kon geen nieuwe woningen ophalen ({e}). Je ziet de lijst van {t}.", "Listings last updated {t}. The updater on GitHub seems to have paused — see Settings.": "Woningen laatst bijgewerkt {t}. De updater op GitHub lijkt stil te liggen — zie Instellingen.", "Listings updated {t} · checks again every 6 hours": "Woningen bijgewerkt {t} · controleert opnieuw elke 6 uur", "Set up updates": "Updates instellen", "1 listing is new since your last visit, marked “New for you”.": "1 woning is nieuw sinds je vorige bezoek, gemarkeerd met “Nieuw voor jou”.", "{n} listings are new since your last visit, marked “New for you”.": "{n} woningen zijn nieuw sinds je vorige bezoek, gemarkeerd met “Nieuw voor jou”.", "Show all listings": "Toon alle woningen", "Show only these": "Toon alleen deze", "{n} listings from {a} agencies ({f} for sale, {o} under offer or coming soon).": "{n} woningen van {a} makelaars ({f} te koop, {o} onder bod of binnenkort te koop).", "Doesn't allow automatic updates": "Staat automatische updates niet toe", "Couldn't be read lately": "Kon de laatste tijd niet gelezen worden", " — listings as of {d}": " — woningen van {d}", "read {t} (last try failed, retrying)": "gelezen {t} (laatste poging mislukt, probeert opnieuw)", "checked {t}": "gecontroleerd {t}", "Euros.": "Euro's.", "Converted at the European Central Bank rate of {d}: €1 = ${r}. It updates with the listings.": "Omgerekend aan de koers van de Europese Centrale Bank van {d}: €1 = ${r}. Die wordt samen met de woningen bijgewerkt.", "Converted at the European Central Bank rate: €1 = ${r}. It updates with the listings.": "Omgerekend aan de koers van de Europese Centrale Bank: €1 = ${r}. Die wordt samen met de woningen bijgewerkt.", "file not found — check the username and repository name": "bestand niet gevonden — controleer de gebruikersnaam en de naam van de repository", "server said {s}": "server antwoordde {s}", "that link isn't a listings file": "die link is geen woningenbestand", "no connection to GitHub": "geen verbinding met GitHub", "Fill in your GitHub username first.": "Vul eerst je GitHub-gebruikersnaam in.", "Saved. Checking for new listings…": "Opgeslagen. Zoeken naar nieuwe woningen…", "Saved for now, but this browser can't keep settings for a downloaded file. Tap “Download my copy” below and use that file from now on.": "Voorlopig opgeslagen, maar deze browser kan geen instellingen bewaren voor een gedownload bestand. Tik hieronder op “Mijn kopie downloaden” en gebruik voortaan dat bestand.", "Saved, but: {e}.": "Opgeslagen, maar: {e}.", "Saved. Listings are up to date.": "Opgeslagen. De woningen zijn up-to-date.", "Sorry, this copy can't be rebuilt here.": "Sorry, deze kopie kan hier niet opnieuw gemaakt worden.", "Downloaded “bonaire-property.html”. Open that file from now on (Chrome menu ⋮ → Downloads).": "“bonaire-property.html” is gedownload. Open voortaan dat bestand (Chrome-menu ⋮ → Downloads).", "Costs for {t}": "Kosten voor {t}", "That's more than the price; counted as 100%.": "Dat is meer dan de prijs; geteld als 100%.", "≈ {u}, {p}% of the price.": "≈ {u}, {p}% van de prijs.", "≈ {u} in dollars.": "≈ {u} in dollar.", "Fill in a price.": "Vul een prijs in.", "One-off buying costs": "Eenmalige aankoopkosten", "Transfer tax": "Overdrachtsbelasting", "{p}% of the price": "{p}% van de prijs", "Notary": "Notaris", "≈ {p}% of the price": "≈ {p}% van de prijs", "Land registry &amp; searches": "Kadaster &amp; opzoekingen", "estimate": "schatting", "Mortgage deed &amp; bank fees": "Hypotheekakte &amp; bankkosten", "estimate, only with a loan": "schatting, alleen met een lening", "Total on top of the price": "Totaal bovenop de prijs", "That is {p}% of the price.": "Dat is {p}% van de prijs.", "Your money and the loan": "Je eigen geld en de lening", "Own money for the home": "Eigen inbreng voor de woning", "Plus buying costs": "Plus aankoopkosten", "Cash you need": "Geld dat je nodig hebt", "Loan": "Lening", "no loan": "geen lening", "Total interest": "Totale rente", "over {y} years at {r}%": "over {y} jaar aan {r}%", "Monthly loan payment": "Maandelijkse afbetaling", "≈ {e} a month, fixed (annuity)": "≈ {e} per maand, vast (annuïteit)", "Yearly costs": "Jaarlijkse kosten", "Ground tax (main home)": "Grondbelasting (hoofdverblijf)", "Property tax (second home)": "Vastgoedbelasting (tweede verblijf)", "{p}% of the value": "{p}% van de waarde", "Per month": "Per maand", "Loan + tax per month": "Lening + belasting per maand", "Plus insurance, water and power, and where it applies, ground rent for long-lease land and owners' association fees.": "Plus verzekering, water en elektriciteit, en waar van toepassing de canon voor erfpachtgrond en de bijdrage aan de vereniging van eigenaars.", "You pay everything from savings, so your usable savings are the limit.": "Je betaalt alles met spaargeld, dus je bruikbare spaargeld is de grens.", "All your usable savings go in, and the loan is limited by {w}.": "Al je bruikbare spaargeld gaat erin, en de lening wordt beperkt door {w}.", "the bank's maximum of {p}% of the price": "het maximum van de bank: {p}% van de prijs", "the equity in your Belgian home": "de overwaarde van je Belgische woning", "the income rule: {p}% of net income for all loan payments": "de inkomensregel: {p}% van het netto-inkomen voor alle afbetalingen", "what's left each month after living costs and the home's tax and upkeep": "wat er elke maand overblijft na levenskosten en de belasting en het onderhoud van de woning", "Not enough room yet": "Nog niet genoeg ruimte", "With these numbers there is no money left for a home after the buffer and monthly costs. Try more savings, a lower buffer or lower costs.": "Met deze cijfers blijft er na de buffer en de maandelijkse kosten geen geld over voor een woning. Probeer meer spaargeld, een kleinere buffer of lagere kosten.", "What you can spend": "Wat je kunt besteden", "Highest asking price you can pay (buying costs and taxes come on top)": "Hoogste vraagprijs die je kunt betalen (aankoopkosten en belastingen komen erbovenop)", "savings only": "alleen spaargeld", "Your own money for the home": "Je eigen inbreng voor de woning", "Buying costs and taxes": "Aankoopkosten en belastingen", "transfer tax, notary, registry": "overdrachtsbelasting, notaris, kadaster", ", mortgage deed": ", hypotheekakte", "Total with all costs and taxes": "Totaal met alle kosten en belastingen", "Show homes up to {p}": "Toon woningen tot {p}", "Every month after buying": "Elke maand na de aankoop", "Net income": "Netto-inkomen", "Rental income": "Huurinkomsten", "Living costs": "Levenskosten", "Loans you already pay": "Leningen die je al afbetaalt", "New loan payment": "Nieuwe afbetaling", "{r}% over {y} years": "{r}% over {y} jaar", "Bonaire home: tax and upkeep": "Woning op Bonaire: belasting en onderhoud", "Left each month": "Elke maand over", "All loan payments together take {p}% of your net income.": "Alle afbetalingen samen nemen {p}% van je netto-inkomen in beslag.", "What limits you": "Wat je beperkt", "Most you could borrow on your income: {a}. Usable savings after your buffer: {b}.": "Maximaal te lenen op basis van je inkomen: {a}. Bruikbaar spaargeld na je buffer: {b}.", "Usable savings after your buffer: {b}.": "Bruikbaar spaargeld na je buffer: {b}.", "Change the interest rate, term or own-money share to see what moves the result most.": "Verander de rente, de looptijd of je eigen inbreng om te zien wat het resultaat het meest beïnvloedt.", "New build": "Nieuwbouw", "Short-term rental allowed": "Kortetermijnverhuur toegestaan", "Oceanfront": "Aan zee", "Vacation apartments": "Vakantieappartementen", "Waterfront": "Aan het water", "Borders a green zone": "Grenst aan een groene zone", "Sea views": "Zeezicht", "Townhouse": "Rijwoning", "Penthouse": "Penthouse", "Three units": "Drie units", "Commercial units, price from": "Commerciële units, prijs vanaf", "New listing": "Nieuw in verkoop", "No obligation to build": "Geen bouwverplichting", "Private porch, shared pool": "Eigen veranda, gedeeld zwembad", "Building permit requested": "Bouwvergunning aangevraagd", "Private veranda": "Eigen veranda", "Walk to the beach": "Op wandelafstand van het strand", "House plans approved": "Bouwplannen goedgekeurd", "Vacation apartment": "Vakantieappartement", "Large terrace": "Groot terras", "Panoramic sea view": "Panoramisch zeezicht", "Pool and marina view": "Zwembad en zicht op de jachthaven", "On the boulevard": "Aan de boulevard", "Five workspaces": "Vijf werkruimtes", "Guest suite": "Gastensuite", "Two separate levels": "Twee aparte verdiepingen", "Rooftop terrace": "Dakterras", "Off-grid power, price reduced": "Eigen stroomvoorziening, prijs verlaagd", "New build, semi-detached": "Nieuwbouw, halfopen", "Tropical garden": "Tropische tuin", "Shared pool": "Gedeeld zwembad", "Two terraces": "Twee terrassen", "Renovated": "Gerenoveerd", "New build, freehold": "Nieuwbouw, eigen grond", "New build, enclosed garden": "Nieuwbouw, omheinde tuin", "Sea view from roof terrace": "Zeezicht vanaf het dakterras", "Three apartments": "Drie appartementen", "Private pool": "Eigen zwembad", "New build, pool": "Nieuwbouw, zwembad", "Pool, rooftop terrace": "Zwembad, dakterras", "Direct sea access": "Directe toegang tot de zee", "Overlooks Klein Bonaire": "Kijkt uit op Klein Bonaire", "Commercial space, sea view": "Commerciële ruimte, zeezicht", "View over Klein Bonaire": "Zicht op Klein Bonaire", "Ground-floor seafront": "Gelijkvloers aan zee", "Separate guest apartment": "Apart gastenappartement", "Pool, 150 m from the beach": "Zwembad, 150 m van het strand", "110 m from the beach": "110 m van het strand", "30 m private shoreline": "30 m eigen kustlijn", "Private beach, infinity pool": "Eigen strand, infinity pool", "Ocean view": "Zeezicht", "Ocean view, furnished": "Zeezicht, gemeubeld", "Studio": "Studio", "Two separate units": "Twee aparte units", "Ground floor": "Gelijkvloers", "Gated resort": "Afgesloten resort", "About 10 acres buildable": "Ongeveer 10 acres (4 ha) bebouwbaar", "Large lot": "Groot perceel", "Multi-unit, rental income": "Meerdere units, huurinkomsten", "Estate": "Landgoed", "Mixed-use development land": "Ontwikkelingsgrond voor gemengd gebruik", "Off-grid, gated": "Eigen stroomvoorziening, afgesloten", "Approved building permit": "Goedgekeurde bouwvergunning", "Lot with permit": "Perceel met vergunning", "Finca Verde, opposite Bona Bista": "Finca Verde, tegenover Bona Bista", "Boulevard, facing the sea": "Boulevard, met zicht op zee", "5.3 hectare plot": "Perceel van 5,3 hectare", "Bolivia, 11.6 hectares": "Bolivia, 11,6 hectare", "Six-unit apartment complex": "Appartementencomplex met zes units", "17 rooms": "17 kamers", "Two units": "Twee units", "Duplex": "Duplex", "Bolivia estate": "Landgoed in Bolivia", "New construction, call for price": "Nieuwbouw, prijs op aanvraag", "Call for price": "Prijs op aanvraag", "Kaya Andromeda 11, furnished": "Kaya Andromeda 11, gemeubeld", "Highest point of Crown West": "Hoogste punt van Crown West", "Oceanfront building plot": "Bouwgrond aan zee", "Pool, sea view": "Zwembad, zeezicht", "Seafront building plot": "Bouwgrond aan zee", "Oceanfront, Crown Keys": "Aan zee, Crown Keys", "Oceanfront, price on request": "Aan zee, prijs op aanvraag", "New build, ready 2027": "Nieuwbouw, klaar in 2027", "Near the sea, freehold": "Dicht bij zee, eigen grond", "Sold by the owner, corner lot": "Verkocht door de eigenaar, hoekperceel", "Bahia, boat and dock included; posted Jan 2026": "Bahia, boot en steiger inbegrepen; geplaatst in jan 2026", "Rancho San Miquel": "Rancho San Miquel"};
+const LANGS=["en","nl"];
+let LANG=(()=>{let q="";try{q=new URLSearchParams(location.search).get("lang")||"";}catch(e){}
+  if(LANGS.includes(q))return q;const sv=store.get("bq-lang");if(LANGS.includes(sv))return sv;
+  return /^nl\b/i.test(navigator.language||"")?"nl":"en";})();
+const MISS=new Set();window.__i18nMissing=()=>[...MISS];
+const T=(s,v)=>{let r=s;if(LANG==="nl"){if(NL[s]!=null)r=NL[s];else MISS.add(s);}
+  return v?r.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m):r;};
+const PL=(n,one,many,v)=>T(n===1?one:many,Object.assign({n},v||{}));
+const LOC=()=>LANG==="nl"?"nl-BE":"en-US";
+const fmtN=v=>Math.round(v).toLocaleString(LOC());
+const dec=(v,d)=>Number(v).toLocaleString(LOC(),{minimumFractionDigits:d,maximumFractionDigits:d});
+const decN=v=>Number(v).toLocaleString(LOC(),{maximumFractionDigits:3});
+/* static text of the page, kept in English so it can be switched back */
+const TXN=[],TXA=[],nrm=t=>t.replace(/\s+/g," ").trim();
+{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const pn=n.parentNode;
+    return pn&&!/^(SCRIPT|STYLE|NOSCRIPT)$/.test(pn.nodeName)&&/[A-Za-z]{2}/.test(n.nodeValue)?1:2;}});
+  let n;while((n=w.nextNode()))TXN.push([n,n.nodeValue]);
+  for(const el of document.body.querySelectorAll("[placeholder],[aria-label],[title],[data-l]"))
+    for(const a of ["placeholder","aria-label","title","data-l"])if(el.hasAttribute(a))TXA.push([el,a,el.getAttribute(a)]);}
+const applyStatic=()=>{
+  for(const [n,en] of TXN){const k=nrm(en);if(!k)continue;
+    n.nodeValue=LANG==="en"?en:en.match(/^\s*/)[0]+T(k)+en.match(/\s*$/)[0];}
+  for(const [el,a,en] of TXA)el.setAttribute(a,LANG==="en"?en:T(nrm(en)));
+  document.documentElement.lang=LANG;document.title=T("Bonaire Property Map");
+  for(const b of document.querySelectorAll(".lang button"))b.setAttribute("aria-pressed",String(b.dataset.lang===LANG));};
+applyStatic();
 const SNAP=(()=>{try{return JSON.parse($("snap").textContent)}catch(e){return{listings:[],sources:{},updated:""}}})();
 const okDb=d=>d&&Array.isArray(d.listings)&&d.listings.length>0;
 let DB=SNAP;
@@ -1172,14 +1206,19 @@ const dataUrl=()=>{const u=(CFG.user||"").trim()||CFG0.user||"",r=(CFG.repo||"")
   return "";};
 const PREV=store.get("bq-visit");   /* newest data seen on the previous visit */
 
-const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const mlabel=dt=>{const d=new Date(dt+"T12:00:00Z");return MON[d.getUTCMonth()]+" "+d.getUTCFullYear();};
-const dlabel=dt=>{const d=new Date(dt+"T12:00:00Z");return d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear();};
-const money=(v,c)=>(c||"$")+Math.round(v).toLocaleString("en-US");
+const MONS={en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],nl:["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"]};
+const MON=()=>MONS[LANG];
+const mlabel=dt=>{const d=new Date(dt+"T12:00:00Z");return MON()[d.getUTCMonth()]+" "+d.getUTCFullYear();};
+const dlabel=dt=>{const d=new Date(dt+"T12:00:00Z");return d.getUTCDate()+" "+MON()[d.getUTCMonth()]+" "+d.getUTCFullYear();};
+const money=(v,c)=>(c||"$")+fmtN(v);
 const toEur=usd=>{const e=usd/FX,st=e>=1e4?100:e>=1e3?10:1;return Math.round(e/st)*st;};
 const other=x=>x.c==="€"?"≈ "+money(Math.round(x.p*FX/100)*100,"$"):"≈ "+money(toEur(x.p),"€");
-const short=v=>v>=1e6?"$"+(v/1e6).toFixed(v>=1e7?0:2).replace(/\.?0+$/,"")+"M":"$"+Math.round(v/1e3)+"k";
-const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?"just now":m<60?m+" min ago":m<36*60?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago";};
+const short=v=>v>=1e6?"$"+decN(+(v/1e6).toFixed(v>=1e7?0:2))+"M":"$"+Math.round(v/1e3)+"k";
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?T("just now"):m<60?T("{n} min ago",{n:m}):m<36*60?T("{n} h ago",{n:Math.round(m/60)}):T("{n} days ago",{n:Math.round(m/1440)});};
+const an=k=>T(AREAS[k][0]);                  /* neighbourhood name in the chosen language */
+const sn=k=>T(SRC[k][0]);                    /* agency name */
+const kn=k=>T(KIND[k]);
+const szT=s=>LANG==="en"?s:s.replace(/\bplot\b/g,T("plot")).replace(/(\d),(?=\d{3}\b)/g,"$1.").replace(/(\d)\.(\d)(?= acres)/g,"$1,$2");
 
 let LS=[];
 const toItem=(r,i)=>{
@@ -1197,7 +1236,7 @@ const toItem=(r,i)=>{
     bd:r.beds||0,ba:r.baths||0,sz,im:/^https:\/\//.test(r.photo||"")?r.photo:"",url:/^https:\/\//.test(r.url||"")?r.url:"#",
     usd,liv,plot,ppm:usd&&liv?usd/liv:null,dt,dq,dn,hid:r.hid||0,seen:r.seen||"",
     was:typeof r.was==="number"?r.was:null,chg:r.chg||""};};
-const listed=x=>!x.dt?"":x.dq==="b"?"Listed before "+mlabel(x.dt):x.dq==="e"?"Listed ≈ "+mlabel(x.dt):x.dq==="f"?"Added "+dlabel(x.dt):"Listed "+mlabel(x.dt);
+const listed=x=>!x.dt?"":x.dq==="b"?T("Listed before {m}",{m:mlabel(x.dt)}):x.dq==="e"?T("Listed ≈ {m}",{m:mlabel(x.dt)}):x.dq==="f"?T("Added {d}",{d:dlabel(x.dt)}):T("Listed {m}",{m:mlabel(x.dt)});
 const isNew=x=>x.dt&&x.dq!=="b"&&(Date.now()-Date.parse(x.dt+"T12:00:00Z"))<31*DAY;
 const forYou=x=>!!(PREV&&x.seen&&x.seen>PREV);
 const isCut=x=>x.was!=null&&x.p!=null&&x.p<x.was&&x.chg&&(Date.now()-Date.parse(x.chg+"T12:00:00Z"))<90*DAY;
@@ -1220,82 +1259,83 @@ let F=pick(S);
 const dirty=()=>FK.some(k=>String(F[k])!==String(S[k]));
 let shown=30;
 
-$("presets").innerHTML=PRESETS.map(v=>'<button type="button" data-v="'+v+'" aria-pressed="false">'+(v?"Up to "+short(v):"Any price")+'</button>').join("");
-const fillAgencies=()=>{const cur=F.agency;$("agency").innerHTML='<option value="">All agencies</option>'+
-  Object.keys(SRC).filter(k=>LS.some(x=>x.s===k)).map(k=>'<option value="'+esc(k)+'">'+esc(SRC[k][0])+'</option>').join("");
+const fillPresets=()=>{$("presets").innerHTML=PRESETS.map(v=>'<button type="button" data-v="'+v+'" aria-pressed="'+(+v===F.max)+'">'+(v?T("Up to {v}",{v:short(v)}):T("Any price"))+'</button>').join("");};
+fillPresets();
+const fillAgencies=()=>{const cur=F.agency;$("agency").innerHTML='<option value="">'+T("All agencies")+'</option>'+
+  Object.keys(SRC).filter(k=>LS.some(x=>x.s===k)).map(k=>'<option value="'+esc(k)+'">'+esc(sn(k))+'</option>').join("");
   $("agency").value=cur;if($("agency").value!==cur){F.agency="";S.agency="";}};
 const syncUI=()=>{$("q").value=F.q;$("beds").value=F.beds;$("agency").value=F.agency;$("sort").value=S.sort;$("pend").checked=F.pend;
   $("budget").value=v2s(F.max);
   for(const b of $("kinds").children)b.setAttribute("aria-pressed",String(b.dataset.k===F.k));};
 const matchBase=(x,st)=>{const q=st.q.trim().toLowerCase(),bd=+st.beds;
   return (st.pend||x.st==="a")&&(!st.k||x.k===st.k)&&(!st.agency||x.s===st.agency)&&(!bd||(x.bd||0)>=bd)
-    &&(!q||(x.t+" "+x.n+" "+AREAS[x.a][0]+" "+SRC[x.s][0]).toLowerCase().includes(q));};
+    &&(!q||(x.t+" "+x.n+" "+(x.n?T(x.n):"")+" "+AREAS[x.a][0]+" "+an(x.a)+" "+SRC[x.s][0]).toLowerCase().includes(q));};
 const inBudget=(x,st)=>!st.max||(x.usd!=null&&x.usd<=st.max);
 const preview=()=>{const base=LS.filter(x=>matchBase(x,F)),n=base.filter(x=>inBudget(x,F)).length;
-  $("bval").innerHTML=F.max?"Up to "+money(F.max)+"<small>≈ "+money(toEur(F.max),"€")+"</small>":"Any price";
+  $("bval").innerHTML=F.max?T("Up to {v}",{v:money(F.max)})+"<small>≈ "+money(toEur(F.max),"€")+"</small>":T("Any price");
   const noPrice=F.max?base.filter(x=>x.usd==null).length:0;
-  $("bcount").textContent=n+" of "+base.length+" listings"+(noPrice?" (+"+noPrice+" price on request)":"");
+  $("bcount").textContent=T("{n} of {t} listings",{n,t:base.length})+(noPrice?T(" (+{n} price on request)",{n:noPrice}):"");
   for(const b of $("presets").children)b.setAttribute("aria-pressed",String(+b.dataset.v===F.max));
-  $("go").innerHTML="Search <small>· "+n+(n===1?" listing":" listings")+"</small>";
-  const d=dirty();$("go").classList.toggle("dirty",d);$("pendnote").textContent=d?"Filters changed — tap Search to update the list and map.":"";};
+  $("go").innerHTML=T("Search")+" <small>· "+PL(n,"1 listing","{n} listings")+"</small>";
+  const d=dirty();$("go").classList.toggle("dirty",d);$("pendnote").textContent=d?T("Filters changed — tap Search to update the list and map."):"";};
 const smooth=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
 const apply=()=>{Object.assign(S,F);shown=30;render();preview();$("results").scrollIntoView({behavior:smooth(),block:"start"});};
 const last=(v,asc)=>v==null?Infinity:(asc?v:-v);
 const SORT={pa:(a,b)=>last(a.usd,1)-last(b.usd,1),pd:(a,b)=>last(a.usd,0)-last(b.usd,0),
   new:(a,b)=>last(a.dn,0)-last(b.dn,0)||(b.hid-a.hid),old:(a,b)=>last(a.dn,1)-last(b.dn,1)||(a.hid-b.hid),
   ppm:(a,b)=>last(a.ppm,1)-last(b.ppm,1),liv:(a,b)=>last(a.liv,0)-last(b.liv,0),plot:(a,b)=>last(a.plot,0)-last(b.plot,0),
-  bd:(a,b)=>(b.bd||0)-(a.bd||0)||last(a.usd,1)-last(b.usd,1),ar:(a,b)=>AREAS[a.a][0].localeCompare(AREAS[b.a][0])||last(a.usd,1)-last(b.usd,1)};
+  bd:(a,b)=>(b.bd||0)-(a.bd||0)||last(a.usd,1)-last(b.usd,1),ar:(a,b)=>an(a.a).localeCompare(an(b.a),LOC())||last(a.usd,1)-last(b.usd,1)};
 
 const ARROW='<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const HOUSE='<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 const PIN='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>';
-const NOPH=HOUSE+"<span>Photos on the agency's page</span>";
+const NOPH=()=>HOUSE+"<span>"+T("Photos on the agency's page")+"</span>";
 const CHAT='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 const siteUrl=()=>{if(/\.github\.io$/i.test(location.hostname))return location.origin+location.pathname;
-  const u=(CFG.user||"").trim();return u?"https://"+u.toLowerCase()+".github.io/"+((CFG.repo||"bonaire-listings").trim())+"/":"";};
-const waLink=x=>{const kindBits=[KIND[x.k],x.bd?x.bd+(x.bd===1?" bedroom":" bedrooms"):"",x.sz].filter(Boolean).join(" · ");
-  const pr=x.p==null?"Price on request":money(x.p,x.c)+" ("+other(x)+")";
-  const site=siteUrl();
-  const msg="Bonaire: "+x.t+"\n"+pr+"\n"+AREAS[x.a][0]+(kindBits?" · "+kindBits:"")+"\n"+x.url+(site?"\n\nAll listings on one map: "+site:"");
+  const u=(CFG.user||"").trim()||CFG0.user||"";return u?"https://"+u.toLowerCase()+".github.io/"+((CFG.repo||"bonaire-listings").trim())+"/":"";};
+const waLink=x=>{const kindBits=[kn(x.k),x.bd?PL(x.bd,"{n} bedroom","{n} bedrooms"):"",szT(x.sz)].filter(Boolean).join(" · ");
+  const pr=x.p==null?T("Price on request"):money(x.p,x.c)+" ("+other(x)+")";
+  const site=siteUrl()+(siteUrl()&&LANG==="nl"?"?lang=nl":"");
+  const msg="Bonaire: "+x.t+"\n"+pr+"\n"+an(x.a)+(kindBits?" · "+kindBits:"")+"\n"+x.url+(siteUrl()?"\n\n"+T("All listings on one map: {u}",{u:site}):"");
   return "https://wa.me/?text="+encodeURIComponent(msg);};
-const areaShort=a=>AREAS[a][0].split(/ \(| &|,/)[0];
-const place=x=>x.a==="unk"?x.t+", Bonaire":x.t+", "+areaShort(x.a)+", Bonaire";
+const areaShort=a=>an(a).split(/ \(| &|,/)[0];
+const place=x=>x.a==="unk"?x.t+", Bonaire":x.t+", "+AREAS[x.a][0].split(/ \(| &|,/)[0]+", Bonaire";
 const gEarthQ=x=>"https://earth.google.com/web/search/"+encodeURIComponent(place(x));
 const gMaps=x=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(place(x));
 const gEarthAt=(la,lo,dist)=>"https://earth.google.com/web/@"+la.toFixed(5)+","+lo.toFixed(5)+",10a,"+Math.round(dist)+"d,35y,0h,0t,0r";
 const card=x=>{
-  const b=(x.st==="p"?'<span class="badge b-p">Under offer</span>':x.st==="s"?'<span class="badge b-s">Coming soon</span>':"")+
-    (forYou(x)?'<span class="badge b-y">New for you</span>':isNew(x)?'<span class="badge b-n">New</span>':"")+
-    (isCut(x)?'<span class="badge b-n">Price cut</span>':"");
-  const price=x.p==null?"Price on request":money(x.p,x.c)+'<span class="eur">'+other(x)+'</span>';
-  const sub=[isCut(x)?"was <s>"+money(x.was,x.c)+"</s>":"",x.ppm?money(x.ppm)+"/m²":""].filter(Boolean).join(" · ");
-  const spec=[x.bd?x.bd+" bd":"",x.ba?x.ba+" ba":"",x.sz].filter(Boolean).join(" · ");
-  const meta=[listed(x),SRC[x.s][0],stale(x.s)?"checked "+fmtDate(lastOk(x.s)):""].filter(Boolean).join(" · ");
+  const b=(x.st==="p"?'<span class="badge b-p">'+T("Under offer")+'</span>':x.st==="s"?'<span class="badge b-s">'+T("Coming soon")+'</span>':"")+
+    (forYou(x)?'<span class="badge b-y">'+T("New for you")+'</span>':isNew(x)?'<span class="badge b-n">'+T("New")+'</span>':"")+
+    (isCut(x)?'<span class="badge b-n">'+T("Price cut")+'</span>':"");
+  const price=x.p==null?T("Price on request"):money(x.p,x.c)+'<span class="eur">'+other(x)+'</span>';
+  const sub=[isCut(x)?T("was {p}",{p:"<s>"+money(x.was,x.c)+"</s>"}):"",x.ppm?money(x.ppm)+"/m²":""].filter(Boolean).join(" · ");
+  const spec=[x.bd?T("{n} bd",{n:x.bd}):"",x.ba?T("{n} ba",{n:x.ba}):"",szT(x.sz)].filter(Boolean).join(" · ");
+  const meta=[listed(x),sn(x.s),stale(x.s)?T("checked {d}",{d:fmtDate(lastOk(x.s))}):""].filter(Boolean).join(" · ");
   const img=(u,i)=>'<img src="'+esc(u)+'" alt="'+(i?"":esc(x.t))+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
-  const ph=!x.ims.length?'<div class="ph none">'+NOPH+'</div>':x.ims.length===1?'<div class="ph">'+img(x.ims[0],0)+'</div>':
+  const ph=!x.ims.length?'<div class="ph none">'+NOPH()+'</div>':x.ims.length===1?'<div class="ph">'+img(x.ims[0],0)+'</div>':
     '<div class="ph multi"><div class="strip">'+x.ims.map((u,i)=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener" tabindex="-1">'+img(u,i)+'</a>').join("")+'</div>'+
-    '<span class="pcount">1/'+x.ims.length+'</span><button type="button" class="pnav prev" aria-label="Previous photo">‹</button><button type="button" class="pnav next" aria-label="Next photo">›</button></div>';
-  return '<article class="card"><a class="cover" href="'+esc(x.url)+'" target="_blank" rel="noopener" aria-label="'+esc("Open "+x.t+" on "+SRC[x.s][0]+" in a new tab")+'"></a>'+ph+
-   '<div class="cb"><div class="top"><span>'+esc(AREAS[x.a][0])+'</span><span class="badges">'+b+'</span></div>'+
-   '<h3>'+esc(x.t)+ARROW+'</h3><p class="note">'+esc([KIND[x.k],x.n].filter(Boolean).join(" · "))+'</p>'+
+    '<span class="pcount">1/'+x.ims.length+'</span><button type="button" class="pnav prev" aria-label="'+T("Previous photo")+'">‹</button><button type="button" class="pnav next" aria-label="'+T("Next photo")+'">›</button></div>';
+  return '<article class="card"><a class="cover" href="'+esc(x.url)+'" target="_blank" rel="noopener" aria-label="'+esc(T("Open {t} on {s} in a new tab",{t:x.t,s:sn(x.s)}))+'"></a>'+ph+
+   '<div class="cb"><div class="top"><span>'+esc(an(x.a))+'</span><span class="badges">'+b+'</span></div>'+
+   '<h3>'+esc(x.t)+ARROW+'</h3><p class="note">'+esc([kn(x.k),x.n?T(x.n):""].filter(Boolean).join(" · "))+'</p>'+
    '<p class="price">'+price+'</p>'+(sub?'<p class="sub">'+sub+'</p>':"")+(spec?'<p class="spec">'+esc(spec)+'</p>':"")+
    '<p class="src">'+esc(meta)+'</p>'+
-   '<div class="acts two"><a class="btn wa" href="'+esc(waLink(x))+'" target="_blank" rel="noopener" aria-label="'+esc("Share "+x.t+" on WhatsApp")+'">'+CHAT+'WhatsApp</a>'+
-   (x.usd?'<button type="button" class="btn" data-calc="'+x.i+'">Costs</button>':"")+'</div>'+
+   '<div class="acts two"><a class="btn wa" href="'+esc(waLink(x))+'" target="_blank" rel="noopener" aria-label="'+esc(T("Share {t} on WhatsApp",{t:x.t}))+'">'+CHAT+'WhatsApp</a>'+
+   (x.usd?'<button type="button" class="btn" data-calc="'+x.i+'">'+T("Costs")+'</button>':"")+'</div>'+
    '<div class="acts"><a class="btn" href="'+esc(gEarthQ(x))+'" target="_blank" rel="noopener">Google Earth</a>'+
    '<a class="btn" href="'+esc(gMaps(x))+'" target="_blank" rel="noopener">Maps</a>'+
-   (x.a!=="unk"?'<button type="button" class="btn ico" data-show="'+x.i+'" aria-label="Show on the island map" title="Show on the island map">'+PIN+'</button>':"")+'</div></div></article>';};
+   (x.a!=="unk"?'<button type="button" class="btn ico" data-show="'+x.i+'" aria-label="'+T("Show on the island map")+'" title="'+T("Show on the island map")+'">'+PIN+'</button>':"")+'</div></div></article>';};
 
 let counts={};
 const render=()=>{
   const base=LS.filter(x=>matchBase(x,S)),inb=base.filter(x=>inBudget(x,S));
   const cur=inb.filter(x=>(!S.area||x.a===S.area)&&(!S.fy||forYou(x))).sort(SORT[S.sort]||SORT.pa);
-  $("count").textContent=cur.length+(cur.length===1?" listing":" listings")+(S.fy?" · new for you":"")+(S.area?" · "+areaShort(S.area):"");
-  $("list").innerHTML=cur.length?cur.slice(0,shown).map(card).join(""):'<p class="empty">Nothing matches. Try a higher budget or switch on listings under offer.</p>';
-  $("moreBtn").hidden=cur.length<=shown;$("moreBtn").textContent="Show "+Math.min(30,cur.length-shown)+" more";
+  $("count").textContent=PL(cur.length,"1 listing","{n} listings")+(S.fy?T(" · new for you"):"")+(S.area?" · "+areaShort(S.area):"");
+  $("list").innerHTML=cur.length?cur.slice(0,shown).map(card).join(""):'<p class="empty">'+T("Nothing matches. Try a higher budget or switch on listings under offer.")+'</p>';
+  $("moreBtn").hidden=cur.length<=shown;$("moreBtn").textContent=T("Show {n} more",{n:Math.min(30,cur.length-shown)});
   counts={};for(const x of inb)if(x.a!=="unk"&&(!S.fy||forYou(x)))counts[x.a]=(counts[x.a]||0)+1;
   if(S.area){const pr=cur.filter(x=>x.usd!=null).map(x=>x.usd);const a=AREAS[S.area];
-    $("coName").textContent=a[0];$("coInfo").textContent=cur.length+" listing"+(cur.length===1?"":"s")+(pr.length?" · "+short(Math.min(...pr))+" – "+short(Math.max(...pr)):"");
+    $("coName").textContent=an(S.area);$("coInfo").textContent=PL(cur.length,"1 listing","{n} listings")+(pr.length?" · "+short(Math.min(...pr))+" – "+short(Math.max(...pr)):"");
     $("coEarth").href=gEarthAt(a[1],a[2],1800);$("callout").classList.add("on");}else $("callout").classList.remove("on");
   srcNotes();drawMarkers();save();};
 
@@ -1314,13 +1354,15 @@ const drawMarkers=()=>{
     const ll=g.ks.length===1?[AREAS[g.ks[0]][1],AREAS[g.ks[0]][2]]:[g.ks.reduce((s,k)=>s+AREAS[k][1],0)/g.ks.length,g.ks.reduce((s,k)=>s+AREAS[k][2],0)/g.ks.length];
     const d=Math.round(g.r*2),sel=g.ks.length===1&&g.ks[0]===S.area;
     const icon=L.divIcon({className:"",html:'<div class="bub'+(g.ks.length>1?" grp":"")+(sel?" sel":"")+'" style="width:'+d+'px;height:'+d+'px">'+g.n+'</div>',iconSize:[d,d],iconAnchor:[d/2,d/2]});
-    const m=L.marker(ll,{icon,keyboard:true,title:g.ks.map(k=>AREAS[k][0]).join(", ")+": "+g.n,zIndexOffset:sel?1000:g.n});
+    const m=L.marker(ll,{icon,keyboard:true,title:g.ks.map(an).join(", ")+": "+g.n,zIndexOffset:sel?1000:g.n});
     if(g.ks.length===1){m.on("click",()=>{S.area=S.area===g.ks[0]?"":g.ks[0];shown=30;render();});
       if(z>=15||sel)m.bindTooltip(esc(areaShort(g.ks[0])),{permanent:true,direction:"bottom",offset:[0,g.r],className:"alab"});}
     else m.on("click",()=>{map.fitBounds(L.latLngBounds(g.ks.map(k=>[AREAS[k][1],AREAS[k][2]])).pad(0.6),{maxZoom:16});});
     layer.addLayer(m);}};
+const mapLang=()=>{if(!$("zfit"))return;$("zfit").textContent=T("Island");$("zfit").title=T("Show the whole island");
+  $("zlab").textContent=T("Names");$("zlab").title=T("Show or hide road and place names");$("gearth").title=T("Open this view in Google Earth");};
 const initMap=()=>{
-  if(!window.L){$("hint").textContent="Map could not load";return;}
+  if(!window.L){$("hint").textContent=T("Map could not load");return;}
   map=L.map("map",{zoomSnap:1,minZoom:10,maxZoom:19,maxBounds:[[11.85,-68.62],[12.48,-67.98]],maxBoundsViscosity:0.8});
   map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
   const ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/";
@@ -1332,11 +1374,10 @@ const initMap=()=>{
   if(S.labels!==false)labels.addTo(map);
   layer=L.layerGroup().addTo(map);
   const C=L.Control.extend({options:{position:"topright"},onAdd(){const d=L.DomUtil.create("div","mbtns");
-    d.innerHTML='<button type="button" id="zfit" title="Show the whole island">Island</button>'+
-      '<button type="button" id="zlab" aria-pressed="'+(S.labels!==false)+'" title="Show or hide road and place names">Names</button>'+
-      '<a id="gearth" href="#" target="_blank" rel="noopener" title="Open this view in Google Earth">Google Earth</a>';
+    d.innerHTML='<button type="button" id="zfit"></button><button type="button" id="zlab" aria-pressed="'+(S.labels!==false)+'"></button>'+
+      '<a id="gearth" href="#" target="_blank" rel="noopener">Google Earth</a>';
     L.DomEvent.disableClickPropagation(d);return d;}});
-  new C().addTo(map);
+  new C().addTo(map);mapLang();
   map.fitBounds([[12.10,-68.335],[12.24,-68.238]],{padding:[10,10]});if(map.getZoom()<12)map.setView([12.153,-68.276],12);
   const upd=()=>{const c=map.getCenter(),dist=40075016*Math.cos(c.lat*Math.PI/180)/Math.pow(2,map.getZoom()+8)*map.getSize().x*1.1;$("gearth").href=gEarthAt(c.lat,c.lng,dist);};
   map.on("zoomend",drawMarkers);map.on("moveend",upd);upd();
@@ -1351,31 +1392,35 @@ const lastOk=k=>((DB.sources||{})[k]||{}).last_ok||"";
 const stale=k=>{const st=(DB.sources||{})[k];if(!st||st.ok!==false)return false;const t=Date.parse(st.last_ok||"");return !t||Date.now()-t>24*3600e3;};
 const srcNotes=()=>{$("srcnote").innerHTML=Object.keys(SRC).filter(k=>stale(k)&&(!S.agency||S.agency===k)&&LS.some(x=>x.s===k)).map(k=>{
     const n=LS.filter(x=>x.s===k).length,st=DB.sources[k],blocked=/403|refuses/.test(st.msg||"");
-    return '<p><b>'+esc(SRC[k][0])+'</b> '+(blocked?"doesn't allow automatic updates":"couldn't be read for a while")+'. Its '+n+' listings here are as checked on '+fmtDate(st.last_ok)+
-      (SRC[k][1]?'. <a href="'+esc(SRC[k][1])+'" target="_blank" rel="noopener">See all current '+esc(SRC[k][0].split(" (")[0])+' listings on their website →</a>':".")+'</p>';}).join("");};
-const fmtDate=iso=>{const d=new Date(iso);return isNaN(d)?"":d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear();};
+    return '<p>'+T(blocked?"{s} doesn't allow automatic updates. Its {n} listings here are as checked on {d}.":"{s} couldn't be read for a while. Its {n} listings here are as checked on {d}.",
+        {s:"<b>"+esc(sn(k))+"</b>",n,d:fmtDate(st.last_ok)})+
+      (SRC[k][1]?' <a href="'+esc(SRC[k][1])+'" target="_blank" rel="noopener">'+T("See all current {s} listings on their website →",{s:esc(sn(k).split(" (")[0])})+'</a>':"")+'</p>';}).join("");};
+const fmtDate=iso=>{const d=new Date(iso);return isNaN(d)?"":d.getUTCDate()+" "+MON()[d.getUTCMonth()]+" "+d.getUTCFullYear();};
 const updStatus=()=>{
   const el=$("upd"),t=Date.parse(DB.updated||"");let s="idle",msg;
-  if(!dataUrl())msg="Showing the built-in list, checked "+fmtDate(DB.updated)+". Automatic updates aren't set up yet — see Settings.";
-  else if(checking){s="busy";msg="Checking for new listings…";}
-  else if(lastErr){s="warn";msg="Couldn't get new listings ("+lastErr+"). Showing the list from "+(t?ago(t):"earlier")+".";}
-  else if(t&&Date.now()-t>13*3600e3){s="warn";msg="Listings last updated "+ago(t)+". The updater on GitHub seems to have paused — see Settings.";}
-  else{s="ok";msg="Listings updated "+(t?ago(t):"")+" · checks again every 6 hours";}
+  const err=lastErr?(Array.isArray(lastErr)?T(lastErr[0],lastErr[1]):lastErr):"";
+  if(!dataUrl())msg=T("Showing the built-in list, checked {d}. Automatic updates aren't set up yet — see Settings.",{d:fmtDate(DB.updated)});
+  else if(checking){s="busy";msg=T("Checking for new listings…");}
+  else if(lastErr){s="warn";msg=T("Couldn't get new listings ({e}). Showing the list from {t}.",{e:err,t:t?ago(t):T("earlier")});}
+  else if(t&&Date.now()-t>13*3600e3){s="warn";msg=T("Listings last updated {t}. The updater on GitHub seems to have paused — see Settings.",{t:ago(t)});}
+  else{s="ok";msg=T("Listings updated {t} · checks again every 6 hours",{t:t?ago(t):""});}
   el.dataset.s=s;$("updText").textContent=msg;$("updNow").hidden=!dataUrl();
-  $("updSet").textContent=dataUrl()?"Settings":"Set up updates";};
+  $("updSet").textContent=dataUrl()?T("Settings"):T("Set up updates");};
 const showNew=()=>{const n=LS.filter(forYou).length;const el=$("newnote");el.hidden=!n;
-  if(n)el.innerHTML=n+(n===1?" listing is":" listings are")+' new since your last visit, marked “New for you”. <button type="button" id="seeNew">'+(S.fy?"Show all listings":"Show only these")+'</button>';};
+  if(n)el.innerHTML=PL(n,"1 listing is new since your last visit, marked “New for you”.","{n} listings are new since your last visit, marked “New for you”.")+' <button type="button" id="seeNew">'+(S.fy?T("Show all listings"):T("Show only these"))+'</button>';};
 const metaLine=()=>{const avail=LS.filter(x=>x.st==="a").length,ag=new Set(LS.map(x=>x.s)).size;
-  $("meta").textContent=LS.length+" listings from "+ag+" agencies ("+avail+" for sale, "+(LS.length-avail)+" under offer or coming soon).";
+  $("meta").textContent=T("{n} listings from {a} agencies ({f} for sale, {o} under offer or coming soon).",{n:LS.length,a:ag,f:avail,o:LS.length-avail});
   $("srcs").innerHTML=Object.keys(SRC).filter(k=>LS.some(x=>x.s===k)||(DB.sources||{})[k]).map(k=>{const v=SRC[k],st=(DB.sources||{})[k]||{},n=LS.filter(x=>x.s===k).length;
     const when=st.checked?Date.parse(st.checked):0;
     const okt=Date.parse(st.last_ok||"");
-    const line=st.ok===false?(stale(k)?'<span class="bad">'+(/403|refuses/.test(st.msg||"")?"Doesn't allow automatic updates":"Couldn't be read lately")+' — listings as of '+fmtDate(st.last_ok)+'</span>':
-      '<span>'+n+' listing'+(n===1?"":"s")+' · read '+(okt?ago(okt):"earlier")+' (last try failed, retrying)</span>'):
-      '<span>'+n+' listing'+(n===1?"":"s")+(when&&DB.runs?' · checked '+ago(when):"")+'</span>';
-    return '<li>'+(v[1]?'<a href="'+esc(v[1])+'" target="_blank" rel="noopener">'+esc(v[0])+'</a>':'<b>'+esc(v[0])+'</b>')+line+'</li>';}).join("");};
+    const nl=PL(n,"1 listing","{n} listings");
+    const line=st.ok===false?(stale(k)?'<span class="bad">'+T(/403|refuses/.test(st.msg||"")?"Doesn't allow automatic updates":"Couldn't be read lately")+T(" — listings as of {d}",{d:fmtDate(st.last_ok)})+'</span>':
+      '<span>'+nl+' · '+T("read {t} (last try failed, retrying)",{t:okt?ago(okt):T("earlier")})+'</span>'):
+      '<span>'+nl+(when&&DB.runs?' · '+T("checked {t}",{t:ago(when)}):"")+'</span>';
+    return '<li>'+(v[1]?'<a href="'+esc(v[1])+'" target="_blank" rel="noopener">'+esc(sn(k))+'</a>':'<b>'+esc(sn(k))+'</b>')+line+'</li>';}).join("");};
 const setFx=db=>{const r=db&&db.fx&&+db.fx.usd_per_eur;if(r>0.5&&r<2)FX=r;
-  $("fxnote").innerHTML="<b>Euros.</b> Converted at the European Central Bank rate"+(db&&db.fx&&db.fx.date?" of "+esc(fmtDate(db.fx.date)):"")+": €1 = $"+FX.toFixed(4)+". It updates with the listings.";};
+  $("fxnote").innerHTML="<b>"+T("Euros.")+"</b> "+(db&&db.fx&&db.fx.date?T("Converted at the European Central Bank rate of {d}: €1 = ${r}. It updates with the listings.",{d:esc(fmtDate(db.fx.date)),r:dec(FX,4)}):
+    T("Converted at the European Central Bank rate: €1 = ${r}. It updates with the listings.",{r:dec(FX,4)}));};
 const ingest=db=>{DB=db;syncSrc(db);setFx(db);LS=(db.listings||[]).map(toItem);fillAgencies();metaLine();srcNotes();showNew();render();preview();updStatus();calc();
   if(db.updated)store.set("bq-visit",db.updated);};
 const check=async(manual)=>{
@@ -1383,12 +1428,12 @@ const check=async(manual)=>{
   checking=true;updStatus();
   try{
     const r=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});
-    if(!r.ok)throw new Error(r.status===404?"file not found — check the username and repository name":"server said "+r.status);
+    if(!r.ok)throw {k:r.status===404?["file not found — check the username and repository name"]:["server said {s}",{s:r.status}]};
     const db=await r.json();
-    if(!okDb(db))throw new Error("that link isn't a listings file");
+    if(!okDb(db))throw {k:["that link isn't a listings file"]};
     lastErr="";
     if(manual||(db.updated||"")!==(DB.updated||"")||db.listings.length!==LS.length){ingest(db);store.set("bq-db",JSON.stringify(db));}
-  }catch(e){lastErr=e instanceof TypeError?"no connection to GitHub":String(e.message||e);}
+  }catch(e){lastErr=e&&e.k?e.k:e instanceof TypeError?["no connection to GitHub"]:String(e&&e.message||e);}
   lastCheck=Date.now();checking=false;updStatus();};
 setInterval(()=>{if(!checking&&dataUrl()&&Date.now()-lastCheck>=H6)check();},10*60e3);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!checking&&dataUrl()&&Date.now()-lastCheck>=H6)check();});
@@ -1407,34 +1452,41 @@ $("setSave").onclick=()=>{
   CFG={user:u,repo:r||"bonaire-listings",url:$("dataUrl").value.trim()};
   $("ghUser").value=CFG.user;$("ghRepo").value=CFG.repo;
   const kept=store.set("bq-cfg",JSON.stringify(CFG));
-  $("setMsg").textContent=!dataUrl()?"Fill in your GitHub username first.":kept?"Saved. Checking for new listings…":
-    "Saved for now, but this browser can't keep settings for a downloaded file. Tap “Download my copy” below and use that file from now on.";
-  if(dataUrl())check(true).then(()=>{if(kept)$("setMsg").textContent=lastErr?"Saved, but: "+lastErr+".":"Saved. Listings are up to date.";});};
+  $("setMsg").textContent=!dataUrl()?T("Fill in your GitHub username first."):kept?T("Saved. Checking for new listings…"):
+    T("Saved for now, but this browser can't keep settings for a downloaded file. Tap “Download my copy” below and use that file from now on.");
+  if(dataUrl())check(true).then(()=>{if(kept)$("setMsg").textContent=lastErr?T("Saved, but: {e}.",{e:Array.isArray(lastErr)?T(lastErr[0],lastErr[1]):lastErr}):T("Saved. Listings are up to date.");});};
 $("dlCopy").onclick=()=>{
   const MK="/*"+"CFG*/",parts=SELF.split(MK);
-  if(parts.length!==3){$("setMsg").textContent="Sorry, this copy can't be rebuilt here.";return;}
+  if(parts.length!==3){$("setMsg").textContent=T("Sorry, this copy can't be rebuilt here.");return;}
   let out=parts[0]+MK+JSON.stringify({user:CFG.user||"",repo:CFG.repo||"bonaire-listings",url:CFG.url||""})+MK+parts[2];
   const tag='<script type="application/json" id="snap">',i=out.indexOf(tag),j=out.indexOf("</"+"script>",i);
   if(i>0&&j>i)out=out.slice(0,i+tag.length)+JSON.stringify(DB).replace(/</g,"\\u003c")+out.slice(j);
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"text/html"}));a.download="bonaire-property.html";
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},5000);
-  $("setMsg").textContent="Downloaded “bonaire-property.html”. Open that file from now on (Chrome menu ⋮ → Downloads).";};
+  $("setMsg").textContent=T("Downloaded “bonaire-property.html”. Open that file from now on (Chrome menu ⋮ → Downloads).");};
 
 /* events */
 const countPh=st=>{const p=st.closest(".ph"),c=p&&p.querySelector(".pcount");if(c)c.textContent=(Math.round(st.scrollLeft/Math.max(1,st.clientWidth))+1)+"/"+st.children.length;};
 document.addEventListener("error",e=>{const t=e.target;if(!t||t.tagName!=="IMG")return;const p=t.closest(".ph");if(!p)return;
   const st=t.closest(".strip");
   if(st&&st.children.length>1){t.closest("a").remove();if(st.children.length===1){p.classList.remove("multi");p.innerHTML=st.innerHTML.replace(/<\/?a[^>]*>/g,"");}else countPh(st);return;}
-  p.className="ph none";p.innerHTML=NOPH;},true);
+  p.className="ph none";p.innerHTML=NOPH();},true);
 document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("strip"))countPh(t);},true);
 $("list").addEventListener("click",e=>{const b=e.target.closest(".pnav");if(!b)return;e.preventDefault();const st=b.parentNode.querySelector(".strip");
   st.scrollBy({left:(b.classList.contains("next")?1:-1)*st.clientWidth,behavior:smooth()});});
 $("list").addEventListener("click",e=>{const b=e.target.closest("[data-calc]");if(!b)return;const x=LS[+b.dataset.calc];
-  $("cPrice").value=Math.round(x.usd).toLocaleString("en-US");calc();$("calcH").textContent="Costs for "+x.t;
+  $("cPrice").value=fmtN(x.usd);calcFor=x;calc();calcHead();
   showTab("costs");});
 
 /* buying costs and loan */
-const numIn=id=>{const v=parseFloat(String($(id).value).replace(/[^\d.]/g,""));return isFinite(v)?v:0;};
+/* number fields: type=number gives "1.5"; amount fields may hold 500,000 or 500.000 (whole amounts) */
+const numIn=id=>{const el=$(id),t=String(el.value).trim();
+  const v=el.type==="number"?parseFloat(t.replace(",",".")):parseFloat(t.replace(/[.,]\d{1,2}$/,"").replace(/\D/g,""));
+  return isFinite(v)?v:0;};
+const MONEYF=["cPrice","cDownE","cReg","aSav","aBuf","aInc","aLiv","aDebt","aRent","aEq"];
+const reformat=()=>{for(const id of MONEYF){const el=$(id);if(el.value.trim()&&document.activeElement!==el)el.value=fmtN(numIn(id));}};
+let calcFor=null;
+const calcHead=()=>{$("calcH").textContent=calcFor?T("Costs for {t}",{t:calcFor.t}):T("Buying costs and loan calculator");};
 const both=v=>money(v)+"<small>≈ "+money(toEur(v),"€")+"</small>";
 let downMode="pct";
 const calc=()=>{
@@ -1442,37 +1494,38 @@ const calc=()=>{
   let down;
   if(downMode==="eur"&&P){const usd=numIn("cDownE")*FX;down=Math.min(1,usd/P);
     $("cDown").value=+(down*100).toFixed(1);
-    $("cDownHint").textContent=usd>P?"That's more than the price; counted as 100%.":"≈ "+money(usd)+", "+(down*100).toFixed(1)+"% of the price.";}
+    $("cDownHint").textContent=usd>P?T("That's more than the price; counted as 100%."):T("≈ {u}, {p}% of the price.",{u:money(usd),p:dec(down*100,1)});}
   else{down=Math.min(100,numIn("cDown"))/100;
-    if(P&&document.activeElement!==$("cDownE"))$("cDownE").value=Math.round(P*down/FX).toLocaleString("en-US");
-    $("cDownHint").textContent=P?"≈ "+money(P*down)+" in dollars.":"The other field follows automatically.";}
-  if(!P){$("cOut").innerHTML='<p class="cnote">Fill in a price.</p>';return;}
+    if(P&&document.activeElement!==$("cDownE"))$("cDownE").value=fmtN(P*down/FX);
+    $("cDownHint").textContent=P?T("≈ {u} in dollars.",{u:money(P*down)}):T("The other field follows automatically.");}
+  if(!P){$("cOut").innerHTML='<p class="cnote">'+T("Fill in a price.")+'</p>';return;}
   const loan=P*(1-down),tax=P*numIn("cTax")/100,not=P*numIn("cNot")/100,reg=numIn("cReg"),deed=loan>0?loan*numIn("cDeed")/100:0;
   const costs=tax+not+reg+deed,cash=P*down+costs;
   const pay=loan<=0?0:r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n,interest=pay*n-loan;
   const yt=P*numIn($("cUse").value==="main"?"cT1":"cT2")/100;
   const row=(a,v,sm)=>'<tr><td>'+a+(sm?"<small>"+sm+"</small>":"")+'</td><td>'+both(v)+'</td></tr>';
   $("cOut").innerHTML=
-   '<div class="cbox"><h3>One-off buying costs</h3><table>'+
-     row("Transfer tax",tax,numIn("cTax")+"% of the price")+row("Notary",not,"≈ "+numIn("cNot")+"% of the price")+
-     row("Land registry &amp; searches",reg,"estimate")+(loan>0?row("Mortgage deed &amp; bank fees",deed,"estimate, only with a loan"):"")+
-     '<tr class="tot"><td>Total on top of the price</td><td>'+both(costs)+'</td></tr></table>'+
-     '<p class="cnote">That is '+(costs/P*100).toFixed(1)+'% of the price.</p></div>'+
-   '<div class="cbox"><h3>Your money and the loan</h3><table>'+
-     row("Own money for the home",P*down,Math.round(down*100)+"% of the price")+row("Plus buying costs",costs)+
-     '<tr class="tot"><td>Cash you need</td><td>'+both(cash)+'</td></tr>'+
-     row("Loan",loan,(loan>0?Math.round((1-down)*100)+"% of the price":"no loan"))+
-     (loan>0?row("Total interest",interest,"over "+Math.round(n/12)+" years at "+numIn("cRate")+"%"):"")+'</table>'+
-     (loan>0?'<p class="cnote" style="margin-top:12px">Monthly loan payment</p><div class="big">'+money(pay)+'</div><p class="cnote" style="margin-top:2px">≈ '+money(toEur(pay),"€")+' a month, fixed (annuity)</p>':"")+'</div>'+
-   '<div class="cbox"><h3>Yearly costs</h3><table>'+
-     row($("cUse").value==="main"?"Ground tax (main home)":"Property tax (second home)",yt,numIn($("cUse").value==="main"?"cT1":"cT2")+"% of the value")+
-     row("Per month",yt/12)+(loan>0?'<tr class="tot"><td>Loan + tax per month</td><td>'+both(pay+yt/12)+'</td></tr>':"")+'</table>'+
-     '<p class="cnote">Plus insurance, water and power, and where it applies, ground rent for long-lease land and owners\' association fees.</p></div>';};
+   '<div class="cbox"><h3>'+T("One-off buying costs")+'</h3><table>'+
+     row(T("Transfer tax"),tax,T("{p}% of the price",{p:decN(numIn("cTax"))}))+row(T("Notary"),not,T("≈ {p}% of the price",{p:decN(numIn("cNot"))}))+
+     row(T("Land registry &amp; searches"),reg,T("estimate"))+(loan>0?row(T("Mortgage deed &amp; bank fees"),deed,T("estimate, only with a loan")):"")+
+     '<tr class="tot"><td>'+T("Total on top of the price")+'</td><td>'+both(costs)+'</td></tr></table>'+
+     '<p class="cnote">'+T("That is {p}% of the price.",{p:dec(costs/P*100,1)})+'</p></div>'+
+   '<div class="cbox"><h3>'+T("Your money and the loan")+'</h3><table>'+
+     row(T("Own money for the home"),P*down,T("{p}% of the price",{p:Math.round(down*100)}))+row(T("Plus buying costs"),costs)+
+     '<tr class="tot"><td>'+T("Cash you need")+'</td><td>'+both(cash)+'</td></tr>'+
+     row(T("Loan"),loan,(loan>0?T("{p}% of the price",{p:Math.round((1-down)*100)}):T("no loan")))+
+     (loan>0?row(T("Total interest"),interest,T("over {y} years at {r}%",{y:Math.round(n/12),r:decN(numIn("cRate"))})):"")+'</table>'+
+     (loan>0?'<p class="cnote" style="margin-top:12px">'+T("Monthly loan payment")+'</p><div class="big">'+money(pay)+'</div><p class="cnote" style="margin-top:2px">'+T("≈ {e} a month, fixed (annuity)",{e:money(toEur(pay),"€")})+'</p>':"")+'</div>'+
+   '<div class="cbox"><h3>'+T("Yearly costs")+'</h3><table>'+
+     row($("cUse").value==="main"?T("Ground tax (main home)"):T("Property tax (second home)"),yt,T("{p}% of the value",{p:decN(numIn($("cUse").value==="main"?"cT1":"cT2"))}))+
+     row(T("Per month"),yt/12)+(loan>0?'<tr class="tot"><td>'+T("Loan + tax per month")+'</td><td>'+both(pay+yt/12)+'</td></tr>':"")+'</table>'+
+     '<p class="cnote">'+T("Plus insurance, water and power, and where it applies, ground rent for long-lease land and owners' association fees.")+'</p></div>';};
 for(const id of ["cPrice","cUse","cRate","cYears","cTax","cNot","cReg","cDeed","cT1","cT2"])$(id).addEventListener("input",calc);
 $("cDown").addEventListener("input",()=>{downMode="pct";calc();});
 $("cDownE").addEventListener("input",()=>{downMode="eur";calc();});
-$("cDownE").addEventListener("blur",()=>{const v=numIn("cDownE");if(v)$("cDownE").value=Math.round(v).toLocaleString("en-US");});
-$("cPrice").addEventListener("blur",()=>{const v=numIn("cPrice");if(v)$("cPrice").value=Math.round(v).toLocaleString("en-US");});
+$("cDownE").addEventListener("blur",()=>{const v=numIn("cDownE");if(v)$("cDownE").value=fmtN(v);});
+$("cPrice").addEventListener("blur",()=>{const v=numIn("cPrice");if(v)$("cPrice").value=fmtN(v);});
+$("cPrice").addEventListener("input",()=>{if(calcFor){calcFor=null;calcHead();}});
 $("budget").addEventListener("input",()=>{F.max=s2v(+$("budget").value);preview();});
 $("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.max=+b.dataset.v;syncUI();preview();});
 $("q").addEventListener("input",()=>{F.q=$("q").value;preview();});
@@ -1538,40 +1591,46 @@ const afford=()=>{
   const A=solve(true);
   const P=Math.floor(A.P/1000)*1000;
   const left=inc+rent-liv-debt-A.payUsed-A.homeMonthly;
-  const limitTxt=lender==="cash"?"You pay everything from savings, so your usable savings are the limit.":
-    "All your usable savings go in, and the loan is limited by "+(A.why==="ltv"?"the bank's maximum of "+g("aLtv")+"% of the price":
-      A.why==="equity"?"the equity in your Belgian home":A.why==="income"?"the income rule: "+g("aPct")+"% of net income for all loan payments":
-      "what's left each month after living costs and the home's tax and upkeep")+".";
+  const limitTxt=lender==="cash"?T("You pay everything from savings, so your usable savings are the limit."):
+    T("All your usable savings go in, and the loan is limited by {w}.",{w:A.why==="ltv"?T("the bank's maximum of {p}% of the price",{p:decN(g("aLtv"))}):
+      A.why==="equity"?T("the equity in your Belgian home"):A.why==="income"?T("the income rule: {p}% of net income for all loan payments",{p:decN(g("aPct"))}):
+      T("what's left each month after living costs and the home's tax and upkeep")});
   const both2=v=>money(v)+"<small>≈ "+money(toEur(v),"€")+"</small>";
   const row=(a,v,sm,cls)=>'<tr'+(cls?' class="'+cls+'"':"")+'><td>'+a+(sm?"<small>"+sm+"</small>":"")+'</td><td>'+v+'</td></tr>';
-  if(P<=0){$("aOut").innerHTML='<div class="cbox"><h3>Not enough room yet</h3><p class="cnote">With these numbers there is no money left for a home after the buffer and monthly costs. Try more savings, a lower buffer or lower costs.</p></div>';return;}
+  if(P<=0){$("aOut").innerHTML='<div class="cbox"><h3>'+T("Not enough room yet")+'</h3><p class="cnote">'+T("With these numbers there is no money left for a home after the buffer and monthly costs. Try more savings, a lower buffer or lower costs.")+'</p></div>';return;}
   $("aOut").innerHTML=
-   '<div class="cbox"><h3>What you can spend</h3><p class="cnote">Highest asking price you can pay (buying costs and taxes come on top)</p>'+
+   '<div class="cbox"><h3>'+T("What you can spend")+'</h3><p class="cnote">'+T("Highest asking price you can pay (buying costs and taxes come on top)")+'</p>'+
      '<div class="bigline">'+money(P)+'<small>≈ '+money(toEur(P),"€")+'</small></div><table>'+
-     row("Loan",both2(A.loan),lender==="cash"?"savings only":Math.round(A.loan/Math.max(1,A.P)*100)+"% of the price")+
-     row("Your own money for the home",both2(Math.max(0,A.P-A.loan)))+
-     row("Buying costs and taxes",both2(A.costs),"transfer tax, notary, registry"+(A.loan>0?", mortgage deed":""))+
-     row("Total with all costs and taxes",both2(A.P+A.costs),"","tot")+'</table>'+
-     '<button type="button" class="go2" id="aShow">Show homes up to '+short(P)+'</button></div>'+
-   '<div class="cbox"><h3>Every month after buying</h3><table>'+
-     row("Net income",eur0(inc))+(rent?row("Rental income",eur0(rent)):"")+
-     row("Living costs","− "+eur0(liv))+(debt?row("Loans you already pay","− "+eur0(debt)):"")+
-     (A.payUsed>0?row("New loan payment","− "+eur0(A.payUsed),g("aRate")+"% over "+Math.round(n/12)+" years"):"")+
-     row("Bonaire home: tax and upkeep","− "+eur0(A.homeMonthly))+
-     row("Left each month",(left<0?"− ":"")+eur0(Math.abs(left)),"","tot")+'</table>'+
-     '<p class="cnote">All loan payments together take '+Math.round((debt+A.payUsed)/Math.max(1,inc+rent)*100)+'% of your net income.</p></div>'+
-   '<div class="cbox"><h3>What limits you</h3>'+
+     row(T("Loan"),both2(A.loan),lender==="cash"?T("savings only"):T("{p}% of the price",{p:Math.round(A.loan/Math.max(1,A.P)*100)}))+
+     row(T("Your own money for the home"),both2(Math.max(0,A.P-A.loan)))+
+     row(T("Buying costs and taxes"),both2(A.costs),T("transfer tax, notary, registry")+(A.loan>0?T(", mortgage deed"):""))+
+     row(T("Total with all costs and taxes"),both2(A.P+A.costs),"","tot")+'</table>'+
+     '<button type="button" class="go2" id="aShow">'+T("Show homes up to {p}",{p:short(P)})+'</button></div>'+
+   '<div class="cbox"><h3>'+T("Every month after buying")+'</h3><table>'+
+     row(T("Net income"),eur0(inc))+(rent?row(T("Rental income"),eur0(rent)):"")+
+     row(T("Living costs"),"− "+eur0(liv))+(debt?row(T("Loans you already pay"),"− "+eur0(debt)):"")+
+     (A.payUsed>0?row(T("New loan payment"),"− "+eur0(A.payUsed),T("{r}% over {y} years",{r:decN(g("aRate")),y:Math.round(n/12)})):"")+
+     row(T("Bonaire home: tax and upkeep"),"− "+eur0(A.homeMonthly))+
+     row(T("Left each month"),(left<0?"− ":"")+eur0(Math.abs(left)),"","tot")+'</table>'+
+     '<p class="cnote">'+T("All loan payments together take {p}% of your net income.",{p:Math.round((debt+A.payUsed)/Math.max(1,inc+rent)*100)})+'</p></div>'+
+   '<div class="cbox"><h3>'+T("What limits you")+'</h3>'+
      '<p class="limit">'+limitTxt+'</p>'+
-     (lender!=="cash"?'<p class="cnote" style="margin-top:10px">Most you could borrow on your income: '+money(annuityPV(Math.min(capRule,Math.max(0,inc+rent-liv-debt-A.homeMonthly)),r,n),"€")+'. Usable savings after your buffer: '+money(usable/FX,"€")+'.</p>':
-      '<p class="cnote" style="margin-top:10px">Usable savings after your buffer: '+money(usable/FX,"€")+'.</p>')+
-     '<p class="cnote">Change the interest rate, term or own-money share to see what moves the result most.</p></div>';
+     (lender!=="cash"?'<p class="cnote" style="margin-top:10px">'+T("Most you could borrow on your income: {a}. Usable savings after your buffer: {b}.",{a:money(annuityPV(Math.min(capRule,Math.max(0,inc+rent-liv-debt-A.homeMonthly)),r,n),"€"),b:money(usable/FX,"€")})+'</p>':
+      '<p class="cnote" style="margin-top:10px">'+T("Usable savings after your buffer: {b}.",{b:money(usable/FX,"€")})+'</p>')+
+     '<p class="cnote">'+T("Change the interest rate, term or own-money share to see what moves the result most.")+'</p></div>';
   $("aShow").onclick=()=>{F.max=P;Object.assign(S,F);syncUI();shown=30;render();preview();showTab("homes",true);$("results").scrollIntoView({behavior:smooth(),block:"start"});};};
 for(const id of AF)$(id).addEventListener("input",afford);
 $("aLender").addEventListener("change",()=>{const L=LENDER[$("aLender").value];if(L){$("aRate").value=L.rate;$("aPct").value=L.pct;}afford();});
-for(const id of ["aSav","aBuf","aInc","aLiv","aDebt","aRent","aEq"])$(id).addEventListener("blur",()=>{const v=numIn(id);$(id).value=Math.round(v).toLocaleString("en-US");});
+for(const id of ["aSav","aBuf","aInc","aLiv","aDebt","aRent","aEq"])$(id).addEventListener("blur",()=>{const v=numIn(id);$(id).value=fmtN(v);});
 for(const id of ["cTax","cNot","cReg","cDeed","cT1","cT2"])$(id).addEventListener("input",()=>{if(!$("p-afford").hidden)afford();});
 
+reformat();
 setFx(DB);LS=(DB.listings||[]).map(toItem);fillAgencies();syncUI();initMap();metaLine();srcNotes();showNew();render();preview();updStatus();calc();
+const setLang=l=>{if(!LANGS.includes(l)||l===LANG)return;LANG=l;store.set("bq-lang",l);
+  try{const u=new URL(location.href);if(u.searchParams.has("lang")){u.searchParams.set("lang",l);history.replaceState(null,"",u.toString());}}catch(e){}
+  applyStatic();reformat();fillPresets();fillAgencies();syncUI();mapLang();calcHead();
+  setFx(DB);metaLine();srcNotes();showNew();render();preview();updStatus();calc();afford();};
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button[data-lang]");if(b)setLang(b.dataset.lang);});
 if(DB.updated)store.set("bq-visit",DB.updated);
 showTab(location.hash.slice(1)||"homes",true);
 if(dataUrl())check();
