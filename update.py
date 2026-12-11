@@ -29,7 +29,18 @@ UA = ("Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36")
 NOW = datetime.now(timezone.utc).replace(microsecond=0)
 TODAY = NOW.date().isoformat()
-MAX_DETAIL_FETCHES = 30          # per run, for new listings / missing photos
+MAX_DETAIL_FETCHES = 50          # per run, for new listings / photo galleries
+MAX_DETAIL_PER_SOURCE = 14
+GALLERY_SIZE = 5
+GALLERY_RETRY_DAYS = 14
+ECB_URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+AREA_NAMES = {"kra": "Kralendijk centre", "kras": "Kralendijk south", "lec": "Playa Lechi & Harbour Village", "hato": "Hato",
+    "ant": "Antriol", "nsal": "Noord Saliña", "nik": "Nikiboko", "tk": "Tera Kora", "naw": "Nawati", "amb": "Amboina",
+    "vr": "Vista Royal", "vlijt": "Saliña di Vlijt", "bel": "Belnem", "pv": "Punt Vierkant", "sp": "Sabal Palm / La Palma",
+    "sab": "Sabadeco", "sb": "Santa Barbara", "cc": "Caribbean Club", "bb": "Bona Bista", "sbl": "Seru Blenchi",
+    "lag": "Lagoen", "kun": "Kunuku", "sg": "Seru Grandi", "rin": "Rincon", "mon": "Montaña", "lac": "Sorobon & Lac Bay",
+    "unk": "Bonaire"}
+KIND_NAMES = {"h": "House / villa", "a": "Apartment", "l": "Land", "c": "Commercial"}
 DELAY = 1.2                      # seconds between requests to one website
 
 # --------------------------------------------------------------------------- sources
@@ -169,7 +180,7 @@ def fetch(url, tries=3):
                 "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
                 "Accept-Language": "en-US,en;q=0.9,nl;q=0.7",
                 "Accept-Encoding": "gzip, deflate"})
-            with urlopen(req, timeout=40) as r:
+            with urlopen(req, timeout=60) as r:
                 raw = r.read()
                 enc = (r.headers.get("Content-Encoding") or "").lower()
                 if enc == "gzip":
@@ -544,6 +555,84 @@ def _within(node, anc):
     return False
 
 # --------------------------------------------------------------------------- detail pages
+def _reg_domain(u):
+    host = urlsplit(u).netloc.lower().split(":")[0]
+    return ".".join(host.split(".")[-2:])
+
+def img_key(u):
+    """Same picture in different sizes -> same key."""
+    u = re.sub(r"^https?://[^/]*optimole\.com/.*?/(https?://)", r"\1", u)
+    u = u.split("?")[0].lower()
+    u = re.sub(r"-\d{2,4}x\d{2,4}(?=\.\w+$)", "", u)
+    u = re.sub(r"_\d{2,4}x\d{2,4}(?=\.\w+$)", "", u)
+    u = re.sub(r"/(thimg_|th)(?=[^/]*$)", "/img_", u)
+    u = re.sub(r"/uploads/object/\d+x\d+/", "/uploads/object/", u)
+    u = re.sub(r"\.(jpe?g|png|webp|avif)$", "", u)
+    u = re.sub(r"(/media/cache/images/.+)/[0-9a-f]{32}$", r"\1", u)
+    u = re.sub(r"/(\d{3,4})$", "", u)
+    return u
+
+def img_width(u):
+    for pat in (r"-(\d{2,4})x\d{2,4}\.\w+(\?|$)", r"_(\d{2,4})x\d{2,4}\.\w+(\?|$)", r"/w:(\d+)/", r"/uploads/object/(\d+)x\d+/",
+                r"/(\d{3,4})\.(jpe?g|webp)(\?|$)"):
+        m = re.search(pat, u)
+        if m:
+            return int(m.group(1))
+    return None
+
+def pick_gallery(cands, listing_url, first=None, limit=GALLERY_SIZE):
+    """Up to `limit` distinct pictures, preferring a size that suits a phone screen (~700 px)."""
+    dom = _reg_domain(listing_url)
+    best, order = {}, []
+    for u in ([first] if first else []) + cands:
+        if not u or BAD_IMG.search(u) or not u.startswith("http"):
+            continue
+        d = _reg_domain(u)
+        if d != dom and "optimole.com" not in d and d not in ("secondhome.nl",):
+            continue
+        k = img_key(u)
+        w = img_width(u)
+        score = abs(w - 700) if w and w >= 300 else (9000 if w else 2000)
+        if k not in best:
+            order.append(k)
+            best[k] = (score, u)
+        elif score < best[k][0]:
+            best[k] = (score, u)
+    return [best[k][1] for k in order][:limit]
+
+def page_images(root, base, skip):
+    """Picture links in the main part of a page, in page order."""
+    out = []
+    stack = [root]
+    while stack:
+        n = stack.pop()
+        if not isinstance(n, Node) or n.tag in SKIP_TEXT or skip(n):
+            continue
+        if n.tag in ("img", "source"):
+            try:
+                small = 0 < int(n.a("width") or 0) < 150 or 0 < int(n.a("height") or 0) < 100
+            except ValueError:
+                small = False
+            if not small:
+                for k in ("data-srcset", "srcset", "data-lazy-srcset"):
+                    if n.a(k):
+                        out.append(best_from_srcset(n.a(k)))
+                for k in ("data-src", "data-lazy-src", "data-original", "data-full", "data-large", "data-bg", "src"):
+                    if n.a(k):
+                        out.append(n.a(k))
+        if n.tag == "a" and re.search(r"\.(jpe?g|png|webp)(\?|$)", n.a("href"), re.I):
+            out.append(n.a("href"))
+        m = re.search(r"url\(['\"]?([^'\")]+)", n.a("style"))
+        if m:
+            out.append(m.group(1))
+        stack.extend(reversed(n.kids))
+    res = []
+    for u in out:
+        if u:
+            u = urljoin(base, html.unescape(u.strip()))
+            res.append(u.replace("http://", "https://", 1))
+    return res
+
 def detail_info(url):
     page = fetch(url)
     root = parse_html(page)
@@ -615,6 +704,8 @@ def detail_info(url):
     out.setdefault("live", lv)
     out["plot"] = pl
     out["status"] = "x" if re.search(r"\b(sold|verkocht|te huur|for rent)\b", out["title"] or "", re.I) else "a"
+    og = urljoin(url, out["photo"]) if out.get("photo") else None
+    out["gallery"] = pick_gallery(page_images(main, url, noise), url, og, GALLERY_SIZE + 3)
     return out
 
 # --------------------------------------------------------------------------- dates from photo paths
@@ -632,6 +723,45 @@ def upload_date(photo):
     m = re.search(r"/(20\d\d)/(\d\d)/(\d\d)/", photo or "")
     return "-".join(m.groups()) if m else None
 
+# --------------------------------------------------------------------------- notification
+NEWS_FILE = os.path.join(HERE, "new_listings.md")
+
+def write_news(news, cuts, fx):
+    """A short message about new listings; the workflow turns it into a GitHub issue, which GitHub emails you."""
+    if os.path.exists(NEWS_FILE):
+        os.remove(NEWS_FILE)
+    if not news:
+        return
+    rate = fx.get("usd_per_eur") or 1.0864
+    def price(x, p=None):
+        p = x.get("price") if p is None else p
+        if not p:
+            return "Price on request"
+        if x.get("cur") == "€":
+            return f"€{p:,} (≈ ${round(p * rate, -3):,.0f})"
+        return f"${p:,} (≈ €{round(p / rate, -3):,.0f})"
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    site = f"https://{repo.split('/')[0].lower()}.github.io/{repo.split('/')[1]}/" if "/" in repo else ""
+    lines = []
+    for x in sorted(news, key=lambda x: x.get("price") or 10**12):
+        bits = [KIND_NAMES.get(x.get("kind"), ""), f"{x['beds']} bd" if x.get("beds") else "", x.get("size", ""),
+                SOURCES.get(x["src"], {}).get("name", x["src"])]
+        if x.get("status") == "p":
+            bits.insert(0, "under offer")
+        lines.append(f"### [{x['title']}]({x['url']})\n**{price(x)}** · {AREA_NAMES.get(x.get('area'), 'Bonaire')}\n"
+                     f"{' · '.join(b for b in bits if b)}\n")
+        if x.get("photo"):
+            lines.append(f"<img src=\"{x['photo']}\" width=\"360\">\n")
+    if cuts:
+        lines.append("### Price cuts\n" + "\n".join(f"- [{x['title']}]({x['url']}): {price(x, a)} → **{price(x, b)}**" for x, a, b in cuts))
+    if site:
+        lines.append(f"\n[Open the Bonaire property map]({site})")
+    n = len(news)
+    title = f"{n} new listing{'s' if n != 1 else ''} on Bonaire: " + ", ".join(x["title"] for x in news[:3]) + ("…" if n > 3 else "")
+    with open(NEWS_FILE, "w", encoding="utf-8") as f:
+        f.write(title[:240] + "\n" + "\n".join(lines) + "\n")
+    print(f"Wrote notification for {n} new listing(s).")
+
 # --------------------------------------------------------------------------- merge
 def run(only=None, dry=False, verbose=False):
     with open(OUT, encoding="utf-8") as f:
@@ -647,17 +777,47 @@ def run(only=None, dry=False, verbose=False):
     status = db.get("sources", {})
     detail_budget = [MAX_DETAIL_FETCHES]
     removed_total = added_total = 0
+    news, cuts = [], []
+    fx = db.get("fx") or {"usd_per_eur": 1.0864, "date": "2026-12-09", "source": "ECB"}
+    try:
+        xml = fetch(ECB_URL)
+        m = re.search(r"currency=['\"]USD['\"]\s+rate=['\"]([\d.]+)", xml)
+        d_ = re.search(r"time=['\"](\d{4}-\d\d-\d\d)", xml)
+        if m:
+            fx = {"usd_per_eur": float(m.group(1)), "date": d_.group(1) if d_ else TODAY, "source": "ECB"}
+            print(f"Exchange rate: 1 EUR = {fx['usd_per_eur']} USD ({fx['date']})")
+    except Exception as e:
+        print("Exchange rate not updated:", e)
+    db["fx"] = fx
 
-    def enrich(x, need_all):
-        if detail_budget[0] <= 0:
+    def enrich(x, need_all, per_source=None):
+        if detail_budget[0] <= 0 or (per_source is not None and per_source[0] <= 0):
             return None
         detail_budget[0] -= 1
+        if per_source is not None:
+            per_source[0] -= 1
         try:
             return detail_info(x["url"])
         except Exception as e:
             if verbose:
                 print("   detail failed:", x["url"], e)
             return None
+
+    def set_gallery(x, d):
+        if d is None:
+            return
+        x["gal"] = TODAY
+        g = pick_gallery(d.get("gallery") or [], x["url"], x.get("photo") or None)
+        if g:
+            x["photos"] = g
+            if not x.get("photo"):
+                x["photo"] = g[0]
+
+    def wants_gallery(x):
+        if len(x.get("photos") or []) >= 2:
+            return False
+        g = x.get("gal")
+        return not g or (NOW.date() - datetime.fromisoformat(g).date()).days >= GALLERY_RETRY_DAYS
 
     def handle(code, cfg):
         nonlocal removed_total, added_total
@@ -667,12 +827,13 @@ def run(only=None, dry=False, verbose=False):
             gone = 0
             for x in mine:
                 try:
-                    if x.get("photo"):
+                    if x.get("photo") and not wants_gallery(x):
                         fetch(x["url"])
                     else:
                         d = detail_info(x["url"])
-                        if d.get("photo") and not BAD_IMG.search(d["photo"]):
+                        if d.get("photo") and not x.get("photo") and not BAD_IMG.search(d["photo"]):
                             x["photo"] = urljoin(x["url"], d["photo"])
+                        set_gallery(x, d)
                     x["miss"] = 0
                 except HTTPError as e:
                     if e.code in (404, 410):
@@ -684,7 +845,7 @@ def run(only=None, dry=False, verbose=False):
                 drop = {id(x) for x in mine if x.get("miss", 0) >= 2}
                 old[:] = [x for x in old if id(x) not in drop]
                 removed_total += gone
-            status[code] = dict(st, ok=True, found=len(mine) - gone, added=0, removed=gone, msg="checked page still exists")
+            status[code] = dict(st, ok=True, last_ok=st["checked"], found=len(mine) - gone, added=0, removed=gone, msg="checked page still exists")
             print(f"{code} {cfg['name']}: re-checked {len(mine)} page(s), {gone} gone")
             return
         try:
@@ -698,6 +859,7 @@ def run(only=None, dry=False, verbose=False):
             return
         live = {k: v for k, v in found.items() if v["status"] != "x"}
         sold = {k for k, v in found.items() if v["status"] == "x"}
+        per_source = [MAX_DETAIL_PER_SOURCE]
         prev = len(mine)
         trusted = len(live) > 0 and not (prev >= 6 and len(live) < 0.45 * prev)
         added = removed = changed = 0
@@ -714,6 +876,8 @@ def run(only=None, dry=False, verbose=False):
                 if info["price"] and info["cur"] == x.get("cur", "$") and x.get("price") != info["price"]:
                     if x.get("price"):
                         x["was"], x["chg"] = x["price"], TODAY
+                        if info["price"] < x["price"]:
+                            cuts.append((x, x["price"], info["price"]))
                     x["price"] = info["price"]
                     changed += 1
                 elif info["on_request"] and not info["price"] and x.get("price"):
@@ -731,9 +895,7 @@ def run(only=None, dry=False, verbose=False):
             if not trusted or NOT_LISTING.match(info["slug"]) or re.match(r"^silent listings?$", info["title"] or "", re.I):
                 continue
             # a new listing
-            d = None
-            if not info["title"] or not (info["price"] or info["on_request"]) or not info["photo"]:
-                d = enrich({"url": info["url"]}, True)
+            d = enrich({"url": info["url"]}, True, per_source)   # also gives the photo gallery
             d = d or {}
             price, cur = info["price"], info["cur"]
             if not price and d.get("price"):
@@ -767,9 +929,13 @@ def run(only=None, dry=False, verbose=False):
                  "size": size_string(kind, live_m2, plot_m2), "url": info["url"], "listed": listed, "dq": dq,
                  "hid": info.get("hid", 0), "photo": photo, "seen": NOW.isoformat().replace("+00:00", "Z"),
                  "was": None, "chg": None, "miss": 0}
+            if d:
+                set_gallery(x, d)
             old.append(x)
             by_key[key] = x
             added += 1
+            if not first_run:
+                news.append(x)
         if trusted:
             missing = [x for x in old if x["src"] == code and listing_key(code, x["url"]) not in seen_keys]
             for x in missing:
@@ -782,17 +948,20 @@ def run(only=None, dry=False, verbose=False):
                     old.remove(x)
                     by_key.pop(listing_key(code, x["url"]), None)
                     removed += 1
-        # fill in photos missing on older listings (a few per run)
-        for x in old:
-            if x["src"] == code and not x.get("photo") and detail_budget[0] > 0:
-                d = enrich(x, False)
-                if d and d.get("photo") and not BAD_IMG.search(d["photo"]):
-                    x["photo"] = urljoin(x["url"], d["photo"])
+        # photo galleries for older listings (a few per run, listings without any photo first)
+        for x in sorted([x for x in old if x["src"] == code and wants_gallery(x)], key=lambda x: bool(x.get("photo"))):
+            if detail_budget[0] <= 0 or per_source[0] <= 0:
+                break
+            d = enrich(x, False, per_source)
+            if d and d.get("photo") and not x.get("photo") and not BAD_IMG.search(d["photo"]):
+                x["photo"] = urljoin(x["url"], d["photo"])
+            set_gallery(x, d)
         n_now = len([x for x in old if x["src"] == code])
         msg = (f"{len(live)} listings on {pages} page(s)" + (f", {len(sold)} marked sold" if sold else "")) if trusted else \
               (f"only {len(live)} listings found (had {prev}); kept previous listings to be safe" if live else
                "no listings recognised on the website; kept previous listings")
-        status[code] = dict(st, ok=trusted, found=n_now, added=added, removed=removed, changed=changed, msg=msg)
+        status[code] = dict(st, ok=trusted, found=n_now, added=added, removed=removed, changed=changed, msg=msg,
+                            last_ok=st["checked"] if trusted else status.get(code, {}).get("last_ok"))
         added_total += added
         removed_total += removed
         print(f"{code} {cfg['name']}: {msg}; +{added} new, -{removed} removed, {changed} updated")
@@ -807,6 +976,7 @@ def run(only=None, dry=False, verbose=False):
             status[code] = dict(status.get(code, {}), name=cfg["name"], ok=False, checked=NOW.isoformat().replace("+00:00", "Z"),
                                 msg=f"updater error ({type(e).__name__}); kept previous listings")
 
+    write_news(news, cuts, fx)
     db["listings"] = sorted(old, key=lambda x: (list(SOURCES).index(x["src"]) if x["src"] in SOURCES else 99,
                                                   x.get("price") or 10**12, x["url"]))
     db["sources"] = status

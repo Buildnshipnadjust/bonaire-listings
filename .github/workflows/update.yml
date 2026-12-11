@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  issues: write        # a new issue = an email to you about new listings
 
 concurrency:
   group: update-listings
@@ -34,3 +35,12 @@ jobs:
           git commit -m "Listings update $(date -u '+%Y-%m-%d %H:%M') UTC" || echo "Nothing changed"
           git pull --rebase --autostash || true
           git push
+
+      - name: Email about new listings
+        if: hashFiles('new_listings.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title=$(head -n 1 new_listings.md)
+          tail -n +2 new_listings.md > issue_body.md
+          gh issue create --title "$title" --body-file issue_body.md

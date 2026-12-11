@@ -769,7 +769,39 @@ select{height:44px;border-radius:10px;border:1px solid var(--line);background:va
 .ph{aspect-ratio:16/9;background:var(--chip);position:relative;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph.none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:14px;text-align:center;padding:12px;aspect-ratio:16/5}
-.ph .who{position:absolute;left:10px;bottom:10px;background:#10262bd9;color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px}
+.ph.multi{z-index:2}
+.strip{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.strip>a{flex:0 0 100%;height:100%;scroll-snap-align:start}
+.pcount{position:absolute;right:10px;bottom:10px;background:#10262bd9;color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;pointer-events:none}
+.pnav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:#ffffffe6;color:#10262b;font:700 20px/1 Outfit,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 6px #0005;display:grid;place-items:center}
+.pnav.prev{left:8px}.pnav.next{right:8px}
+@media(hover:none){.pnav{display:none}}
+.eur{font-size:15px;font-weight:500;color:var(--mut);margin-left:6px;white-space:nowrap}
+.card .sub{margin:0;font-size:14px;color:var(--mut)}
+.card .sub s{color:var(--new)}
+.bval small{display:block;font-size:16px;font-weight:500;color:var(--mut);margin-top:2px}
+.srcnote{display:grid;gap:8px;margin-top:12px}
+.srcnote p{margin:0;padding:12px 14px;border-radius:12px;background:light-dark(#fff6e5,#2a2108);border:1px solid light-dark(#f3d9a4,#4a3a10);font-size:15px}
+.srcnote a{font-weight:600;color:var(--ink)}
+/* costs & loan */
+.calc{border-top:1px solid var(--line)}
+.calc .lead{margin:6px 0 14px;color:var(--mut);max-width:72ch}
+.cform{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.cform label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.cform input,.cform select{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:16px Outfit,system-ui,sans-serif;width:100%}
+.calc details{margin-top:12px}.calc summary{cursor:pointer;color:var(--mut);min-height:36px;font-size:15px}
+.cres{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.cbox h3{margin:0 0 8px;font-size:18px}
+.cbox table{width:100%;border-collapse:collapse;font-size:15px}
+.cbox td{padding:6px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+.cbox tr:last-child td{border-bottom:0}
+.cbox td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cbox td small{display:block;color:var(--mut);font-size:13px}
+.cbox tr.tot td{font-weight:700;font-size:17px;border-top:2px solid var(--ink)}
+.big{font-size:30px;font-weight:700;line-height:1.1}
+.cnote{font-size:13px;color:var(--mut);margin:8px 0 0}
 .cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card .top{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut)}
 .card h3{margin:2px 0 0;font-size:19px;line-height:1.25;font-weight:600;display:flex;gap:6px;align-items:baseline}
@@ -808,6 +840,7 @@ h2{font-size:24px;margin:0;line-height:1.2}
     <div class="ubtns"><button type="button" class="sbtn" id="updNow">Check now</button><button type="button" class="sbtn" id="updSet" aria-expanded="false" aria-controls="setp">Settings</button></div>
   </section>
   <p class="newnote" id="newnote" hidden></p>
+  <p class="meta" style="margin-top:8px"><a href="#calc">Buying costs and loan calculator</a></p>
   <section class="setp" id="setp" hidden aria-label="Update settings">
     <h2>Automatic updates</h2>
     <p>New listings come from your own free GitHub page, which reads the agency websites every 6 hours. Fill in the GitHub username you made for it.</p>
@@ -872,20 +905,45 @@ h2{font-size:24px;margin:0;line-height:1.2}
       <option value="plot">Largest plot</option><option value="bd">Most bedrooms</option><option value="ar">Neighbourhood A–Z</option>
     </select>
   </div>
+  <div class="srcnote" id="srcnote"></div>
   <section class="grid" id="list" aria-label="Listings"></section>
   <div class="more"><button type="button" class="btn" id="moreBtn" hidden>Show more</button></div>
 </div></main>
+
+<section class="band calc" id="calc" aria-labelledby="calcH"><div class="wrap">
+  <h2 id="calcH">Buying costs and loan calculator</h2>
+  <p class="lead">What a home on Bonaire costs on top of the price, and what a loan would cost per month. Tap “Costs” on a listing to fill in its price. These are estimates; the notary and your bank give the exact amounts.</p>
+  <div class="cform">
+    <label>Purchase price (US$)<input id="cPrice" inputmode="numeric" autocomplete="off" value="500,000"></label>
+    <label>The home will be<select id="cUse"><option value="main">Our main home (living on Bonaire)</option><option value="second" selected>A second / holiday home</option></select></label>
+    <label>Own money (% of price)<input id="cDown" type="number" inputmode="decimal" min="0" max="100" step="5" value="40"></label>
+    <label>Interest rate (% per year)<input id="cRate" type="number" inputmode="decimal" min="0" max="25" step="0.1" value="6.5"></label>
+    <label>Loan term (years)<input id="cYears" type="number" inputmode="numeric" min="1" max="40" step="1" value="20"></label>
+  </div>
+  <details><summary>Change the cost assumptions</summary>
+    <div class="cform" style="margin-top:8px">
+      <label>Transfer tax (%)<input id="cTax" type="number" inputmode="decimal" step="0.1" value="5"></label>
+      <label>Notary (% of price)<input id="cNot" type="number" inputmode="decimal" step="0.1" value="1.5"></label>
+      <label>Land registry &amp; searches (US$, estimate)<input id="cReg" inputmode="numeric" value="500"></label>
+      <label>Mortgage deed &amp; bank fees (% of loan, estimate)<input id="cDeed" type="number" inputmode="decimal" step="0.1" value="1"></label>
+      <label>Yearly tax, main home (% of value)<input id="cT1" type="number" inputmode="decimal" step="0.01" value="0.345"></label>
+      <label>Yearly tax, second home (% of value)<input id="cT2" type="number" inputmode="decimal" step="0.01" value="0.91"></label>
+    </div></details>
+  <div class="cres" id="cOut" aria-live="polite"></div>
+  <p class="cnote">Transfer tax, notary and yearly tax rates are those Sunbelt Realty prints on its listing sheets (<a href="https://www.sunbeltbonaire.com/en/properties/buy-real-estate/bona-bista-a13/download" target="_blank" rel="noopener">example</a>). Land registry, search and mortgage-deed amounts are estimates. Interest: Bonaire banks have charged around 6.5–8% and often ask buyers who live abroad for 30–40% own money; a loan from your own bank at home may be cheaper. Homes on long-lease land also pay a yearly ground rent (canon), and apartments in a complex usually a monthly owners' association fee; both are on the listing. Not financial or legal advice.</p>
+</div></section>
 
 <footer class="band" style="border-top:1px solid var(--line)"><div class="wrap">
   <h2>About this data</h2>
   <p class="fine">Set your filters and tap Search. Tap a listing to open the agency's own page in a new tab, with all photos and the current price. Photos load straight from the agency websites, so they need an internet connection; if a picture is missing, the listing page has it.</p>
   <p class="fine"><b>Updates.</b> With automatic updates set up, a small program on your free GitHub page reads the agency websites every 6 hours. This page fetches the result each time you open it, and again every 6 hours while it stays open. Without it, you see the built-in list. Status per agency is shown below.</p>
+  <p class="fine" id="fxnote"></p>
   <p class="fine"><b>The map</b> shows satellite imagery from Esri. Circles mark the neighbourhood, not the exact plot; use the Google Earth or Maps button on a listing for its street.</p>
-  <p class="fine"><b>Listing dates</b> come from what each agency shows or reveals through its photo and record dates; 7th Heaven's are estimates (≈). “Listed before” means the home was already online by then. Homes found by the updater get the date it first saw them. A few homes are listed by two agencies and appear twice. Euro prices are converted at €1 ≈ $1.15 only for the budget filter and sorting.</p>
+  <p class="fine"><b>Listing dates</b> come from what each agency shows or reveals through its photo and record dates; 7th Heaven's are estimates (≈). “Listed before” means the home was already online by then. Homes found by the updater get the date it first saw them. A few homes are listed by two agencies and appear twice. Prices stay in the agency's own currency; the smaller amount next to it is the conversion.</p>
   <ul class="src-list" id="srcs"></ul>
 </div></footer>
 
-<script type="application/json" id="snap">{"version":1,"updated":"2026-12-11T10:25:37Z","runs":1,"note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).","sources":{"SB":{"name":"Sunbelt Realty","ok":false,"found":57,"checked":"2026-12-11T10:25:37Z","msg":"could not read the website (HTTPError: HTTP Error 403: Forbidden); kept previous listings"},"RM":{"name":"7th Heaven Properties","checked":"2026-12-11T10:25:37Z","ok":true,"found":58,"added":2,"removed":0,"changed":1,"msg":"58 listings on 7 page(s)"},"HT":{"name":"Harbourtown Real Estate","checked":"2026-12-11T10:25:37Z","ok":true,"found":28,"added":1,"removed":0,"changed":1,"msg":"28 listings on 3 page(s), 5 marked sold"},"BR":{"name":"Bonaire Real Estate Group","checked":"2026-12-11T10:25:37Z","ok":true,"found":30,"added":2,"removed":0,"changed":3,"msg":"29 listings on 3 page(s)"},"QV":{"name":"Qvillas","checked":"2026-12-11T10:25:37Z","ok":true,"found":28,"added":1,"removed":0,"changed":0,"msg":"28 listings on 2 page(s), 1 marked sold"},"LX":{"name":"Lux Realty Bonaire (on Second Home)","checked":"2026-12-11T10:25:37Z","ok":true,"found":4,"added":0,"removed":0,"changed":0,"msg":"4 listings on 2 page(s)"},"PV":{"name":"Private seller (on Second Home)","checked":"2026-12-11T10:25:37Z","ok":true,"found":1,"added":0,"removed":0,"msg":"checked page still exists"},"SW":{"name":"Sunwise Bonaire","checked":"2026-12-11T10:25:37Z","ok":true,"found":1,"added":0,"removed":0,"msg":"checked page still exists"}},"listings":[{"src":"SB","title":"Resort Bonaire Hardin","note":"Vacation apartments","area":"bel","price":195000,"cur":"$","status":"a","kind":"a","beds":1,"baths":1,"size":"","url":"https://www.sunbeltbonaire.com/en/for-sale/resort-bonaire-hardin-vacation-apartments","listed":"2026-10-01","dq":"x","hid":0,"photo":"https://www.sunbeltbonaire.com/media/properties/01m3w9a6sghmfhfahgy2efbnh7/01m3wb8v04z6hmk6r2vygy4m8t/1920.jpeg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
+<script type="application/json" id="snap">{"version":1,"updated":"2026-12-11T10:29:30Z","runs":2,"note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).","sources":{"SB":{"name":"Sunbelt Realty","ok":false,"found":57,"checked":"2026-12-11T10:29:30Z","msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check","last_ok":"2026-12-08T12:00:00Z"},"RM":{"name":"7th Heaven Properties","checked":"2026-12-11T10:29:30Z","ok":true,"found":58,"added":0,"removed":0,"changed":0,"msg":"58 listings on 7 page(s)","last_ok":"2026-12-11T10:29:30Z"},"HT":{"name":"Harbourtown Real Estate","checked":"2026-12-11T10:29:30Z","ok":true,"found":28,"added":0,"removed":0,"changed":0,"msg":"28 listings on 3 page(s), 5 marked sold","last_ok":"2026-12-11T10:29:30Z"},"BR":{"name":"Bonaire Real Estate Group","checked":"2026-12-11T10:29:30Z","ok":true,"found":29,"added":0,"removed":1,"changed":0,"msg":"29 listings on 3 page(s)","last_ok":"2026-12-11T10:29:30Z"},"QV":{"name":"Qvillas","checked":"2026-12-11T10:29:30Z","ok":false,"found":28,"added":1,"removed":0,"changed":0,"msg":"could not read the website (URLError: \u003curlopen error timed out>); kept previous listings","last_ok":"2026-12-11T10:25:37Z"},"LX":{"name":"Lux Realty Bonaire (on Second Home)","checked":"2026-12-11T10:29:30Z","ok":true,"found":4,"added":0,"removed":0,"changed":0,"msg":"4 listings on 2 page(s)","last_ok":"2026-12-11T10:29:30Z"},"PV":{"name":"Private seller (on Second Home)","checked":"2026-12-11T10:29:30Z","ok":true,"found":1,"added":0,"removed":0,"msg":"checked page still exists","last_ok":"2026-12-11T10:29:30Z"},"SW":{"name":"Sunwise Bonaire","checked":"2026-12-11T10:29:30Z","ok":true,"found":1,"added":0,"removed":0,"msg":"checked page still exists","last_ok":"2026-12-11T10:29:30Z"}},"listings":[{"src":"SB","title":"Resort Bonaire Hardin","note":"Vacation apartments","area":"bel","price":195000,"cur":"$","status":"a","kind":"a","beds":1,"baths":1,"size":"","url":"https://www.sunbeltbonaire.com/en/for-sale/resort-bonaire-hardin-vacation-apartments","listed":"2026-10-01","dq":"x","hid":0,"photo":"https://www.sunbeltbonaire.com/media/properties/01m3w9a6sghmfhfahgy2efbnh7/01m3wb8v04z6hmk6r2vygy4m8t/1920.jpeg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
 {"src":"SB","title":"Suikerpalm 59","note":"No obligation to build","area":"sp","price":207500,"cur":"$","status":"a","kind":"l","beds":0,"baths":0,"size":"plot 752 m²","url":"https://www.sunbeltbonaire.com/en/for-sale/suikerpalm-59-building-lot-with-no-obligation-to-build","listed":"2026-09-08","dq":"b","hid":0,"photo":"https://www.sunbeltbonaire.com/media/properties/01m2014py3c4y3b33hghqkc8rg/01m201k156re9m7gf912knj5j4/1920.jpeg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
 {"src":"SB","title":"Bridanda Boutique Resort studio","note":"Private porch, shared pool","area":"hato","price":209000,"cur":"€","status":"a","kind":"a","beds":1,"baths":1,"size":"38 m²","url":"https://www.sunbeltbonaire.com/en/for-sale/boutique-resort-studio-a-studio-with-private-porch-and-a-communal-swimming-pool","listed":"2026-08-07","dq":"b","hid":0,"photo":"https://www.sunbeltbonaire.com/media/properties/01kzdzr7t8yapfmbt4b43v0ev4/01m20469fbn2y1rcq5834900z6/1920.jpeg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
 {"src":"SB","title":"Pure36 lot 5","note":"Building permit requested","area":"bb","price":220000,"cur":"$","status":"a","kind":"l","beds":0,"baths":0,"size":"plot 742 m²","url":"https://www.sunbeltbonaire.com/en/for-sale/pure36-lot-5-spacious-building-plot-including-requested-building-permit","listed":"2026-09-25","dq":"x","hid":0,"photo":"https://www.sunbeltbonaire.com/media/properties/01m3cwp60r0vjysswwmp549a21/01m3wncpfc7vwfqyw0mqtmb3fa/1920.jpeg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
@@ -1057,7 +1115,6 @@ h2{font-size:24px;margin:0;line-height:1.2}
 {"src":"BR","title":"Crown Terrace 31","note":"","area":"sab","price":1995000,"cur":"$","status":"a","kind":"h","beds":4,"baths":4.5,"size":"405 m² · plot 1,827 m²","url":"https://bonairerealestategroup.com/property/crown-terrace-31/","listed":"2026-11-10","dq":"x","hid":0,"photo":"https://bonairerealestategroup.com/wp-content/uploads/terrace-31-grace-media-bonaire-16-768x576.jpg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
 {"src":"BR","title":"Kibra'i Montaña","note":"New construction, call for price","area":"mon","price":null,"cur":"$","status":"a","kind":"h","beds":4,"baths":4.5,"size":"249 m² · plot 2,750 m²","url":"https://bonairerealestategroup.com/property/kibrai-montana-new-construction/","listed":"2026-10-01","dq":"x","hid":0,"photo":"https://bonairerealestategroup.com/wp-content/uploads/13-18-592x444.jpg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
 {"src":"BR","title":"Sirena Residence","note":"Call for price","area":"kra","price":null,"cur":"$","status":"s","kind":"h","beds":3,"baths":2.5,"size":"123 m² · plot 535 m²","url":"https://bonairerealestategroup.com/property/sirena-residence-coming-soon/","listed":"2026-11-01","dq":"x","hid":0,"photo":"https://bonairerealestategroup.com/wp-content/uploads/Kaya-Sirena-9-A7-592x444.jpg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
-{"src":"BR","title":"Vista Royal Village","note":"","area":"vr","price":null,"cur":"$","status":"s","kind":"h","beds":3,"baths":2,"size":"","url":"https://bonairerealestategroup.com/property/vista-royal-village/","listed":"2026-11-30","dq":"x","hid":0,"photo":"https://bonairerealestategroup.com/wp-content/uploads/2024/03/Tablet-vector-blue-small-300px.png","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":1},
 {"src":"QV","title":"Apartment Resort Bonaire","note":"","area":"bel","price":210000,"cur":"$","status":"a","kind":"a","beds":1,"baths":0,"size":"77 m²","url":"https://www.qvillas.com/en/for-sale/apartment-resort-bonaire","listed":"2025-10-06","dq":"x","hid":0,"photo":"https://qvillas.com/media/CACHE/images/properties/2025/10/06/97_eeg_boulevard-true_media_culture-11/9ed4b577fecf39f4c50e51bcf8b3b3ab.webp","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
 {"src":"QV","title":"Crown Terrace 59","note":"","area":"sab","price":350000,"cur":"$","status":"a","kind":"l","beds":0,"baths":0,"size":"plot 1,846 m²","url":"https://www.qvillas.com/en/for-sale/crown-terrace-59","listed":"2026-08-05","dq":"x","hid":0,"photo":"https://qvillas.com/media/CACHE/images/properties/2026/08/05/Oceanfront-plot_1_1/cc14c218507341389856fca16f4d6927.webp","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
 {"src":"QV","title":"Sorobon Bay Hotel, apt 3","note":"","area":"lac","price":475000,"cur":"$","status":"a","kind":"a","beds":1,"baths":0,"size":"85 m²","url":"https://www.qvillas.com/en/for-sale/sorobon-bay-hotel-apartment-3","listed":"2026-06-24","dq":"x","hid":0,"photo":"https://qvillas.com/media/CACHE/images/properties/2026/06/24/sorobon-luxury-resort-8/2bb7403c5e1b24c027524d2c94796605.webp","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
@@ -1089,8 +1146,8 @@ h2{font-size:24px;margin:0;line-height:1.2}
 {"src":"LX","title":"Building plot in Sabadeco","note":"Near the sea, freehold","area":"sab","price":298000,"cur":"$","status":"a","kind":"l","beds":0,"baths":0,"size":"plot 1,566 m²","url":"https://www.secondhome.nl/en/property/bonaire/sabadeco/land-65553/","listed":"","dq":"","hid":0,"photo":"https://api.secondhome.nl/uploads/object/768x432/e6aa87f3bd0f0f1e25edc487b2ce0498a0506adc.jpg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
 {"src":"LX","title":"Villa in Vista Royal","note":"New build","area":"vr","price":750000,"cur":"$","status":"a","kind":"h","beds":4,"baths":3,"size":"208 m² · plot 947 m²","url":"https://www.secondhome.nl/en/property/bonaire/kralendijk/villa-17226/","listed":"","dq":"","hid":0,"photo":"https://api.secondhome.nl/uploads/object/768x432/62a1e312ca5d6ad2b3fa89bdd817befe54cd79be.jpg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
 {"src":"LX","title":"Villa in Sabadeco","note":"","area":"sab","price":1750000,"cur":"$","status":"a","kind":"h","beds":3,"baths":2,"size":"496 m²","url":"https://www.secondhome.nl/en/property/bonaire/sabadeco/villa-19993/","listed":"","dq":"","hid":0,"photo":"https://api.secondhome.nl/uploads/object/768x432/0732a075cc0048c1b99fbb5f1914ac2070415f69.jpg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
-{"src":"PV","title":"Crown Park 1","note":"Sold by the owner, corner lot","area":"sab","price":849000,"cur":"$","status":"a","kind":"h","beds":0,"baths":0,"size":"168 m² · plot 955 m²","url":"https://www.secondhome.nl/en/property/bonaire/sabadeco/villa-98951/","listed":"","dq":"","hid":0,"photo":"","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
-{"src":"SW","title":"Kas Bougainville","note":"Bahia, boat and dock included; posted Jan 2026","area":"lec","price":780000,"cur":"$","status":"a","kind":"h","beds":2,"baths":2,"size":"","url":"https://sunwisebonaire.com/blog/bonaire-investment-opportunity/","listed":"2026-01-15","dq":"x","hid":0,"photo":"","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0}]}</script>
+{"src":"PV","title":"Crown Park 1","note":"Sold by the owner, corner lot","area":"sab","price":849000,"cur":"$","status":"a","kind":"h","beds":0,"baths":0,"size":"168 m² · plot 955 m²","url":"https://www.secondhome.nl/en/property/bonaire/sabadeco/villa-98951/","listed":"","dq":"","hid":0,"photo":"https://api.secondhome.nl/uploads/object/1200x630/1258f056e14a8778a289460dbdfdb6e4cfad7763.jpeg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
+{"src":"SW","title":"Kas Bougainville","note":"Bahia, boat and dock included; posted Jan 2026","area":"lec","price":780000,"cur":"$","status":"a","kind":"h","beds":2,"baths":2,"size":"","url":"https://sunwisebonaire.com/blog/bonaire-investment-opportunity/","listed":"2026-01-15","dq":"x","hid":0,"photo":"https://sunwisebonaire.com/wp-content/uploads/2026/01/buz7c6bdku97auyqqpak.jpg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0}],"fx":{"usd_per_eur":1.0864,"date":"2026-12-09","source":"ECB"}}</script>
 <script>
 /* @preserve
  * Leaflet 1.9.4+v1.d15112c, a JS library for interactive maps. https://leafletjs.com
@@ -1132,7 +1189,7 @@ const SRC={
 const KIND={h:"House / villa",a:"Apartment",l:"Land",c:"Commercial / multi-unit"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const EUR=1.15, DAY=864e5, H6=6*3600e3;
+let FX=1.0864; const DAY=864e5, H6=6*3600e3;
 const num=s=>+String(s).replace(/,/g,"");
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},
   set(k,v){try{localStorage.setItem(k,v);return localStorage.getItem(k)===v}catch(e){return false}}};
@@ -1153,6 +1210,8 @@ const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","De
 const mlabel=dt=>{const d=new Date(dt+"T12:00:00Z");return MON[d.getUTCMonth()]+" "+d.getUTCFullYear();};
 const dlabel=dt=>{const d=new Date(dt+"T12:00:00Z");return d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear();};
 const money=(v,c)=>(c||"$")+Math.round(v).toLocaleString("en-US");
+const toEur=usd=>{const e=usd/FX,st=e>=1e4?100:e>=1e3?10:1;return Math.round(e/st)*st;};
+const other=x=>x.c==="€"?"≈ "+money(Math.round(x.p*FX/100)*100,"$"):"≈ "+money(toEur(x.p),"€");
 const short=v=>v>=1e6?"$"+(v/1e6).toFixed(v>=1e7?0:2).replace(/\.?0+$/,"")+"M":"$"+Math.round(v/1e3)+"k";
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?"just now":m<60?m+" min ago":m<36*60?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago";};
 
@@ -1163,11 +1222,12 @@ const toItem=(r,i)=>{
   if(m1)liv=num(m1[1]);if(m2)plot=num(m2[1]);if(m3)plot=Math.round(+m3[1]*4046.86);
   if(k==="l"&&liv&&!plot){plot=liv;liv=null;}if(k==="c")liv=null;
   const p=typeof r.price==="number"?r.price:null,c=r.cur==="€"?"€":"$";
-  const usd=p==null?null:(c==="€"?p*EUR:p);
+  const usd=p==null?null:(c==="€"?p*FX:p);
   const dt=/^\d{4}-\d\d-\d\d$/.test(r.listed||"")?r.listed:"",dq=r.dq||"";
   const dn=dt?Date.parse(dt+"T12:00:00Z")-(dq==="b"?DAY*40:0):null;
   const s=r.src||"?";if(!SRC[s])SRC[s]=[s,""];
-  return{i,s,t:String(r.title||"Listing"),n:String(r.note||""),a:AREAS[r.area]?r.area:"unk",p,c,st:r.status||"a",k,
+  const ims=[...new Set([r.photo,...(Array.isArray(r.photos)?r.photos:[])].filter(u=>/^https:\/\//.test(u||"")))];
+  return{i,s,ims:ims.slice(0,5),t:String(r.title||"Listing"),n:String(r.note||""),a:AREAS[r.area]?r.area:"unk",p,c,st:r.status||"a",k,
     bd:r.beds||0,ba:r.baths||0,sz,im:/^https:\/\//.test(r.photo||"")?r.photo:"",url:/^https:\/\//.test(r.url||"")?r.url:"#",
     usd,liv,plot,ppm:usd&&liv?usd/liv:null,dt,dq,dn,hid:r.hid||0,seen:r.seen||"",
     was:typeof r.was==="number"?r.was:null,chg:r.chg||""};};
@@ -1206,7 +1266,7 @@ const matchBase=(x,st)=>{const q=st.q.trim().toLowerCase(),bd=+st.beds;
     &&(!q||(x.t+" "+x.n+" "+AREAS[x.a][0]+" "+SRC[x.s][0]).toLowerCase().includes(q));};
 const inBudget=(x,st)=>!st.max||(x.usd!=null&&x.usd<=st.max);
 const preview=()=>{const base=LS.filter(x=>matchBase(x,F)),n=base.filter(x=>inBudget(x,F)).length;
-  $("bval").textContent=F.max?"Up to "+money(F.max):"Any price";
+  $("bval").innerHTML=F.max?"Up to "+money(F.max)+"<small>≈ "+money(toEur(F.max),"€")+"</small>":"Any price";
   const noPrice=F.max?base.filter(x=>x.usd==null).length:0;
   $("bcount").textContent=n+" of "+base.length+" listings"+(noPrice?" (+"+noPrice+" price on request)":"");
   for(const b of $("presets").children)b.setAttribute("aria-pressed",String(+b.dataset.v===F.max));
@@ -1233,17 +1293,22 @@ const card=x=>{
   const b=(x.st==="p"?'<span class="badge b-p">Under offer</span>':x.st==="s"?'<span class="badge b-s">Coming soon</span>':"")+
     (forYou(x)?'<span class="badge b-y">New for you</span>':isNew(x)?'<span class="badge b-n">New</span>':"")+
     (isCut(x)?'<span class="badge b-n">Price cut</span>':"");
-  const price=x.p==null?"Price on request":money(x.p,x.c)+(isCut(x)?'<small class="cut">'+money(x.was,x.c)+"</small>":x.c==="€"?"<small>≈ "+short(x.usd)+"</small>":x.ppm?"<small>"+money(x.ppm)+"/m²</small>":"");
+  const price=x.p==null?"Price on request":money(x.p,x.c)+'<span class="eur">'+other(x)+'</span>';
+  const sub=[isCut(x)?"was <s>"+money(x.was,x.c)+"</s>":"",x.ppm?money(x.ppm)+"/m²":""].filter(Boolean).join(" · ");
   const spec=[x.bd?x.bd+" bd":"",x.ba?x.ba+" ba":"",x.sz].filter(Boolean).join(" · ");
-  const meta=[listed(x),SRC[x.s][0]].filter(Boolean).join(" · ");
-  const ph=x.im?'<div class="ph"><img src="'+esc(x.im)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>':'<div class="ph none">'+NOPH+'</div>';
+  const meta=[listed(x),SRC[x.s][0],stale(x.s)?"checked "+fmtDate(lastOk(x.s)):""].filter(Boolean).join(" · ");
+  const img=(u,i)=>'<img src="'+esc(u)+'" alt="'+(i?"":esc(x.t))+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
+  const ph=!x.ims.length?'<div class="ph none">'+NOPH+'</div>':x.ims.length===1?'<div class="ph">'+img(x.ims[0],0)+'</div>':
+    '<div class="ph multi"><div class="strip">'+x.ims.map((u,i)=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener" tabindex="-1">'+img(u,i)+'</a>').join("")+'</div>'+
+    '<span class="pcount">1/'+x.ims.length+'</span><button type="button" class="pnav prev" aria-label="Previous photo">‹</button><button type="button" class="pnav next" aria-label="Next photo">›</button></div>';
   return '<article class="card"><a class="cover" href="'+esc(x.url)+'" target="_blank" rel="noopener" aria-label="'+esc("Open "+x.t+" on "+SRC[x.s][0]+" in a new tab")+'"></a>'+ph+
    '<div class="cb"><div class="top"><span>'+esc(AREAS[x.a][0])+'</span><span class="badges">'+b+'</span></div>'+
    '<h3>'+esc(x.t)+ARROW+'</h3><p class="note">'+esc([KIND[x.k],x.n].filter(Boolean).join(" · "))+'</p>'+
-   '<p class="price">'+price+'</p>'+(spec?'<p class="spec">'+esc(spec)+'</p>':"")+
+   '<p class="price">'+price+'</p>'+(sub?'<p class="sub">'+sub+'</p>':"")+(spec?'<p class="spec">'+esc(spec)+'</p>':"")+
    '<p class="src">'+esc(meta)+'</p>'+
    '<div class="acts"><a class="btn" href="'+esc(gEarthQ(x))+'" target="_blank" rel="noopener">Google Earth</a>'+
    '<a class="btn" href="'+esc(gMaps(x))+'" target="_blank" rel="noopener">Maps</a>'+
+   (x.usd?'<button type="button" class="btn" data-calc="'+x.i+'">Costs</button>':"")+
    (x.a!=="unk"?'<button type="button" class="btn ico" data-show="'+x.i+'" aria-label="Show on the island map" title="Show on the island map">'+PIN+'</button>':"")+'</div></div></article>';};
 
 let counts={};
@@ -1257,7 +1322,7 @@ const render=()=>{
   if(S.area){const pr=cur.filter(x=>x.usd!=null).map(x=>x.usd);const a=AREAS[S.area];
     $("coName").textContent=a[0];$("coInfo").textContent=cur.length+" listing"+(cur.length===1?"":"s")+(pr.length?" · "+short(Math.min(...pr))+" – "+short(Math.max(...pr)):"");
     $("coEarth").href=gEarthAt(a[1],a[2],1800);$("callout").classList.add("on");}else $("callout").classList.remove("on");
-  drawMarkers();save();};
+  srcNotes();drawMarkers();save();};
 
 /* map */
 let map=null,layer=null,labels=null;
@@ -1307,6 +1372,12 @@ const initMap=()=>{
 
 /* data: built-in snapshot, newest copy kept by the browser, and the 6-hourly updates */
 let lastCheck=0,checking=false,lastErr="";
+const lastOk=k=>((DB.sources||{})[k]||{}).last_ok||"";
+const stale=k=>{const st=(DB.sources||{})[k];if(!st||st.ok!==false)return false;const t=Date.parse(st.last_ok||"");return !t||Date.now()-t>24*3600e3;};
+const srcNotes=()=>{$("srcnote").innerHTML=Object.keys(SRC).filter(k=>stale(k)&&(!S.agency||S.agency===k)&&LS.some(x=>x.s===k)).map(k=>{
+    const n=LS.filter(x=>x.s===k).length,st=DB.sources[k],blocked=/403|refuses/.test(st.msg||"");
+    return '<p><b>'+esc(SRC[k][0])+'</b> '+(blocked?"doesn't allow automatic updates":"couldn't be read for a while")+'. Its '+n+' listings here are as checked on '+fmtDate(st.last_ok)+
+      (SRC[k][1]?'. <a href="'+esc(SRC[k][1])+'" target="_blank" rel="noopener">See all current '+esc(SRC[k][0].split(" (")[0])+' listings on their website →</a>':".")+'</p>';}).join("");};
 const fmtDate=iso=>{const d=new Date(iso);return isNaN(d)?"":d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear();};
 const updStatus=()=>{
   const el=$("upd"),t=Date.parse(DB.updated||"");let s="idle",msg;
@@ -1323,10 +1394,14 @@ const metaLine=()=>{const avail=LS.filter(x=>x.st==="a").length,ag=new Set(LS.ma
   $("meta").textContent=LS.length+" listings from "+ag+" agencies ("+avail+" for sale, "+(LS.length-avail)+" under offer or coming soon).";
   $("srcs").innerHTML=Object.keys(SRC).filter(k=>LS.some(x=>x.s===k)||(DB.sources||{})[k]).map(k=>{const v=SRC[k],st=(DB.sources||{})[k]||{},n=LS.filter(x=>x.s===k).length;
     const when=st.checked?Date.parse(st.checked):0;
-    const line=st.ok===false?'<span class="bad">Couldn\'t read the website '+(when?ago(when):"")+' — showing earlier data</span>':
+    const okt=Date.parse(st.last_ok||"");
+    const line=st.ok===false?(stale(k)?'<span class="bad">'+(/403|refuses/.test(st.msg||"")?"Doesn't allow automatic updates":"Couldn't be read lately")+' — listings as of '+fmtDate(st.last_ok)+'</span>':
+      '<span>'+n+' listing'+(n===1?"":"s")+' · read '+(okt?ago(okt):"earlier")+' (last try failed, retrying)</span>'):
       '<span>'+n+' listing'+(n===1?"":"s")+(when&&DB.runs?' · checked '+ago(when):"")+'</span>';
     return '<li>'+(v[1]?'<a href="'+esc(v[1])+'" target="_blank" rel="noopener">'+esc(v[0])+'</a>':'<b>'+esc(v[0])+'</b>')+line+'</li>';}).join("");};
-const ingest=db=>{DB=db;LS=(db.listings||[]).map(toItem);fillAgencies();metaLine();showNew();render();preview();updStatus();
+const setFx=db=>{const r=db&&db.fx&&+db.fx.usd_per_eur;if(r>0.5&&r<2)FX=r;
+  $("fxnote").innerHTML="<b>Euros.</b> Converted at the European Central Bank rate"+(db&&db.fx&&db.fx.date?" of "+esc(fmtDate(db.fx.date)):"")+": €1 = $"+FX.toFixed(4)+". It updates with the listings.";};
+const ingest=db=>{DB=db;setFx(db);LS=(db.listings||[]).map(toItem);fillAgencies();metaLine();srcNotes();showNew();render();preview();updStatus();calc();
   if(db.updated)store.set("bq-visit",db.updated);};
 const check=async(manual)=>{
   const u=dataUrl();if(!u){updStatus();return;}
@@ -1371,7 +1446,47 @@ $("dlCopy").onclick=()=>{
   $("setMsg").textContent="Downloaded “bonaire-property.html”. Open that file from now on (Chrome menu ⋮ → Downloads).";};
 
 /* events */
-document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"){const p=t.closest(".ph");if(p){p.classList.add("none");p.innerHTML=NOPH;}}},true);
+const countPh=st=>{const p=st.closest(".ph"),c=p&&p.querySelector(".pcount");if(c)c.textContent=(Math.round(st.scrollLeft/Math.max(1,st.clientWidth))+1)+"/"+st.children.length;};
+document.addEventListener("error",e=>{const t=e.target;if(!t||t.tagName!=="IMG")return;const p=t.closest(".ph");if(!p)return;
+  const st=t.closest(".strip");
+  if(st&&st.children.length>1){t.closest("a").remove();if(st.children.length===1){p.classList.remove("multi");p.innerHTML=st.innerHTML.replace(/<\/?a[^>]*>/g,"");}else countPh(st);return;}
+  p.className="ph none";p.innerHTML=NOPH;},true);
+document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("strip"))countPh(t);},true);
+$("list").addEventListener("click",e=>{const b=e.target.closest(".pnav");if(!b)return;e.preventDefault();const st=b.parentNode.querySelector(".strip");
+  st.scrollBy({left:(b.classList.contains("next")?1:-1)*st.clientWidth,behavior:smooth()});});
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-calc]");if(!b)return;const x=LS[+b.dataset.calc];
+  $("cPrice").value=Math.round(x.usd).toLocaleString("en-US");calc();$("calcH").textContent="Costs for "+x.t;
+  $("calc").scrollIntoView({behavior:smooth(),block:"start"});});
+
+/* buying costs and loan */
+const numIn=id=>{const v=parseFloat(String($(id).value).replace(/[^\d.]/g,""));return isFinite(v)?v:0;};
+const both=v=>money(v)+"<small>≈ "+money(toEur(v),"€")+"</small>";
+const calc=()=>{
+  const P=numIn("cPrice"),down=Math.min(100,numIn("cDown"))/100,r=numIn("cRate")/100/12,n=Math.max(1,Math.round(numIn("cYears")))*12;
+  if(!P){$("cOut").innerHTML='<p class="cnote">Fill in a price.</p>';return;}
+  const loan=P*(1-down),tax=P*numIn("cTax")/100,not=P*numIn("cNot")/100,reg=numIn("cReg"),deed=loan>0?loan*numIn("cDeed")/100:0;
+  const costs=tax+not+reg+deed,cash=P*down+costs;
+  const pay=loan<=0?0:r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n,interest=pay*n-loan;
+  const yt=P*numIn($("cUse").value==="main"?"cT1":"cT2")/100;
+  const row=(a,v,sm)=>'<tr><td>'+a+(sm?"<small>"+sm+"</small>":"")+'</td><td>'+both(v)+'</td></tr>';
+  $("cOut").innerHTML=
+   '<div class="cbox"><h3>One-off buying costs</h3><table>'+
+     row("Transfer tax",tax,numIn("cTax")+"% of the price")+row("Notary",not,"≈ "+numIn("cNot")+"% of the price")+
+     row("Land registry &amp; searches",reg,"estimate")+(loan>0?row("Mortgage deed &amp; bank fees",deed,"estimate, only with a loan"):"")+
+     '<tr class="tot"><td>Total on top of the price</td><td>'+both(costs)+'</td></tr></table>'+
+     '<p class="cnote">That is '+(costs/P*100).toFixed(1)+'% of the price.</p></div>'+
+   '<div class="cbox"><h3>Your money and the loan</h3><table>'+
+     row("Own money for the home",P*down,Math.round(down*100)+"% of the price")+row("Plus buying costs",costs)+
+     '<tr class="tot"><td>Cash you need</td><td>'+both(cash)+'</td></tr>'+
+     row("Loan",loan,(loan>0?Math.round((1-down)*100)+"% of the price":"no loan"))+
+     (loan>0?row("Total interest",interest,"over "+Math.round(n/12)+" years at "+numIn("cRate")+"%"):"")+'</table>'+
+     (loan>0?'<p class="cnote" style="margin-top:12px">Monthly loan payment</p><div class="big">'+money(pay)+'</div><p class="cnote" style="margin-top:2px">≈ '+money(toEur(pay),"€")+' a month, fixed (annuity)</p>':"")+'</div>'+
+   '<div class="cbox"><h3>Yearly costs</h3><table>'+
+     row($("cUse").value==="main"?"Ground tax (main home)":"Property tax (second home)",yt,numIn($("cUse").value==="main"?"cT1":"cT2")+"% of the value")+
+     row("Per month",yt/12)+(loan>0?'<tr class="tot"><td>Loan + tax per month</td><td>'+both(pay+yt/12)+'</td></tr>':"")+'</table>'+
+     '<p class="cnote">Plus insurance, water and power, and where it applies, ground rent for long-lease land and owners\' association fees.</p></div>';};
+for(const id of ["cPrice","cUse","cDown","cRate","cYears","cTax","cNot","cReg","cDeed","cT1","cT2"])$(id).addEventListener("input",calc);
+$("cPrice").addEventListener("blur",()=>{const v=numIn("cPrice");if(v)$("cPrice").value=Math.round(v).toLocaleString("en-US");});
 $("budget").addEventListener("input",()=>{F.max=s2v(+$("budget").value);preview();});
 $("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.max=+b.dataset.v;syncUI();preview();});
 $("q").addEventListener("input",()=>{F.q=$("q").value;preview();});
@@ -1391,7 +1506,7 @@ $("list").addEventListener("click",e=>{const b=e.target.closest("[data-show]");i
   if(map){const a=AREAS[x.a];map.setView([a[1],a[2]],Math.max(map.getZoom(),15));}
   document.querySelector(".mapbox").scrollIntoView({behavior:smooth(),block:"start"});});
 
-LS=(DB.listings||[]).map(toItem);fillAgencies();syncUI();initMap();metaLine();showNew();render();preview();updStatus();
+setFx(DB);LS=(DB.listings||[]).map(toItem);fillAgencies();syncUI();initMap();metaLine();srcNotes();showNew();render();preview();updStatus();calc();
 if(DB.updated)store.set("bq-visit",DB.updated);
 if(dataUrl())check();
 }
