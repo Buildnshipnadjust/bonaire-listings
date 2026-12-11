@@ -1,0 +1,72 @@
+name: Update listings
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"      # every 6 hours (00:17, 06:17, 12:17, 18:17 UTC)
+  workflow_dispatch:             # the "Run workflow" button
+    inputs:
+      diagnose:
+        description: "Only test how agency pages are read, change nothing (e.g. RM,CH,RX or ALL)"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - scraper/**
+      - .github/workflows/update-listings.yml
+
+permissions:
+  contents: write
+  issues: write        # a new issue = an email to you about new listings
+
+concurrency:
+  group: update-listings
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scraper/requirements.txt
+
+      - name: Install Playwright
+        run: |
+          pip install -r scraper/requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Test how agency pages are read (no changes)
+        if: github.event_name == 'workflow_dispatch' && inputs.diagnose != ''
+        run: |
+          codes="${{ inputs.diagnose }}"
+          if [ "$codes" = "ALL" ]; then codes="SB,RM,HT,BR,QV,LX,RX,CH"; fi
+          python -m scraper --diagnose "$codes"
+
+      - name: Read the agency websites
+        if: github.event_name != 'workflow_dispatch' || inputs.diagnose == ''
+        run: python -m scraper --verbose
+
+      - name: Save listings.json and the website
+        if: github.event_name != 'workflow_dispatch' || inputs.diagnose == ''
+        run: |
+          git config user.name "listings-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add listings.json index.html
+          git commit -m "Listings update $(date -u '+%Y-%m-%d %H:%M') UTC" || echo "Nothing changed"
+          git pull --rebase --autostash || true
+          git push
+
+      - name: Email about new listings
+        if: hashFiles('new_listings.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title=$(head -n 1 new_listings.md)
+          tail -n +2 new_listings.md > issue_body.md
+          gh issue create --title "$title" --body-file issue_body.md

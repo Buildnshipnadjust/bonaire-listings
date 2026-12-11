@@ -1,14 +1,15 @@
 # Bonaire listings
 
 Property for sale on Bonaire from Sunbelt Realty, 7th Heaven Properties, Harbourtown,
-Bonaire Real Estate Group, Qvillas, Lux Realty and a few single listings, on one map.
+Bonaire Real Estate Group, Qvillas, Lux Realty, RE/MAX Paradise Homes, Caribbean Homes and a few
+single listings, on one map.
 
-* `index.html` — the app (same file as `bonaire-property.html`). With GitHub Pages switched on it
-  lives at `https://<your-username>.github.io/bonaire-listings/`.
+* `index.html` — the app, live at `https://buildnshipnadjust.github.io/bonaire-listings/`.
+  It loads this repository's `listings.json` by itself; Settings is only needed for a fork.
 * `listings.json` — the current listings. Rewritten by the updater every 6 hours.
-* `update.py` — the updater. Reads each agency's "for sale" pages and merges new listings,
-  price changes and "under offer" labels into `listings.json`. Standard Python, nothing to install.
-* `.github/workflows/update.yml` — runs `update.py` every 6 hours on GitHub's free servers.
+* `scraper/` — the updater, one module per agency (see `scraper/README.md`).
+  Run it with `python -m scraper --verbose`.
+* `.github/workflows/update-listings.yml` — runs the updater every 6 hours on GitHub's free servers.
 
 ## Is it working?
 
@@ -30,5 +31,5 @@ at the bottom of the page.
 
 ## Run it by hand
 
-    python3 update.py --verbose          # update listings.json
-    python3 update.py --only SB,QV --dry # test two agencies without saving
+    python -m scraper --verbose          # update listings.json
+    python -m scraper --only SB,QV --dry # test two agencies without saving
