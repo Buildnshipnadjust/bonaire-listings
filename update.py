@@ -395,7 +395,7 @@ def find_status(card):
             st = "s"
     return st, st != "a"
 
-BAD_IMG = re.compile(r"\.svg(\?|$)|^data:|placeholder|blank\.|spacer|/logo|logo[-_.]|icon|loader|lazy[-_]?(?:load|img)|gravatar|flag", re.I)
+BAD_IMG = re.compile(r"(?:^|[/_-])(?:avatar|agent|contact|profile)[-_./]|\.svg(\?|$)|^data:|placeholder|blank\.|spacer|/logo|logo[-_.]|icon|loader|lazy[-_]?(?:load|img)|gravatar|flag", re.I)
 
 def best_from_srcset(ss):
     best = None
@@ -564,6 +564,7 @@ def img_key(u):
     u = re.sub(r"^https?://[^/]*optimole\.com/.*?/(https?://)", r"\1", u)
     u = u.split("?")[0].lower()
     u = re.sub(r"-\d{2,4}x\d{2,4}(?=\.\w+$)", "", u)
+    u = re.sub(r"-scaled(?=\.\w+$)", "", u)
     u = re.sub(r"_\d{2,4}x\d{2,4}(?=\.\w+$)", "", u)
     u = re.sub(r"/(thimg_|th)(?=[^/]*$)", "/img_", u)
     u = re.sub(r"/uploads/object/\d+x\d+/", "/uploads/object/", u)
@@ -583,7 +584,7 @@ def img_width(u):
 def pick_gallery(cands, listing_url, first=None, limit=GALLERY_SIZE):
     """Up to `limit` distinct pictures, preferring a size that suits a phone screen (~700 px)."""
     dom = _reg_domain(listing_url)
-    best, order = {}, []
+    best, order, widest = {}, [], {}
     for u in ([first] if first else []) + cands:
         if not u or BAD_IMG.search(u) or not u.startswith("http"):
             continue
@@ -592,13 +593,14 @@ def pick_gallery(cands, listing_url, first=None, limit=GALLERY_SIZE):
             continue
         k = img_key(u)
         w = img_width(u)
+        widest[k] = max(widest.get(k, 0), w or 10**4)
         score = abs(w - 700) if w and w >= 300 else (9000 if w else 2000)
         if k not in best:
             order.append(k)
             best[k] = (score, u)
         elif score < best[k][0]:
             best[k] = (score, u)
-    return [best[k][1] for k in order][:limit]
+    return [best[k][1] for k in order if widest[k] >= 250][:limit]     # all-small pictures are icons or agent photos
 
 def page_images(root, base, skip):
     """Picture links in the main part of a page, in page order."""
@@ -696,7 +698,8 @@ def detail_info(url):
             out["cur"] = _cur(meta.get("product:price:currency", "USD"))
         except ValueError:
             pass
-    noise = lambda n: n.tag not in ("html", "body") and (n.tag in ("header", "footer", "nav", "aside", "form") or NOISE_RE.search(n.a("class") + " " + n.a("id")))
+    site_part = lambda n: n.tag in ("nav", "aside", "form") or (n.tag in ("header", "footer") and n.parent is not None and n.parent.tag in ("body", "html", "#root"))
+    noise = lambda n: n.tag not in ("html", "body") and (site_part(n) or NOISE_RE.search(n.a("class") + " " + n.a("id")))
     main = next((e for e in elems(root) if e.tag == "main"), None) or root
     body = text(main, noise)
     out["text"] = body[:6000]
@@ -807,6 +810,9 @@ def debug_pages(path):
                     n = n.parent
                 print("   ancestors of", e.a("class")[:40], ":", " < ".join(chain[:12]))
                 break
+        if "bonairerealestategroup" in url:
+            cands = page_images(root, url, lambda n: False)
+            print("   raw candidates:", [(c[-60:], img_width(c)) for c in cands if "uploads" in c][:30])
         try:
             print("   gallery found:", [g[-70:] for g in detail_info(url)["gallery"]])
         except Exception as e:
