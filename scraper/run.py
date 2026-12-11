@@ -185,6 +185,23 @@ def run(out_path, only=None, dry=False, verbose=False, fixtures=None, site_html=
             return
         if verbose:
             print(f"   cards found as: {diag['cards']}")
+        also = 0
+        if ag.same_as and ag.ident:            # homes another agency in the app already shows
+            other = BY_CODE.get(ag.same_as)
+            shared = {ag.ident(x["url"]) for x in old if x["src"] == ag.same_as} - {None}
+            dup = {k for k, v in found.items() if ag.ident(v["url"]) in shared}
+            also = len(dup)
+            found = {k: v for k, v in found.items() if k not in dup}
+            if found == {} and also:
+                gone = [x for x in mine]
+                for x in gone:
+                    x["miss"] = x.get("miss", 0) + 1
+                old[:] = [x for x in old if not (x["src"] == code and x.get("miss", 0) >= 2)]
+                status[code] = dict(st, ok=True, last_ok=st["checked"], found=0, added=0, removed=0, changed=0,
+                                    msg=f"all {also} listings are also listed by {other.name if other else ag.same_as} and shown there")
+                print(f"{code} {ag.name}: {status[code]['msg']}")
+                return
+        new_agency = first_run or not status.get(code, {}).get("last_ok")   # its listings aren't "new"
         live = {k: v for k, v in found.items() if v["status"] != "x"}
         sold = {k for k, v in found.items() if v["status"] == "x"}
         per_source = [MAX_DETAIL_PER_SOURCE]
@@ -246,7 +263,7 @@ def run(out_path, only=None, dry=False, verbose=False, fixtures=None, site_html=
                 kind = "h"
             area = find_area(learned, blob, info["_text"], d.get("desc", ""), d.get("text", "")[:3000]) or "unk"
             photo = info.get("photo") or d.get("photo") or ""
-            listed, dq = TODAY, ("b" if first_run else "f")
+            listed, dq = TODAY, ("b" if new_agency else "f")
             if code == "SB" and ulid_date(photo):
                 listed = ulid_date(photo)
                 dq = "b" if re.search(r"/properties/(01kzdz|01m201)", photo, re.I) else "x"
@@ -262,7 +279,7 @@ def run(out_path, only=None, dry=False, verbose=False, fixtures=None, site_html=
             old.append(x)
             by_key[key] = x
             added += 1
-            if not first_run:
+            if not new_agency:
                 news.append(x)
         if trusted:
             missing = [x for x in old if x["src"] == code and listing_key(code, x["url"]) not in seen_keys]
@@ -291,6 +308,8 @@ def run(out_path, only=None, dry=False, verbose=False, fixtures=None, site_html=
         msg = (f"{len(live)} listings on {pages} page(s)" + (f", {len(sold)} marked sold" if sold else "")) if trusted else \
               (f"only {len(live)} listings found (had {prev}); kept previous listings to be safe" if live else
                "no listings recognised on the website; kept previous listings")
+        if also:
+            msg += f" (+{also} also listed by {BY_CODE[ag.same_as].name}, shown there)"
         status[code] = dict(st, ok=trusted, found=n_now, added=added, removed=removed, changed=changed, msg=msg,
                             last_ok=st["checked"] if trusted else status.get(code, {}).get("last_ok"))
         added_total += added

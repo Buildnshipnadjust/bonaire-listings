@@ -116,10 +116,8 @@ class Fetcher:
         raise err
 
     # ------------------------------------------------------------------ headless browser
-    def render(self, url, wait_for=None, scroll=True):
-        """Load a page in headless Chromium and return the HTML after its JavaScript has run."""
-        if self.fixtures is not None:
-            return self.get(url)
+    def _open(self, url, wait_for=None, scroll=True):
+        """Open url in a new browser tab; returns (tab, html). The caller closes the tab."""
         host = urlsplit(url).netloc
         self._check_refused(host, url)
         if not self.allowed(url):
@@ -152,12 +150,65 @@ class Fetcher:
                     page.mouse.wheel(0, 2500)
                     page.wait_for_timeout(600)
             html = page.content()
+            if _bot_check(html):
+                self._refuse(host, url, "the website showed a bot check")
             self.last_buttons = page.eval_on_selector_all(
                 "button, [role=button], a.more, .load-more, .pagination a, nav[aria-label*=agin] a",
                 "els => els.map(e => (e.tagName + '.' + (e.className || '') + ' [' + (e.innerText || '').trim().slice(0, 40) + ']'))")
-            if _bot_check(html):
-                self._refuse(host, url, "the website showed a bot check")
-            return html
+            return page, html
+        except BaseException:
+            page.close()
+            raise
+
+    def render(self, url, wait_for=None, scroll=True):
+        """Load a page in headless Chromium and return the HTML after its JavaScript has run."""
+        if self.fixtures is not None:
+            return self.get(url)
+        page, html = self._open(url, wait_for, scroll)
+        page.close()
+        return html
+
+    def render_pages(self, url, next_page, max_pages, wait_for=None):
+        """For sites whose page numbers are buttons (no page URLs): load the first page in the headless
+        browser, then click "page 2", "page 3", … like a visitor would. Yields the HTML of each page."""
+        if self.fixtures is not None:
+            yield self.get(url)
+            return
+        host = urlsplit(url).netloc
+        page, html = self._open(url, wait_for)
+        try:
+            yield html
+            links = "() => [...document.querySelectorAll('a[href]')].map(a => a.href).join('\\n')"
+            for n in range(2, max_pages + 1):
+                btn = page.locator(next_page(n)).first
+                try:
+                    if btn.count() == 0 or btn.is_disabled():
+                        return
+                    before = page.evaluate(links)
+                    self._wait(host)
+                    btn.scroll_into_view_if_needed(timeout=10000)
+                    btn.click(timeout=15000)
+                except Exception:
+                    return
+                changed = False
+                for _ in range(30):                   # up to ~15 s for the new page to appear
+                    page.wait_for_timeout(500)
+                    try:
+                        if page.evaluate(links) != before:
+                            changed = True
+                            break
+                    except Exception:
+                        pass                          # page is navigating
+                if not changed:
+                    return
+                try:
+                    page.wait_for_load_state("networkidle", timeout=10000)
+                except Exception:
+                    pass
+                for _ in range(3):
+                    page.mouse.wheel(0, 2500)
+                    page.wait_for_timeout(500)
+                yield page.content()
         finally:
             page.close()
 

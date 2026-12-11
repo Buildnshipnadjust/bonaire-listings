@@ -19,6 +19,9 @@ class Agency:
     render: str = "http"           # "http" or "browser" (headless Chromium for JavaScript-built pages)
     wait_for: Optional[str] = None # browser only: CSS selector that appears once listings are rendered
     card: Optional[str] = None     # CSS selector of one listing card (optional; otherwise found automatically)
+    next_page: Optional[Callable[[int], str]] = None  # browser only: selector of the button for page n (no page URLs)
+    same_as: str = ""              # code of an agency that shows the same homes; those are left out here
+    ident: Optional[Callable[[str], Optional[str]]] = None  # listing URL -> id shared with `same_as`
     check_only: bool = False       # single listings: only re-check that the page still exists
     notes: str = ""
 

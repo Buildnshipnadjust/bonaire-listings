@@ -19,10 +19,17 @@ def scrape_agency(ag, fetcher, verbose=False):
     labels_seen = False
     pages = 0
     diag = {"cards": {}, "pages": []}
+    if ag.next_page:
+        clicked = fetcher.render_pages(ag.pages(1), ag.next_page, ag.max_pages, ag.wait_for)
     for n in range(1, ag.max_pages + 1):
-        url = ag.pages(n)
+        url = ag.pages(1 if ag.next_page else n)
         try:
-            page = fetcher.render(url, ag.wait_for) if ag.render == "browser" else fetcher.get(url)
+            if ag.next_page:
+                page = next(clicked, None)
+                if page is None:
+                    break
+            else:
+                page = fetcher.render(url, ag.wait_for) if ag.render == "browser" else fetcher.get(url)
         except HTTPError as e:
             if n > 1 and e.code in (404, 410):
                 break
@@ -93,6 +100,8 @@ def scrape_agency(ag, fetcher, verbose=False):
             print(f"   page {n}: {len(anchors)} links, {new_here} new listings")
         if new_here == 0:
             break
+    if ag.next_page:
+        clicked.close()
     for v in found.values():
         v.pop("_page", None)
     return found, labels_seen, pages, diag
