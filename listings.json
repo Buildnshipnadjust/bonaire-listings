@@ -1,77 +1,77 @@
 {
 "version":1,
-"updated":"2026-12-11T11:16:15Z",
-"runs":5,
+"updated":"2026-12-11T11:21:35Z",
+"runs":6,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-11T11:16:15Z",
+"checked":"2026-12-11T11:21:35Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z"
 },
 "RM":{
 "name":"7th Heaven Properties",
-"checked":"2026-12-11T11:16:15Z",
+"checked":"2026-12-11T11:21:35Z",
 "ok":true,
 "found":58,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-11T11:16:15Z"
+"last_ok":"2026-12-11T11:21:35Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
-"checked":"2026-12-11T11:16:15Z",
+"checked":"2026-12-11T11:21:35Z",
 "ok":true,
 "found":28,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"28 listings on 3 page(s), 5 marked sold",
-"last_ok":"2026-12-11T11:16:15Z"
+"last_ok":"2026-12-11T11:21:35Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
-"checked":"2026-12-11T11:16:15Z",
+"checked":"2026-12-11T11:21:35Z",
 "ok":true,
 "found":29,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"29 listings on 3 page(s)",
-"last_ok":"2026-12-11T11:16:15Z"
+"last_ok":"2026-12-11T11:21:35Z"
 },
 "QV":{
 "name":"Qvillas",
-"checked":"2026-12-11T11:16:15Z",
+"checked":"2026-12-11T11:21:35Z",
 "ok":true,
 "found":27,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"28 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-11T11:16:15Z"
+"last_ok":"2026-12-11T11:21:35Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
-"checked":"2026-12-11T11:16:15Z",
+"checked":"2026-12-11T11:21:35Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-11T11:16:15Z"
+"last_ok":"2026-12-11T11:21:35Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
-"checked":"2026-12-11T11:16:15Z",
+"checked":"2026-12-11T11:21:35Z",
 "ok":true,
-"last_ok":"2026-12-11T11:16:15Z",
+"last_ok":"2026-12-11T11:21:35Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -79,9 +79,9 @@
 },
 "SW":{
 "name":"Sunwise Bonaire",
-"checked":"2026-12-11T11:16:15Z",
+"checked":"2026-12-11T11:21:35Z",
 "ok":true,
-"last_ok":"2026-12-11T11:16:15Z",
+"last_ok":"2026-12-11T11:21:35Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -1366,7 +1366,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/11/l_6a20470b-df52-4a12-91af-a5aae04acd5c.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1391,7 +1392,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/03/l_52886ced-0d34-435c-aabd-4aeb8320d35a.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1416,7 +1418,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/09/l_7307f4c3-2ba3-4c0e-9483-4b1975ecd7f5.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1441,7 +1444,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2024/07/l_b0522bd3-8aeb-4c14-83d8-8a08dedc7a6e.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1466,7 +1470,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/03/l_6568d4b4-577f-498f-8304-5d62e002f91c.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1491,7 +1496,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/10/l_9db3ab85-69e4-4e36-82a7-5f7c0d72ff85.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1516,7 +1522,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/08/l_c7e7832b-2e56-4bf7-8b7b-d022ab275ef4.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1541,7 +1548,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2024/07/l_6538f29729624cb4ad1c81f105fca3d9.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1566,7 +1574,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/11/l_9634c231-19ff-4e6e-8bbd-1df16038bfe1.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1591,7 +1600,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2024/12/l_c5a711fb-0fe7-4271-b93d-29744edccc16.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1616,7 +1626,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/09/l_7df22c6b-1b4f-4b47-8275-1826f98e152d.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1641,7 +1652,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/09/l_4c3a0722-1669-4e36-bb99-b1b17c9dcf36.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1666,7 +1678,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/09/l_6c9802ed-f922-4e0c-a97e-0e8710bf2f73-3.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1691,7 +1704,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2024/07/l_1edd80f1-a97b-46f7-bd9a-bcdb40ab0f05.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1716,7 +1730,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2024/07/l_12ae6e60eab348f28c0ee69466958c9a.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1741,7 +1756,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/03/l_43e00a07-863b-4f07-bd87-71cdd161c0c7.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1766,7 +1782,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/02/l_0bf54cc2-6d66-4920-bd3a-adc9e28ecb10.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1791,7 +1808,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_f476f1c9-9e1d-4437-9969-fbc4a70b7986.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1816,7 +1834,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/04/l_b7d02355-ba91-4f1a-8df3-5dc21596367c.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -1841,7 +1860,8 @@
 "miss":0,
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2024/07/l_e6ee9d94cfa44a249d6b2ca32d2f6351.jpeg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"RM",
@@ -2726,7 +2746,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1219/thimg_6_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -2751,7 +2772,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/870/thimg_1_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -2776,7 +2798,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1207/thimg_Suikerpalm-45_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -2801,7 +2824,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1200/thimg_1_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -2826,7 +2850,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1123/thimg_Hato-Business-Park-render-1_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -2851,7 +2876,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1201/thimg_Hato-Business-Park-render-1_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -2876,7 +2902,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1206/thimg_3_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -2901,7 +2928,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1155/thimg_4_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -2926,7 +2954,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1170/thimg_6_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -2951,7 +2980,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1222/thimg_4_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -2976,7 +3006,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1210/thimg_1_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -3001,7 +3032,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/963/thimg_1_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -3026,7 +3058,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1171/thimg_Foto-met-kader-Crown-Court-4_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -3051,7 +3084,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1136/thimg_1_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -3076,7 +3110,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1003/thimg_1_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -3101,7 +3136,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1185/thimg_3_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -3126,7 +3162,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1137/thimg_1_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -3151,7 +3188,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1011/thimg_Ontwerp-zonder-titel-14-_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -3176,7 +3214,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1217/thimg_1_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -3201,7 +3240,8 @@
 "miss":0,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1165/thimg_3_365x240.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"HT",
@@ -3426,7 +3466,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/5-30-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3451,7 +3492,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/Club-Nautico-3-2026-17-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3476,7 +3518,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/Kaya-Jupiter-AI-Photos-1-768x576.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3501,7 +3544,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/saturnus-appartments-4-grace-media-bonaire-04-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3526,7 +3570,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/Hamlet-Oasis-1035-1-768x576.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3551,7 +3596,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/kaya-di-palomba-5-grace-media-bonaire-09-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3576,7 +3622,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/15-14-768x576.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3601,7 +3648,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/1-45-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3626,7 +3674,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/Hausmann-Follies-14-66-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3651,7 +3700,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/35-4-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3676,7 +3726,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/Kaya-Heru-14-5-1-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3701,7 +3752,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/Crown-Park-3-1-1-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3726,7 +3778,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/vista-royal-8-grace-media-bonaire-02-e1796760757816-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3751,7 +3804,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/boulevard-santa-barbara-50-true-media-culture-34-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3776,7 +3830,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/Untitled-design-10-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3801,7 +3856,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/Stacy-Olson-True-media-culture-01-1-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3826,7 +3882,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/La-Palma-21-9-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3851,7 +3908,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/Harbor-Village-634-43-1-768x576.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3876,7 +3934,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/Bellafont-305_306-True-media-culture-29-1-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -3901,7 +3960,8 @@
 "miss":0,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/Belmar-11-AI-Enhance-Photos-6-592x444.jpg"
-]
+],
+"gal":"2026-12-11"
 },
 {
 "src":"BR",
@@ -5073,8 +5133,13 @@
 "chg":null,
 "miss":0,
 "photos":[
-"https://api.secondhome.nl/uploads/object/768x431/1258f056e14a8778a289460dbdfdb6e4cfad7763.jpeg"
-]
+"https://api.secondhome.nl/uploads/object/768x431/1258f056e14a8778a289460dbdfdb6e4cfad7763.jpeg",
+"https://api.secondhome.nl/uploads/object/768x432/a033bf887acb9c1ae6e1876bfefe075f142178cc.jpeg",
+"https://api.secondhome.nl/uploads/object/768x432/341bcda13c52894bd36c7cfef0f960e136dd4350.jpeg",
+"https://api.secondhome.nl/uploads/object/768x432/feb92df60ce2fc4bb2f04f303c6493aa7bcdb91b.jpeg",
+"https://api.secondhome.nl/uploads/object/768x432/73dbd83bdb78b255279fcb8a9c3ddf73a957770e.jpeg"
+],
+"gal":"2026-12-11"
 },
 {
 "src":"SW",
