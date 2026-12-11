@@ -639,6 +639,9 @@ def page_images(root, base, skip):
             res.append(u.replace("http://", "https://", 1))
     return res
 
+# a class or id word that marks page furniture (whole words, so "has-menu" on <body> doesn't hide the page)
+NOISE_RE = re.compile(r"(?:^|[\s_-])(related|similar|footer|navbar|menu|sidebar|widget|cookie)(?:$|[\s_-])", re.I)
+
 def detail_info(url):
     page = fetch(url)
     root = parse_html(page)
@@ -693,8 +696,7 @@ def detail_info(url):
             out["cur"] = _cur(meta.get("product:price:currency", "USD"))
         except ValueError:
             pass
-    noise = lambda n: n.tag in ("header", "footer", "nav", "aside", "form") or \
-        re.search(r"related|similar|footer|navbar|menu|sidebar|widget|cookie|recent|featured", n.a("class") + " " + n.a("id"), re.I)
+    noise = lambda n: n.tag not in ("html", "body") and (n.tag in ("header", "footer", "nav", "aside", "form") or NOISE_RE.search(n.a("class") + " " + n.a("id")))
     main = next((e for e in elems(root) if e.tag == "main"), None) or root
     body = text(main, noise)
     out["text"] = body[:6000]
@@ -713,7 +715,7 @@ def detail_info(url):
     og = urljoin(url, out["photo"]) if out.get("photo") else None
     gal = pick_gallery(page_images(main, url, noise), url, og, 24)
     if len(gal) < 3 and main is not root:      # some themes put the gallery outside <main>
-        light = lambda n: re.search(r"related|similar|footer|navbar|menu|sidebar|cookie|recent", n.a("class") + " " + n.a("id"), re.I)
+        light = lambda n: n.tag not in ("html", "body") and NOISE_RE.search(n.a("class") + " " + n.a("id"))
         gal = pick_gallery(page_images(root, url, light), url, og, 24)
     out["gallery"] = gal
     return out
@@ -797,6 +799,14 @@ def debug_pages(path):
             if e.tag in ("img", "a", "div", "li") and re.search(r"gallery|slide|carousel|swiper|lightbox|fancybox|photo|image", e.a("class"), re.I):
                 classes[(e.tag, e.a("class")[:60])] += 1
         print("   gallery-like elements:", classes.most_common(12))
+        for e in elems(root):
+            if re.search(r"wpl_prp_gallery|top-gallery-section|property__slider|property__imagery", e.a("class")):
+                chain, n = [], e
+                while n is not None and n.tag != "#root":
+                    chain.append(f"{n.tag}.{n.a('class')[:40]}#{n.a('id')[:20]}")
+                    n = n.parent
+                print("   ancestors of", e.a("class")[:40], ":", " < ".join(chain[:12]))
+                break
         try:
             print("   gallery found:", [g[-70:] for g in detail_info(url)["gallery"]])
         except Exception as e:
