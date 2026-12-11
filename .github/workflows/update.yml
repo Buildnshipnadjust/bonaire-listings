@@ -1,0 +1,36 @@
+name: Update listings
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"      # every 6 hours (00:17, 06:17, 12:17, 18:17 UTC)
+  workflow_dispatch:             # adds a "Run workflow" button
+  push:
+    paths:
+      - update.py
+      - .github/workflows/**
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-listings
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the agency websites
+        run: python3 update.py --verbose
+
+      - name: Save listings.json
+        run: |
+          git config user.name "listings-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add listings.json
+          git commit -m "Listings update $(date -u '+%Y-%m-%d %H:%M') UTC" || echo "Nothing changed"
+          git pull --rebase --autostash || true
+          git push
