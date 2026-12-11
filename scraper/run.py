@@ -189,8 +189,20 @@ def run(out_path, only=None, dry=False, verbose=False, fixtures=None, site_html=
         also = 0
         if ag.same_as and ag.ident:            # homes another agency in the app already shows
             other = BY_CODE.get(ag.same_as)
-            shared = {ag.ident(x["url"]) for x in old if x["src"] == ag.same_as} - {None}
+            by_id = {ag.ident(x["url"]): x for x in old if x["src"] == ag.same_as}
+            shared = set(by_id) - {None}
             dup = {k for k, v in found.items() if ag.ident(v["url"]) in shared}
+            # The other agency sometimes shows a euro price with a $ sign (same number). This agency's own
+            # page has the right currency, so take it from here; keep euro prices current here too.
+            for k in dup:
+                v, y = found[k], by_id.get(ag.ident(found[k]["url"]))
+                if not (y and v.get("price") and v.get("cur")):
+                    continue
+                if v["cur"] != y.get("cur", "$") and v["price"] == y.get("price"):
+                    print(f"   currency fix: {y['title']}: {y.get('cur', '$')}{y['price']} -> {v['cur']}{v['price']}")
+                    y["cur"] = v["cur"]
+                elif v["cur"] == y.get("cur") == "€" and y.get("price") and v["price"] != y["price"]:
+                    y["was"], y["chg"], y["price"] = y["price"], TODAY, v["price"]
             also = len(dup)
             found = {k: v for k, v in found.items() if k not in dup}
             if found == {} and also:
