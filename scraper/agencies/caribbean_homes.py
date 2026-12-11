@@ -8,6 +8,6 @@ AGENCY = Agency(
     link=r"^https?://(?:www\.)?caribbeanhomesbonaire\.com/(?:[a-z]{2}/)?property/(\d+)/([a-z0-9-]+)/?$",
     url=lambda m: f"https://caribbeanhomesbonaire.com/nl/property/{m.group(1)}/{m.group(2)}",
     key=lambda m: m.group(1), hid=lambda m: int(m.group(1)),
-    render="browser", next_page=lambda n: f"button.pagination-button:text-is('{n}')",
+    render="browser", next_page=lambda n: f"button.pagination-button[data-page='{n}']",
     max_pages=10,
 )
