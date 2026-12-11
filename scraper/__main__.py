@@ -25,7 +25,7 @@ def diagnose(code):
         f.close()
 
 
-def links(urls):
+def links(urls, show=None, click=None):
     """Print the links on a page after JavaScript has run (to find listing and page-number URLs)."""
     import html as H, re
     from urllib.parse import urljoin
@@ -34,10 +34,28 @@ def links(urls):
     try:
         for url in urls:
             try:
-                page = f.render(url)
+                tab, page = f._open(url)
             except Exception as e:
                 print(f"== {url}: {type(e).__name__}: {e}")
                 continue
+            try:
+                if show:
+                    for h in tab.eval_on_selector_all(show, "els => els.slice(0, 3).map(e => e.outerHTML.slice(0, 1500))"):
+                        print("   show:", h.replace("\n", " "))
+                if click:
+                    before = f.last_requests[:]
+                    n_before = tab.evaluate("() => document.querySelectorAll('a[href]').length")
+                    tab.locator(click).first.click(timeout=15000)
+                    tab.wait_for_timeout(6000)
+                    print("   after click: url", tab.url)
+                    for r in f.last_requests[len(before):][:20]:
+                        print("   after click request:", r[:220])
+                    hrefs = tab.evaluate("() => [...document.querySelectorAll('a[href]')].map(a => a.href)")
+                    print("   after click links:", n_before, "->", len(hrefs))
+                    for h in [h for h in hrefs if "property" in h or "listing" in h][:12]:
+                        print("   after click:", h)
+            finally:
+                tab.close()
             root = parse_html(page)
             seen = []
             for e in elems(root):
@@ -68,9 +86,11 @@ def main():
     ap.add_argument("--fixtures", help="folder with index.json mapping URLs to saved pages (tests)")
     ap.add_argument("--diagnose", help="comma-separated agency codes: print what the list pages look like, change nothing")
     ap.add_argument("--links", help="comma-separated URLs: print the links on each page (rendered), change nothing")
+    ap.add_argument("--show", help="with --links: print the HTML of elements matching this CSS selector")
+    ap.add_argument("--click", help="with --links: click this element and show what changes")
     a = ap.parse_args()
     if a.links:
-        links([u.strip() for u in a.links.split(",") if u.strip()])
+        links([u.strip() for u in a.links.split(",") if u.strip()], a.show, a.click)
         return
     if a.diagnose:
         for code in a.diagnose.split(","):

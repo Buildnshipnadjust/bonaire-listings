@@ -14,7 +14,10 @@ NOT_A_PRICE = re.compile(r"^\s*(?:/|per|p\.?\s?m\b|p/m|a month|month|maand|mnd|n
 ON_REQUEST = re.compile(r"price on request|prijs op aanvraag|on request|op aanvraag|\bp\.?o\.?a\b|call for price|price upon request|prijs n\.?o\.?t\.?k", re.I)
 
 def _num(s):
-    s = re.sub(r"[.,]\d{1,2}$", "", s.strip())
+    s = s.strip()
+    if re.search(r"\s", s) and re.search(r"[.,]\d{3}", s):   # "15 279,000": a photo count before the price
+        s = s.split()[-1]
+    s = re.sub(r"[.,]\d{1,2}$", "", s)
     s = re.sub(r"\D", "", s)
     return int(s) if s else None
 

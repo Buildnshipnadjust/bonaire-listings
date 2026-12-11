@@ -90,6 +90,8 @@ def scrape_agency(ag, fetcher, verbose=False):
             links = [text(a) for a, _ in anchors if a is e or _within(a, card)]
             alts = [a.a("alt") for a in elems(card) if a.tag == "img"]
             info["title"] = next((x for x in map(good_title, heads + named + links + alts) if x), None)
+            if ag.title_fix and info["title"]:
+                info["title"] = ag.title_fix(info["title"]) or info["title"]
             info["labels"] = " ".join(s.strip() for s in strings(card) if 0 < len(s.strip()) <= 30 and not re.search(r"\d", s))
             info["beds"] = find_count(t, RE_BEDS) or icon_count(card, ("bed", "slaap"))
             info["baths"] = find_count(t, RE_BATHS) or icon_count(card, ("bath", "badkamer", "shower"))

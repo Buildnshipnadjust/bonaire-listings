@@ -13,6 +13,14 @@ on:
         description: "Only list the links on these pages, change nothing (comma-separated URLs)"
         required: false
         default: ""
+      show:
+        description: "With links: show the HTML of elements matching this CSS selector"
+        required: false
+        default: ""
+      click:
+        description: "With links: click this element and show what changes"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths:
@@ -58,7 +66,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.links != ''
         env:
           URLS: ${{ inputs.links }}
-        run: python -m scraper --links "$URLS"
+          SHOW: ${{ inputs.show }}
+          CLICK: ${{ inputs.click }}
+        run: python -m scraper --links "$URLS" ${SHOW:+--show "$SHOW"} ${CLICK:+--click "$CLICK"}
 
       - name: Read the agency websites
         if: github.event_name != 'workflow_dispatch' || (inputs.diagnose == '' && inputs.links == '')
