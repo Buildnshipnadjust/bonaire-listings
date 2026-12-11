@@ -429,10 +429,14 @@ def find_photo(card, base):
 NAV_WORDS = re.compile(r"^(read more|more info|meer info|view|view details|details|bekijk|bekijken|lees meer|see more|"
                        r"more|meer|new|nieuw|featured|for sale|te koop|sold|under offer|coming soon|\d+ photos?)$", re.I)
 
+NOT_LISTING = re.compile(r"^(silent(-listings)?|listings?|search|map|compare|favou?rites|all|page)$", re.I)
+
 def good_title(s):
     s = re.sub(r"\s+", " ", s or "").strip(" -–|·")
     if not (3 <= len(s) <= 140):
         return None
+    if re.fullmatch(r"[A-Za-zÀ-ÿ' .-]{2,40},\s*(bonaire|caribbean netherlands)", s, re.I):
+        return None          # just a place name, not the listing's title
     if NAV_WORDS.match(s) or find_price(s) or ON_REQUEST.search(s) or re.fullmatch(r"[\d\s.,$€m²]+", s):
         return None
     return s
@@ -440,7 +444,8 @@ def good_title(s):
 def slug_title(slug):
     s = re.sub(r"-?\d{6,}(-\d+)?$", "", slug)
     s = re.sub(r"-(for-sale|te-koop)$", "", s)
-    return s.replace("-", " ").strip().capitalize()[:80] or slug
+    s = s.replace("-", " ").strip()
+    return (s[:1].upper() + s[1:])[:80] or slug
 
 def clean_title(t, src):
     t = re.split(r"\s+[|–—]\s+|\s+-\s+(?=[^-]*(?:realty|real estate|properties|qvillas|harbourtown|sunbelt|second home|makelaar))", t)[0]
@@ -662,7 +667,12 @@ def run(only=None, dry=False, verbose=False):
             gone = 0
             for x in mine:
                 try:
-                    fetch(x["url"])
+                    if x.get("photo"):
+                        fetch(x["url"])
+                    else:
+                        d = detail_info(x["url"])
+                        if d.get("photo") and not BAD_IMG.search(d["photo"]):
+                            x["photo"] = urljoin(x["url"], d["photo"])
                     x["miss"] = 0
                 except HTTPError as e:
                     if e.code in (404, 410):
@@ -680,7 +690,9 @@ def run(only=None, dry=False, verbose=False):
         try:
             found, labels_seen, pages = scrape_source(code, verbose)
         except Exception as e:
-            msg = f"could not read the website ({type(e).__name__}: {str(e)[:120]}); kept previous listings"
+            code_ = getattr(e, "code", None)
+            msg = ("the website refuses automatic reading (HTTP 403); kept the listings from the last successful check"
+                   if code_ == 403 else f"could not read the website ({type(e).__name__}: {str(e)[:120]}); kept previous listings")
             status[code] = dict(status.get(code, {}), **st, ok=False, msg=msg)
             print(f"{code} {cfg['name']}: FAILED - {msg}")
             return
@@ -716,7 +728,7 @@ def run(only=None, dry=False, verbose=False):
                     if not x.get(f) and info.get(f):
                         x[f] = info[f]
                 continue
-            if not trusted:
+            if not trusted or NOT_LISTING.match(info["slug"]) or re.match(r"^silent listings?$", info["title"] or "", re.I):
                 continue
             # a new listing
             d = None
@@ -731,7 +743,8 @@ def run(only=None, dry=False, verbose=False):
             stt = info["status"] if info["status"] != "a" else d.get("status", "a")
             if stt == "x":
                 continue
-            title = info["title"] or (clean_title(d.get("title") or "", code) if d.get("title") else None) or slug_title(info["slug"])
+            title = info["title"] or (good_title(clean_title(d.get("title") or "", code)) if d.get("title") else None) or slug_title(info["slug"])
+            title = re.sub(r"\s+(for sale|te koop)$", "", title, flags=re.I)
             blob = " ".join([title, info["slug"].replace("-", " "), info.get("labels", "")])
             kind = find_kind(title, info["slug"], info.get("labels", ""), d.get("desc", ""), info["_text"]) or "h"
             beds = info.get("beds") or d.get("beds")
