@@ -784,6 +784,44 @@ select{height:44px;border-radius:10px;border:1px solid var(--line);background:va
 .srcnote{display:grid;gap:8px;margin-top:12px}
 .srcnote p{margin:0;padding:12px 14px;border-radius:12px;background:light-dark(#fff6e5,#2a2108);border:1px solid light-dark(#f3d9a4,#4a3a10);font-size:15px}
 .srcnote a{font-weight:600;color:var(--ink)}
+/* tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 max(4vw,16px) 12px;max-width:1272px;margin:0 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:600 15px Outfit,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel.band{padding-top:8px}
+.panel h2{font-size:clamp(24px,5vw,30px)}
+.panel h3.sec{font-size:20px;margin:26px 0 10px}
+.lead2{margin:6px 0 16px;color:var(--mut);max-width:72ch;font-size:16px}
+.hint2{display:block;font-size:12.5px;color:var(--mut);line-height:1.35;margin-top:2px}
+.cards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.ic{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.ic h4{margin:0;font-size:18px;line-height:1.25}
+.ic .tag{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.ic p{margin:0;font-size:15px}
+.ic ul{margin:2px 0 0;padding-left:18px;font-size:15px}
+.ic .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.ic .links a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:600 14px Outfit,system-ui,sans-serif;text-decoration:none}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:13px;color:var(--mut);font-weight:600;background:var(--chip)}
+.tbl tr:last-child td{border-bottom:0}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+@media(max-width:700px){.tbl thead{display:none}.tbl tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.tbl tr:last-child{border-bottom:0}
+  .tbl td{display:block;border:0;padding:3px 14px}.tbl td::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+  .tbl td:first-child::before{display:none}.tbl td:first-child{font-size:16px;padding-top:8px}}
+.srcs2{font-size:13px;color:var(--mut);margin-top:18px;max-width:80ch}
+.srcs2 a{color:var(--mut)}
+.chk{margin:0;padding-left:20px;font-size:15px}
+.chk li{margin:4px 0}
+.bigline{font-size:clamp(30px,8vw,40px);font-weight:700;line-height:1.1;margin:4px 0}
+.bigline small{display:block;font-size:16px;font-weight:500;color:var(--mut);margin-top:2px}
+.limit{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:light-dark(#fff6e5,#2a2108);border:1px solid light-dark(#f3d9a4,#4a3a10);font-size:14.5px}
+.limit.ok{background:light-dark(#e7f6ef,#0b3326);border-color:light-dark(#b8e3cf,#14553f)}
+.cbox .go2{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--pink);color:#fff;font:700 16px Outfit,system-ui,sans-serif;cursor:pointer}
+.btn.wa{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.acts.two{margin-top:auto}
+.acts.two+.acts{padding-top:8px}
 /* costs & loan */
 .calc{border-top:1px solid var(--line)}
 .calc .lead{margin:6px 0 14px;color:var(--mut);max-width:72ch}
@@ -817,7 +855,7 @@ select{height:44px;border-radius:10px;border:1px solid var(--line);background:va
 .b-p{background:light-dark(#fff1d9,#3a2a08);color:var(--warn)}.b-s{background:light-dark(#e3f4ff,#0d2d44);color:light-dark(#0b5d8f,#7cc7ff)}
 .b-n{background:light-dark(#dcf5ea,#0b3326);color:var(--new)}
 .b-y{background:var(--pink);color:#fff}
-.acts{position:relative;z-index:2;display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.acts{position:relative;z-index:2;display:flex;gap:8px;padding-top:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);text-decoration:none;font:600 14px Outfit,system-ui,sans-serif;cursor:pointer;flex:1 1 auto;white-space:nowrap}
 .btn.ico{width:44px;padding:0;flex:none}
 .empty{padding:40px 0;text-align:center;color:var(--mut)}
@@ -840,7 +878,6 @@ h2{font-size:24px;margin:0;line-height:1.2}
     <div class="ubtns"><button type="button" class="sbtn" id="updNow">Check now</button><button type="button" class="sbtn" id="updSet" aria-expanded="false" aria-controls="setp">Settings</button></div>
   </section>
   <p class="newnote" id="newnote" hidden></p>
-  <p class="meta" style="margin-top:8px"><a href="#calc">Buying costs and loan calculator</a></p>
   <section class="setp" id="setp" hidden aria-label="Update settings">
     <h2>Automatic updates</h2>
     <p>New listings come from your own free GitHub page, which reads the agency websites every 6 hours. Fill in the GitHub username you made for it.</p>
@@ -857,6 +894,8 @@ h2{font-size:24px;margin:0;line-height:1.2}
   </section>
 </div></header>
 
+<nav class="tabs" id="tabs" aria-label="Sections"><a href="#homes" data-tab="homes" aria-current="page">Homes</a><a href="#afford" data-tab="afford">Can I afford it?</a><a href="#costs" data-tab="costs">Costs &amp; loan</a><a href="#banks" data-tab="banks">Banks</a><a href="#invest" data-tab="invest">Co-investors</a></nav>
+<div class="panel" id="p-homes">
 <div class="mapbox">
   <div id="map" role="region" aria-label="Satellite map of Bonaire with listings per neighbourhood"></div>
   <div class="hint" id="hint">Pinch to zoom · tap a circle</div>
@@ -910,7 +949,17 @@ h2{font-size:24px;margin:0;line-height:1.2}
   <div class="more"><button type="button" class="btn" id="moreBtn" hidden>Show more</button></div>
 </div></main>
 
-<section class="band calc" id="calc" aria-labelledby="calcH"><div class="wrap">
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>About this data</h2>
+  <p class="fine">Set your filters and tap Search. Tap a listing to open the agency's own page in a new tab, with all photos and the current price. Photos load straight from the agency websites, so they need an internet connection; if a picture is missing, the listing page has it.</p>
+  <p class="fine"><b>Updates.</b> With automatic updates set up, a small program on your free GitHub page reads the agency websites every 6 hours. This page fetches the result each time you open it, and again every 6 hours while it stays open. Without it, you see the built-in list. Status per agency is shown below.</p>
+  <p class="fine" id="fxnote"></p>
+  <p class="fine"><b>The map</b> shows satellite imagery from Esri. Circles mark the neighbourhood, not the exact plot; use the Google Earth or Maps button on a listing for its street.</p>
+  <p class="fine"><b>Listing dates</b> come from what each agency shows or reveals through its photo and record dates; 7th Heaven's are estimates (≈). “Listed before” means the home was already online by then. Homes found by the updater get the date it first saw them. A few homes are listed by two agencies and appear twice. Prices stay in the agency's own currency; the smaller amount next to it is the conversion.</p>
+  <ul class="src-list" id="srcs"></ul>
+</div></footer>
+</div>
+<section class="panel band calc" id="p-costs" aria-labelledby="calcH" hidden><div class="wrap">
   <h2 id="calcH">Buying costs and loan calculator</h2>
   <p class="lead">What a home on Bonaire costs on top of the price, and what a loan would cost per month. Tap “Costs” on a listing to fill in its price. These are estimates; the notary and your bank give the exact amounts.</p>
   <div class="cform">
@@ -933,15 +982,124 @@ h2{font-size:24px;margin:0;line-height:1.2}
   <p class="cnote">Transfer tax, notary and yearly tax rates are those Sunbelt Realty prints on its listing sheets (<a href="https://www.sunbeltbonaire.com/en/properties/buy-real-estate/bona-bista-a13/download" target="_blank" rel="noopener">example</a>). Land registry, search and mortgage-deed amounts are estimates. Interest: Bonaire banks have charged around 6.5–8% and often ask buyers who live abroad for 30–40% own money; a loan from your own bank at home may be cheaper. Homes on long-lease land also pay a yearly ground rent (canon), and apartments in a complex usually a monthly owners' association fee; both are on the listing. Not financial or legal advice.</p>
 </div></section>
 
-<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap">
-  <h2>About this data</h2>
-  <p class="fine">Set your filters and tap Search. Tap a listing to open the agency's own page in a new tab, with all photos and the current price. Photos load straight from the agency websites, so they need an internet connection; if a picture is missing, the listing page has it.</p>
-  <p class="fine"><b>Updates.</b> With automatic updates set up, a small program on your free GitHub page reads the agency websites every 6 hours. This page fetches the result each time you open it, and again every 6 hours while it stays open. Without it, you see the built-in list. Status per agency is shown below.</p>
-  <p class="fine" id="fxnote"></p>
-  <p class="fine"><b>The map</b> shows satellite imagery from Esri. Circles mark the neighbourhood, not the exact plot; use the Google Earth or Maps button on a listing for its street.</p>
-  <p class="fine"><b>Listing dates</b> come from what each agency shows or reveals through its photo and record dates; 7th Heaven's are estimates (≈). “Listed before” means the home was already online by then. Homes found by the updater get the date it first saw them. A few homes are listed by two agencies and appear twice. Prices stay in the agency's own currency; the smaller amount next to it is the conversion.</p>
-  <ul class="src-list" id="srcs"></ul>
-</div></footer>
+<section class="panel band" id="p-afford" aria-labelledby="affH" hidden><div class="wrap">
+  <h2 id="affH">Can I afford it?</h2>
+  <p class="lead2">Fill in your own numbers in euros. The calculator works out how much you could borrow and the highest asking price you could pay on Bonaire. It shows that price and the total with all buying costs and taxes. Your numbers stay on this device.</p>
+  <div class="cform">
+    <label>Savings you have (€)<input id="aSav" inputmode="numeric" autocomplete="off" value="120,000"></label>
+    <label>Savings to keep as a safety buffer (€)<input id="aBuf" inputmode="numeric" autocomplete="off" value="10,000"><span class="hint2">Money you don't want to spend on the house.</span></label>
+    <label>Net income per month, household (€)<input id="aInc" inputmode="numeric" autocomplete="off" value="5,000"><span class="hint2">What arrives in your account each month, both partners together.</span></label>
+    <label>Monthly living costs, without loans (€)<input id="aLiv" inputmode="numeric" autocomplete="off" value="2,500"><span class="hint2">Food, energy, insurance, car, rent if you rent, and so on.</span></label>
+    <label>Loan payments you already make (€ per month)<input id="aDebt" inputmode="numeric" autocomplete="off" value="0"><span class="hint2">Mortgage on your Belgian home, car loan, credit cards.</span></label>
+    <label>Rental income from the Bonaire home (€ per month)<input id="aRent" inputmode="numeric" autocomplete="off" value="0"><span class="hint2">Optional. Enter a careful amount; banks often count only part of it.</span></label>
+    <label>How you would borrow<select id="aLender">
+      <option value="bon">Bonaire bank, mortgage on the Bonaire home</option>
+      <option value="be">Belgian bank, extra mortgage on your Belgian home</option>
+      <option value="cash">No loan, savings only</option></select></label>
+    <label class="lnd">Interest rate (% per year)<input id="aRate" type="number" inputmode="decimal" step="0.1" min="0" max="20" value="7"></label>
+    <label class="lnd">Loan term (years)<input id="aYears" type="number" inputmode="numeric" step="1" min="1" max="35" value="20"></label>
+    <label class="lnd">Most of your net income for all loan payments (%)<input id="aPct" type="number" inputmode="decimal" step="1" min="5" max="60" value="30"></label>
+    <label class="lnd lbon">Bank lends at most (% of the price)<input id="aLtv" type="number" inputmode="decimal" step="5" min="0" max="100" value="70"><span class="hint2">Bonaire banks ask non-residents for 30–40% own money.</span></label>
+    <label class="lnd lbe">Equity in your Belgian home (€)<input id="aEq" inputmode="numeric" autocomplete="off" value="150,000"><span class="hint2">Its value minus what you still owe. Belgian banks usually lend no more than the part you've already repaid.</span></label>
+    <label>The Bonaire home will be<select id="aUse"><option value="second" selected>A second / holiday home</option><option value="main">Our main home</option></select></label>
+    <label>Yearly upkeep and insurance (% of price)<input id="aRun" type="number" inputmode="decimal" step="0.1" min="0" max="10" value="1"><span class="hint2">Estimate; the yearly tax is added on top.</span></label>
+  </div>
+  <div class="cres" id="aOut" aria-live="polite"></div>
+  <p class="cnote">Buying costs use the assumptions on the Costs &amp; loan tab (5% transfer tax, about 1.5% notary, land registry, mortgage deed). Starting values: Bonaire banks lend up to about 30% of income for 10–30 years and ask non-residents for 30–40% own money; Belgian mortgage rates were 3.53–4.69% in August 2026; the Belgian National Bank treats loans that take more than 50% of income as risky. These are estimates, not a loan offer and not financial advice; a bank decides with your full file. Euros are converted at the rate shown at the bottom of the Homes tab.</p>
+  <p class="srcs2">Sources: <a href="https://www.homefinance.nl/hypotheek/informatie/hypotheek-bonaire/" target="_blank" rel="noopener">HomeFinance – mortgage on Bonaire</a> · <a href="https://www.hypotheekwinkel.be/en/second-home/second-home-abroad/" target="_blank" rel="noopener">hypotheek.winkel – second home abroad</a> · <a href="https://www.bouwinfo.be/news/bouwen-en-verbouwen/algemeen/partner/hypotheekrente-klimt-verder-banken-sluiten-minder-kredieten-af-maar-nieuwbouw-houdt-stand" target="_blank" rel="noopener">Bouwinfo – Belgian mortgage rates, Oct 2026</a> · <a href="https://www.lachambre.be/FLWB/Pdf/56/1502/56K1502001.pdf" target="_blank" rel="noopener">Belgian Chamber – NBB lending limits</a></p>
+</div></section>
+<section class="panel band" id="p-banks" aria-labelledby="bankH" hidden><div class="wrap">
+  <h2 id="bankH">Banks that can finance a Bonaire home</h2>
+  <p class="lead2">From Belgium there are two realistic loan routes: an extra mortgage on your Belgian home, or a mortgage from a bank on Bonaire. Dutch banks generally don't finance homes abroad.</p>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Route</th><th>Own money</th><th>Interest</th><th>Good to know</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Route"><b>Belgian bank</b>: extra mortgage on your Belgian home</td><td data-l="Own money">Depends on the equity in your Belgian home</td><td data-l="Interest">Belgian home loans: 3.53–4.69% (Aug 2026)</td><td data-l="Good to know">A Belgian bank won't take the Bonaire home as security, so it takes a second mortgage on your Belgian home, usually up to what you've already repaid.</td></tr>
+      <tr><td data-l="Route"><b>Bonaire bank</b>: mortgage on the Bonaire home</td><td data-l="Own money">30–40% of the price for non-residents</td><td data-l="Interest">Higher than in Belgium; ask each bank for a quote</td><td data-l="Good to know">Loans of 10–30 years, payments up to about 30% of income; banks have limited the term to around age 65.</td></tr>
+      <tr><td data-l="Route"><b>Mogelijk</b>: business loan funded by private investors</td><td data-l="Own money">Depends on the property</td><td data-l="Interest">Ask for a quote</td><td data-l="Good to know">Only for business or rental property, from €50,000. Active on Bonaire, Curaçao and in Belgium.</td></tr>
+      <tr><td data-l="Route"><b>Savings only</b></td><td data-l="Own money">100%</td><td data-l="Interest">None</td><td data-l="Good to know">Fastest; no bank conditions.</td></tr>
+    </tbody></table></div>
+
+  <h3 class="sec">On Bonaire</h3>
+  <div class="cards2">
+    <div class="ic"><span class="tag">Bonaire bank</span><h4>Maduro &amp; Curiel's Bank (Bonaire)</h4>
+      <p>Part of the Maduro &amp; Curiel's Bank group from Curaçao; on Bonaire since 1962. It is the only bank that offers the Bonaire mortgage guarantee (HGB): loans for the full price on homes up to $305,000, but only for people who live and work on Bonaire on a permanent contract.</p>
+      <p>Kaya Gobernador N. Debrot 70, Kralendijk · +599 715 5520</p>
+      <div class="links"><a href="https://www.mcb-bank.com" target="_blank" rel="noopener">Website</a><a href="mailto:info@mcbbonaire.com">Email</a></div></div>
+    <div class="ic"><span class="tag">Bonaire bank</span><h4>Orco Bank</h4>
+      <p>Offers mortgages besides everyday banking; offices on Curaçao, Bonaire and St. Maarten.</p>
+      <p>Kaya Grandi 48, Kralendijk · +599 717 2000</p>
+      <div class="links"><a href="https://www.orcobank.com" target="_blank" rel="noopener">Website</a></div></div>
+    <div class="ic"><span class="tag">Bonaire bank</span><h4>Banco di Caribe</h4>
+      <p>Main branch on Kaya Grandi; loans and everyday banking.</p>
+      <p>Kaya Grandi 22, Kralendijk · +599 717 7595</p>
+      <div class="links"><a href="https://www.bancodicaribe.com" target="_blank" rel="noopener">Website</a></div></div>
+    <div class="ic"><span class="tag">Bonaire bank</span><h4>RBC Royal Bank (Bonaire)</h4>
+      <p>Offers home mortgages on Bonaire. Its mortgage checklist asks for ID, proof of income, three months of bank statements, existing debts and proof of the down payment.</p>
+      <div class="links"><a href="https://www.rbcroyalbank.com/caribbean/personal/bonaire/" target="_blank" rel="noopener">Website</a></div></div>
+  </div>
+  <p class="cnote">Deposits at the Bonaire offices of these four banks are covered by the deposit guarantee for the Caribbean Netherlands.</p>
+
+  <h3 class="sec">In Belgium</h3>
+  <div class="cards2">
+    <div class="ic"><span class="tag">Belgian banks</span><h4>Your own bank first</h4>
+      <p>Ask for an extra mortgage loan on your Belgian home to buy a second home abroad. The bank that holds your current mortgage can usually do this most easily. Compare at least two banks.</p>
+      <div class="links"><a href="https://www.kbc.be/particulieren/nl/lenen/wonen/tweede-verblijf-kopen.html" target="_blank" rel="noopener">KBC</a><a href="https://www.belfius.be/retail/nl/sleutelmomenten/wonen/bouwen-kopen/huis-kopen/tweede-woning/Index.aspx" target="_blank" rel="noopener">Belfius</a><a href="https://www.bnpparibasfortis.be" target="_blank" rel="noopener">BNP Paribas Fortis</a><a href="https://www.ing.be" target="_blank" rel="noopener">ING</a><a href="https://www.argenta.be" target="_blank" rel="noopener">Argenta</a><a href="https://www.crelan.be" target="_blank" rel="noopener">Crelan</a></div></div>
+    <div class="ic"><span class="tag">Broker</span><h4>hypotheek.winkel</h4>
+      <p>Belgian mortgage broker that explains and arranges financing for a second home abroad. If you borrow in Belgium, the money goes to a Belgian notary, who transfers it to the notary abroad.</p>
+      <div class="links"><a href="https://www.hypotheekwinkel.be/en/second-home/second-home-abroad/" target="_blank" rel="noopener">Second home abroad</a></div></div>
+    <div class="ic"><span class="tag">Business loan</span><h4>Mogelijk</h4>
+      <p>Dutch lender whose business mortgages are funded by private investors. Started financing on Bonaire and Curaçao around 2022 and later added Belgium. Loans from €50,000 for business or rental property, not for a private holiday home.</p>
+      <div class="links"><a href="https://www.mogelijk.nl" target="_blank" rel="noopener">Website</a></div></div>
+  </div>
+
+  <h3 class="sec">Ask every lender</h3>
+  <ul class="chk">
+    <li>How much will you lend, as a share of the price and of our income?</li>
+    <li>What is the interest rate, and for how long is it fixed? Can it go up?</li>
+    <li>What are the one-off costs: valuation, arrangement fee, mortgage deed?</li>
+    <li>Can we repay early, and what does that cost?</li>
+    <li>Do you count rental income? If so, how much of it?</li>
+    <li>Which documents do you need, and in which language?</li>
+  </ul>
+  <p class="srcs2">Sources: <a href="https://www.hypotheekwinkel.be/en/second-home/second-home-abroad/" target="_blank" rel="noopener">hypotheek.winkel</a> · <a href="https://www.homefinance.nl/hypotheek/informatie/hypotheek-bonaire/" target="_blank" rel="noopener">HomeFinance – mortgage on Bonaire</a> · <a href="https://www.sunbeltbonaire.com/en/blog/national-mortgage-guarantee-blog/" target="_blank" rel="noopener">Sunbelt – mortgage guarantee</a> · <a href="https://english.rijksdienstcn.com/latest/news/2024/april/26/bonaire-mortgage-guarantee-extended-to-homes-up-to-usd305000" target="_blank" rel="noopener">Rijksdienst CN – HGB up to $305,000</a> · <a href="https://www.dnb.nl/caribisch-nederland/depositogarantie-caribisch-nederland/welke-banken/" target="_blank" rel="noopener">DNB – banks in the Caribbean Netherlands</a> · <a href="https://www.rbcroyalbank.com/caribbean/sxm/documents/Sxm_Saba_Residential_Mortgage_checklist.pdf" target="_blank" rel="noopener">RBC mortgage checklist</a> · <a href="https://www.banken.nl/nieuws/25482/ondernemers-en-investeerders-die-elkaar-helpen-is-de-bewezen-kracht-van-mogelijk" target="_blank" rel="noopener">Banken.nl – Mogelijk</a> · <a href="https://bieb.knab.nl/hypotheken/buitenlandhypotheek-afsluiten-waar-kan-dat?hsLang=nl" target="_blank" rel="noopener">Knab – loans abroad</a> · <a href="https://www.bouwinfo.be/news/bouwen-en-verbouwen/algemeen/partner/hypotheekrente-klimt-verder-banken-sluiten-minder-kredieten-af-maar-nieuwbouw-houdt-stand" target="_blank" rel="noopener">Bouwinfo – Belgian rates</a>. Not financial advice.</p>
+</div></section>
+<section class="panel band" id="p-invest" aria-labelledby="invH" hidden><div class="wrap">
+  <h2 id="invH">Buying with co-investors</h2>
+  <p class="lead2">There is no marketplace that matches co-investors for Bonaire homes. These are the routes that exist, with what each takes.</p>
+  <div class="cards2">
+    <div class="ic"><span class="tag">Most common</span><h4>Buy together with family or friends</h4>
+      <p>Each person owns a share of the home. The Bonaire notary records the shares in the deed. Agree in writing beforehand:</p>
+      <ul><li>who pays what, now and every year</li><li>who uses the home when</li><li>how someone can sell their share, and at what price</li><li>what happens if someone dies or can't pay</li></ul>
+      <div class="links"><a href="https://notaris.be/wonen/brochures/downloads/134" target="_blank" rel="noopener">Notaris.be guide for co-owners</a></div></div>
+    <div class="ic"><span class="tag">Platforms</span><h4>Co-ownership companies</h4>
+      <p>These sell shares in managed holiday homes. None offers Bonaire today, but they show how co-ownership can work:</p>
+      <ul><li><b>Pacaso</b>: co-owned luxury homes, with Caribbean listings in Anguilla, the Bahamas, the British Virgin Islands, Cayman and St Barts</li><li><b>21-5</b>: 21 families jointly own 5 holiday homes in Europe</li><li><b>MYNE</b>: co-ownership of holiday homes, matching owners with different holiday times</li></ul>
+      <div class="links"><a href="https://www.pacaso.com" target="_blank" rel="noopener">Pacaso</a><a href="https://21-5.com" target="_blank" rel="noopener">21-5</a><a href="https://www.myne-homes.com/nl/concept/desired-times" target="_blank" rel="noopener">MYNE</a></div></div>
+    <div class="ic"><span class="tag">Private lenders</span><h4>Mogelijk: investors who lend</h4>
+      <p>Private investors fund business mortgages, secured by a first mortgage on the property. It's active on Bonaire and Curaçao. Borrowers get loans from €50,000 for business or rental property; investors put in from €25,000.</p>
+      <div class="links"><a href="https://www.mogelijk.nl" target="_blank" rel="noopener">Website</a></div></div>
+    <div class="ic"><span class="tag">Let guests co-pay</span><h4>Rental programmes</h4>
+      <p>In some resorts the resort runs the holiday rental for owners, and you can still book your own weeks. Resort Bonaire works this way. Rental managers such as Sunwise do the same for houses. The rent helps pay the loan.</p>
+      <div class="links"><a href="https://sunwisebonaire.com/real-estate-bonaire/" target="_blank" rel="noopener">Sunwise</a><a href="#homes" data-goto="resort">Resort Bonaire listings</a></div></div>
+    <div class="ic"><span class="tag">Meet people</span><h4>Second Home fair</h4>
+      <p>A fair for people buying holiday homes abroad. Sunbelt Realty exhibits at these dates:</p>
+      <ul><li>23–24 January 2027, MECC Maastricht</li><li>12–14 March 2027, Jaarbeurs Utrecht</li><li>1–3 October 2027, Brabanthallen Den Bosch</li></ul>
+      <div class="links"><a href="https://www.secondhome.nl/en/exposant/sunbelt-realty/" target="_blank" rel="noopener">Fair details</a></div></div>
+    <div class="ic"><span class="tag">For projects only</span><h4>Belgian crowdfunding platforms</h4>
+      <p>Look&amp;Fin and BeeBonds are FSMA-licensed and fund property projects of professionals with a track record, not private home purchases. They only fit if you'd build or renovate as a business.</p>
+      <div class="links"><a href="https://www.fsma.be/en/party/lookandfin" target="_blank" rel="noopener">FSMA register</a><a href="https://www.wikifin.be/nl/sparen-en-beleggen/beleggingsproducten/crowdfunding" target="_blank" rel="noopener">Wikifin on crowdfunding</a></div></div>
+  </div>
+  <h3 class="sec">Before you sign with anyone</h3>
+  <ul class="chk">
+    <li>Put the deal in writing with a notary, including how to step out.</li>
+    <li>Check that platforms and lenders are registered (FSMA in Belgium, AFM or DNB in the Netherlands).</li>
+    <li>Ask a tax adviser about declaring a foreign home in Belgium.</li>
+    <li>Never pay money to people you only know online.</li>
+  </ul>
+  <p class="srcs2">Sources: <a href="https://notaris.be/wonen/brochures/downloads/134" target="_blank" rel="noopener">Notaris.be</a> · <a href="https://press.pacaso.com/2025-07-10-Pacaso-Expands-International-Presence-with-New-Caribbean-Listings-in-Anguilla,-Bahamas,-British-Virgin-Islands,-Cayman-Islands-and-St-Barts" target="_blank" rel="noopener">Pacaso press release</a> · <a href="https://www.secondhome.nl/en/new-build-project/21-5-co-ownership/" target="_blank" rel="noopener">Second Home – 21-5</a> · <a href="https://www.banken.nl/partners/mogelijk/events/amp-version" target="_blank" rel="noopener">Banken.nl – Mogelijk</a> · <a href="https://www.banken.nl/nieuws/25482/ondernemers-en-investeerders-die-elkaar-helpen-is-de-bewezen-kracht-van-mogelijk" target="_blank" rel="noopener">Banken.nl – Mogelijk on Bonaire</a> · <a href="https://www.sunbeltbonaire.com/nl/objecten/koopwoningen/resort-bonaire-c02/download" target="_blank" rel="noopener">Sunbelt – Resort Bonaire rental</a> · <a href="https://www.secondhome.nl/en/exposant/sunbelt-realty/" target="_blank" rel="noopener">Second Home – fair dates</a> · <a href="https://www.vlaio.be/nl/begeleiding-advies/financiering/risicokapitaal/lookfin" target="_blank" rel="noopener">VLAIO – Look&amp;Fin</a>. Not financial or legal advice.</p>
+</div></section>
+
 
 <script type="application/json" id="snap">{"version":1,"updated":"2026-12-11T11:35:52Z","runs":10,"note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).","sources":{"SB":{"name":"Sunbelt Realty","ok":false,"found":57,"checked":"2026-12-11T11:35:52Z","msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check","last_ok":"2026-12-08T12:00:00Z"},"RM":{"name":"7th Heaven Properties","checked":"2026-12-11T11:35:52Z","ok":true,"found":58,"added":0,"removed":0,"changed":0,"msg":"58 listings on 7 page(s)","last_ok":"2026-12-11T11:35:52Z"},"HT":{"name":"Harbourtown Real Estate","checked":"2026-12-11T11:35:52Z","ok":true,"found":28,"added":0,"removed":0,"changed":0,"msg":"28 listings on 3 page(s), 5 marked sold","last_ok":"2026-12-11T11:35:52Z"},"BR":{"name":"Bonaire Real Estate Group","checked":"2026-12-11T11:35:52Z","ok":true,"found":29,"added":0,"removed":0,"changed":0,"msg":"29 listings on 3 page(s)","last_ok":"2026-12-11T11:35:52Z"},"QV":{"name":"Qvillas","checked":"2026-12-11T11:35:52Z","ok":true,"found":27,"added":0,"removed":0,"changed":0,"msg":"28 listings on 2 page(s), 1 marked sold","last_ok":"2026-12-11T11:35:52Z"},"LX":{"name":"Lux Realty Bonaire (on Second Home)","checked":"2026-12-11T11:35:52Z","ok":true,"found":4,"added":0,"removed":0,"changed":0,"msg":"4 listings on 2 page(s)","last_ok":"2026-12-11T11:35:52Z"},"PV":{"name":"Private seller (on Second Home)","checked":"2026-12-11T11:35:52Z","ok":true,"last_ok":"2026-12-11T11:35:52Z","found":1,"added":0,"removed":0,"msg":"checked page still exists"},"SW":{"name":"Sunwise Bonaire","checked":"2026-12-11T11:35:52Z","ok":true,"last_ok":"2026-12-11T11:35:52Z","found":1,"added":0,"removed":0,"msg":"checked page still exists"}},"listings":[{"src":"SB","title":"Resort Bonaire Hardin","note":"Vacation apartments","area":"bel","price":195000,"cur":"$","status":"a","kind":"a","beds":1,"baths":1,"size":"","url":"https://www.sunbeltbonaire.com/en/for-sale/resort-bonaire-hardin-vacation-apartments","listed":"2026-10-01","dq":"x","hid":0,"photo":"https://www.sunbeltbonaire.com/media/properties/01m3w9a6sghmfhfahgy2efbnh7/01m3wb8v04z6hmk6r2vygy4m8t/1920.jpeg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
 {"src":"SB","title":"Suikerpalm 59","note":"No obligation to build","area":"sp","price":207500,"cur":"$","status":"a","kind":"l","beds":0,"baths":0,"size":"plot 752 m²","url":"https://www.sunbeltbonaire.com/en/for-sale/suikerpalm-59-building-lot-with-no-obligation-to-build","listed":"2026-09-08","dq":"b","hid":0,"photo":"https://www.sunbeltbonaire.com/media/properties/01m2014py3c4y3b33hghqkc8rg/01m201k156re9m7gf912knj5j4/1920.jpeg","seen":"2026-12-08T12:00:00Z","was":null,"chg":null,"miss":0},
@@ -1284,6 +1442,14 @@ const ARROW='<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
 const HOUSE='<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 const PIN='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>';
 const NOPH=HOUSE+"<span>Photos on the agency's page</span>";
+const CHAT='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+const siteUrl=()=>{if(/\.github\.io$/i.test(location.hostname))return location.origin+location.pathname;
+  const u=(CFG.user||"").trim();return u?"https://"+u.toLowerCase()+".github.io/"+((CFG.repo||"bonaire-listings").trim())+"/":"";};
+const waLink=x=>{const kindBits=[KIND[x.k],x.bd?x.bd+(x.bd===1?" bedroom":" bedrooms"):"",x.sz].filter(Boolean).join(" · ");
+  const pr=x.p==null?"Price on request":money(x.p,x.c)+" ("+other(x)+")";
+  const site=siteUrl();
+  const msg="Bonaire: "+x.t+"\n"+pr+"\n"+AREAS[x.a][0]+(kindBits?" · "+kindBits:"")+"\n"+x.url+(site?"\n\nAll listings on one map: "+site:"");
+  return "https://wa.me/?text="+encodeURIComponent(msg);};
 const areaShort=a=>AREAS[a][0].split(/ \(| &|,/)[0];
 const place=x=>x.a==="unk"?x.t+", Bonaire":x.t+", "+areaShort(x.a)+", Bonaire";
 const gEarthQ=x=>"https://earth.google.com/web/search/"+encodeURIComponent(place(x));
@@ -1306,9 +1472,10 @@ const card=x=>{
    '<h3>'+esc(x.t)+ARROW+'</h3><p class="note">'+esc([KIND[x.k],x.n].filter(Boolean).join(" · "))+'</p>'+
    '<p class="price">'+price+'</p>'+(sub?'<p class="sub">'+sub+'</p>':"")+(spec?'<p class="spec">'+esc(spec)+'</p>':"")+
    '<p class="src">'+esc(meta)+'</p>'+
+   '<div class="acts two"><a class="btn wa" href="'+esc(waLink(x))+'" target="_blank" rel="noopener" aria-label="'+esc("Share "+x.t+" on WhatsApp")+'">'+CHAT+'WhatsApp</a>'+
+   (x.usd?'<button type="button" class="btn" data-calc="'+x.i+'">Costs</button>':"")+'</div>'+
    '<div class="acts"><a class="btn" href="'+esc(gEarthQ(x))+'" target="_blank" rel="noopener">Google Earth</a>'+
    '<a class="btn" href="'+esc(gMaps(x))+'" target="_blank" rel="noopener">Maps</a>'+
-   (x.usd?'<button type="button" class="btn" data-calc="'+x.i+'">Costs</button>':"")+
    (x.a!=="unk"?'<button type="button" class="btn ico" data-show="'+x.i+'" aria-label="Show on the island map" title="Show on the island map">'+PIN+'</button>':"")+'</div></div></article>';};
 
 let counts={};
@@ -1456,7 +1623,7 @@ $("list").addEventListener("click",e=>{const b=e.target.closest(".pnav");if(!b)r
   st.scrollBy({left:(b.classList.contains("next")?1:-1)*st.clientWidth,behavior:smooth()});});
 $("list").addEventListener("click",e=>{const b=e.target.closest("[data-calc]");if(!b)return;const x=LS[+b.dataset.calc];
   $("cPrice").value=Math.round(x.usd).toLocaleString("en-US");calc();$("calcH").textContent="Costs for "+x.t;
-  $("calc").scrollIntoView({behavior:smooth(),block:"start"});});
+  showTab("costs");});
 
 /* buying costs and loan */
 const numIn=id=>{const v=parseFloat(String($(id).value).replace(/[^\d.]/g,""));return isFinite(v)?v:0;};
@@ -1506,8 +1673,88 @@ $("list").addEventListener("click",e=>{const b=e.target.closest("[data-show]");i
   if(map){const a=AREAS[x.a];map.setView([a[1],a[2]],Math.max(map.getZoom(),15));}
   document.querySelector(".mapbox").scrollIntoView({behavior:smooth(),block:"start"});});
 
+/* tabs */
+const TABS=["homes","afford","costs","banks","invest"];
+const showTab=(t,noScroll)=>{if(!TABS.includes(t))t="homes";
+  for(const k of TABS)$("p-"+k).hidden=k!==t;
+  for(const a of $("tabs").children)a.toggleAttribute("aria-current",a.dataset.tab===t),a.dataset.tab===t&&a.setAttribute("aria-current","page");
+  if(location.hash.slice(1)!==t)history.replaceState(null,"","#"+t);
+  if(t==="homes"&&map){setTimeout(()=>{map.invalidateSize();drawMarkers();},0);}
+  if(t==="afford")afford();
+  if(!noScroll)$("tabs").scrollIntoView({behavior:smooth(),block:"start"});};
+$("tabs").addEventListener("click",e=>{const a=e.target.closest("a[data-tab]");if(!a)return;e.preventDefault();showTab(a.dataset.tab);});
+window.addEventListener("hashchange",()=>showTab(location.hash.slice(1)||"homes",true));
+document.addEventListener("click",e=>{const a=e.target.closest("[data-goto]");if(!a)return;e.preventDefault();
+  if(a.dataset.goto==="resort"){F=Object.assign(pick(DEF),{q:"Resort Bonaire",pend:true});Object.assign(S,F);syncUI();shown=30;render();preview();showTab("homes",true);$("results").scrollIntoView({behavior:smooth(),block:"start"});}});
+
+/* can I afford it? */
+const AF=["aSav","aBuf","aInc","aLiv","aDebt","aRent","aLender","aRate","aYears","aPct","aLtv","aEq","aUse","aRun"];
+try{const sv=JSON.parse(store.get("bq-afford")||"null");if(sv)for(const k of AF)if(sv[k]!=null)$(k).value=sv[k];}catch(e){}
+const LENDER={bon:{rate:7,pct:30},be:{rate:3.9,pct:33}};
+const annuityPV=(pay,r,n)=>pay<=0?0:r>0?pay*(1-Math.pow(1+r,-n))/r:pay*n;
+const eur0=v=>money(Math.max(0,v),"€");
+const afford=()=>{
+  const g=id=>numIn(id),lender=$("aLender").value;
+  for(const el of document.querySelectorAll("#p-afford .lnd"))el.hidden=lender==="cash";
+  for(const el of document.querySelectorAll("#p-afford .lbon"))el.hidden=lender!=="bon";
+  for(const el of document.querySelectorAll("#p-afford .lbe"))el.hidden=lender!=="be";
+  const sv={};for(const k of AF)sv[k]=$(k).value;store.set("bq-afford",JSON.stringify(sv));
+  const inc=g("aInc"),liv=g("aLiv"),debt=g("aDebt"),rent=g("aRent");
+  const usable=Math.max(0,g("aSav")-g("aBuf"))*FX;               /* US$ */
+  const r=g("aRate")/100/12,n=Math.max(1,Math.round(g("aYears")))*12,pct=g("aPct")/100;
+  const taxP=numIn("cTax")/100,notP=numIn("cNot")/100,reg=numIn("cReg"),deedP=numIn("cDeed")/100;
+  const yearT=(($("aUse").value==="main")?numIn("cT1"):numIn("cT2"))/100,run=g("aRun")/100;
+  const capRule=Math.max(0,pct*(inc+rent)-debt);                  /* € per month */
+  const plan=(P,withCosts)=>{                                     /* P in US$ */
+    const homeMonthly=P*(yearT+run)/12/FX;                        /* € */
+    const capLeft=Math.max(0,inc+rent-liv-debt-homeMonthly);
+    const pay=lender==="cash"?0:Math.min(capRule,capLeft);
+    let loan=lender==="cash"?0:annuityPV(pay,r,n)*FX, why=pay===capRule?"income":"left";
+    if(lender==="bon"&&loan>P*g("aLtv")/100){loan=P*g("aLtv")/100;why="ltv";}
+    if(lender==="be"&&loan>g("aEq")*FX){loan=g("aEq")*FX;why="equity";}
+    loan=Math.min(loan,P);
+    const costs=withCosts?P*(taxP+notP)+reg+(loan>0?loan*deedP:0):0;
+    return{P,loan,costs,own:P-loan+costs,homeMonthly,payUsed:loan<=0?0:(r>0?loan/FX*r/(1-Math.pow(1+r,-n)):loan/FX/n),capLeft,why};};
+  const solve=withCosts=>{let lo=0,hi=3e7;for(let i=0;i<70;i++){const m=(lo+hi)/2;if(plan(m,withCosts).own<=usable)lo=m;else hi=m;}return plan(lo,withCosts);};
+  const A=solve(true);
+  const P=Math.floor(A.P/1000)*1000;
+  const left=inc+rent-liv-debt-A.payUsed-A.homeMonthly;
+  const limitTxt=lender==="cash"?"You pay everything from savings, so your usable savings are the limit.":
+    "All your usable savings go in, and the loan is limited by "+(A.why==="ltv"?"the bank's maximum of "+g("aLtv")+"% of the price":
+      A.why==="equity"?"the equity in your Belgian home":A.why==="income"?"the income rule: "+g("aPct")+"% of net income for all loan payments":
+      "what's left each month after living costs and the home's tax and upkeep")+".";
+  const both2=v=>money(v)+"<small>≈ "+money(toEur(v),"€")+"</small>";
+  const row=(a,v,sm,cls)=>'<tr'+(cls?' class="'+cls+'"':"")+'><td>'+a+(sm?"<small>"+sm+"</small>":"")+'</td><td>'+v+'</td></tr>';
+  if(P<=0){$("aOut").innerHTML='<div class="cbox"><h3>Not enough room yet</h3><p class="cnote">With these numbers there is no money left for a home after the buffer and monthly costs. Try more savings, a lower buffer or lower costs.</p></div>';return;}
+  $("aOut").innerHTML=
+   '<div class="cbox"><h3>What you can spend</h3><p class="cnote">Highest asking price you can pay (buying costs and taxes come on top)</p>'+
+     '<div class="bigline">'+money(P)+'<small>≈ '+money(toEur(P),"€")+'</small></div><table>'+
+     row("Loan",both2(A.loan),lender==="cash"?"savings only":Math.round(A.loan/Math.max(1,A.P)*100)+"% of the price")+
+     row("Your own money for the home",both2(Math.max(0,A.P-A.loan)))+
+     row("Buying costs and taxes",both2(A.costs),"transfer tax, notary, registry"+(A.loan>0?", mortgage deed":""))+
+     row("Total with all costs and taxes",both2(A.P+A.costs),"","tot")+'</table>'+
+     '<button type="button" class="go2" id="aShow">Show homes up to '+short(P)+'</button></div>'+
+   '<div class="cbox"><h3>Every month after buying</h3><table>'+
+     row("Net income",eur0(inc))+(rent?row("Rental income",eur0(rent)):"")+
+     row("Living costs","− "+eur0(liv))+(debt?row("Loans you already pay","− "+eur0(debt)):"")+
+     (A.payUsed>0?row("New loan payment","− "+eur0(A.payUsed),g("aRate")+"% over "+Math.round(n/12)+" years"):"")+
+     row("Bonaire home: tax and upkeep","− "+eur0(A.homeMonthly))+
+     row("Left each month",(left<0?"− ":"")+eur0(Math.abs(left)),"","tot")+'</table>'+
+     '<p class="cnote">All loan payments together take '+Math.round((debt+A.payUsed)/Math.max(1,inc+rent)*100)+'% of your net income.</p></div>'+
+   '<div class="cbox"><h3>What limits you</h3>'+
+     '<p class="limit">'+limitTxt+'</p>'+
+     (lender!=="cash"?'<p class="cnote" style="margin-top:10px">Most you could borrow on your income: '+money(annuityPV(Math.min(capRule,Math.max(0,inc+rent-liv-debt-A.homeMonthly)),r,n),"€")+'. Usable savings after your buffer: '+money(usable/FX,"€")+'.</p>':
+      '<p class="cnote" style="margin-top:10px">Usable savings after your buffer: '+money(usable/FX,"€")+'.</p>')+
+     '<p class="cnote">Change the interest rate, term or own-money share to see what moves the result most.</p></div>';
+  $("aShow").onclick=()=>{F.max=P;Object.assign(S,F);syncUI();shown=30;render();preview();showTab("homes",true);$("results").scrollIntoView({behavior:smooth(),block:"start"});};};
+for(const id of AF)$(id).addEventListener("input",afford);
+$("aLender").addEventListener("change",()=>{const L=LENDER[$("aLender").value];if(L){$("aRate").value=L.rate;$("aPct").value=L.pct;}afford();});
+for(const id of ["aSav","aBuf","aInc","aLiv","aDebt","aRent","aEq"])$(id).addEventListener("blur",()=>{const v=numIn(id);$(id).value=Math.round(v).toLocaleString("en-US");});
+for(const id of ["cTax","cNot","cReg","cDeed","cT1","cT2"])$(id).addEventListener("input",()=>{if(!$("p-afford").hidden)afford();});
+
 setFx(DB);LS=(DB.listings||[]).map(toItem);fillAgencies();syncUI();initMap();metaLine();srcNotes();showNew();render();preview();updStatus();calc();
 if(DB.updated)store.set("bq-visit",DB.updated);
+showTab(location.hash.slice(1)||"homes",true);
 if(dataUrl())check();
 }
 </script>
