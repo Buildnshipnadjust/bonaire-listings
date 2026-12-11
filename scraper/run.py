@@ -117,7 +117,7 @@ def run(out_path, only=None, dry=False, verbose=False, fixtures=None, site_html=
         if per_source is not None:
             per_source[0] -= 1
         try:
-            return detail_info(x["url"], fetcher, ag.render if ag else "http")
+            return detail_info(x["url"], fetcher, (ag.detail or ag.render) if ag else "http", ag.img_hosts if ag else ())
         except Refused:
             raise
         except Exception as e:
@@ -129,7 +129,8 @@ def run(out_path, only=None, dry=False, verbose=False, fixtures=None, site_html=
         if d is None:
             return
         x["gal"] = TODAY
-        g = pick_gallery(d.get("gallery") or [], x["url"], x.get("photo") or None, 24)
+        ag = BY_CODE.get(x["src"])
+        g = pick_gallery(d.get("gallery") or [], x["url"], x.get("photo") or None, 24, ag.img_hosts if ag else ())
         if g:
             x["photos"] = g
             if not x.get("photo"):

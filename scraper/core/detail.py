@@ -6,7 +6,7 @@ from .dom import parse_html, elems, text
 from .fields import _cur, find_price, ON_REQUEST, find_count, RE_BEDS, RE_BATHS, find_sizes
 from .gallery import page_images, pick_gallery, NOISE_RE
 
-def detail_info(url, fetcher, render="http"):
+def detail_info(url, fetcher, render="http", hosts=()):
     page = fetcher.render(url, scroll=False) if render == "browser" else fetcher.get(url)
     root = parse_html(page)
     meta = {}
@@ -82,5 +82,5 @@ def detail_info(url, fetcher, render="http"):
     if main is not root:      # some themes put the gallery, or its phone-sized copies, outside <main>
         light = lambda n: n.tag not in ("html", "body") and NOISE_RE.search(n.a("class") + " " + n.a("id"))
         cands += page_images(root, url, light)
-    out["gallery"] = pick_gallery(cands, url, og, 24)
+    out["gallery"] = pick_gallery(cands, url, og, 24, hosts)
     return out

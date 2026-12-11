@@ -22,6 +22,8 @@ class Agency:
     next_page: Optional[Callable[[int], str]] = None  # browser only: selector of the button for page n (no page URLs)
     same_as: str = ""              # code of an agency that shows the same homes; those are left out here
     ident: Optional[Callable[[str], Optional[str]]] = None  # listing URL -> id shared with `same_as`
+    detail: str = ""               # how to read listing pages: "http" or "browser" (default: same as `render`)
+    img_hosts: tuple = ()          # other websites the agency keeps its photos on (photo service, CDN)
     title_fix: Optional[Callable[[str], str]] = None  # tidy the agency's own title format
     check_only: bool = False       # single listings: only re-check that the page still exists
     notes: str = ""

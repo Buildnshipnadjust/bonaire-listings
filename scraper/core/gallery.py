@@ -33,7 +33,7 @@ def img_width(u):
             return int(m.group(1))
     return None
 
-def pick_gallery(cands, listing_url, first=None, limit=GALLERY_SIZE):
+def pick_gallery(cands, listing_url, first=None, limit=GALLERY_SIZE, hosts=()):
     """Up to `limit` distinct pictures, preferring a size that suits a phone screen (~700 px)."""
     dom = _reg_domain(listing_url)
     best, order, widest = {}, [], {}
@@ -41,7 +41,7 @@ def pick_gallery(cands, listing_url, first=None, limit=GALLERY_SIZE):
         if not u or BAD_IMG.search(u) or not u.startswith("http"):
             continue
         d = _reg_domain(u)
-        if d != dom and "optimole.com" not in d and d not in ("secondhome.nl",):
+        if d != dom and "optimole.com" not in d and d not in ("secondhome.nl",) + tuple(hosts):
             continue
         k = img_key(u)
         w = img_width(u)

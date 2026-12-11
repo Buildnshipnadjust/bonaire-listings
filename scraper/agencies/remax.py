@@ -24,6 +24,6 @@ AGENCY = Agency(
     key=lambda m: m.group(2), hid=lambda m: int(m.group(2).split("-")[1]),
     render="browser", wait_for="a[href*='/listings/'][href*='/for-sale/']",
     next_page=lambda n: "button[aria-label='Go to next page']",
-    title_fix=tidy, same_as="RM", ident=lambda url: (ID.search(url.split("?")[0].rstrip("/")) or [None, None])[1],
+    title_fix=tidy, same_as="RM", img_hosts=("gryphtech.com",), ident=lambda url: (ID.search(url.split("?")[0].rstrip("/")) or [None, None])[1],
     max_pages=8,
 )
