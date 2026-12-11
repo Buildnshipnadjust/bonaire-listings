@@ -41,6 +41,7 @@ class Fetcher:
         self._robots = {}
         self._refused = {}
         self._pw = self._browser = self._context = None
+        self.last_requests, self.last_buttons = [], []
 
     # ------------------------------------------------------------------ helpers
     def _wait(self, host):
@@ -130,6 +131,8 @@ class Fetcher:
             self._context = self._browser.new_context(viewport={"width": 1366, "height": 900}, locale="en-US")
         self._wait(host)
         page = self._context.new_page()
+        self.last_requests = []
+        page.on("request", lambda r: self.last_requests.append(r.url) if r.resource_type in ("xhr", "fetch") else None)
         try:
             resp = page.goto(url, wait_until="domcontentloaded", timeout=TIMEOUT * 1000)
             status = resp.status if resp else 0
@@ -149,6 +152,9 @@ class Fetcher:
                     page.mouse.wheel(0, 2500)
                     page.wait_for_timeout(600)
             html = page.content()
+            self.last_buttons = page.eval_on_selector_all(
+                "button, [role=button], a.more, .load-more, .pagination a, nav[aria-label*=agin] a",
+                "els => els.map(e => (e.tagName + '.' + (e.className || '') + ' [' + (e.innerText || '').trim().slice(0, 40) + ']'))")
             if _bot_check(html):
                 self._refuse(host, url, "the website showed a bot check")
             return html

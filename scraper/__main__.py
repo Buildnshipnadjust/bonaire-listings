@@ -48,6 +48,10 @@ def links(urls):
                         print(f"   {u}  [{text(e)[:50]}]")
             title = re.search(r"<title>(.*?)</title>", page, re.S | re.I)
             print(f"== {url}: {len(seen)} links, {len(page)} bytes, title: {title.group(1).strip()[:80] if title else '-'}")
+            for b in list(dict.fromkeys(f.last_buttons))[:25]:
+                print("   button:", b[:120])
+            for r in list(dict.fromkeys(f.last_requests))[:30]:
+                print("   request:", r[:220])
             for m in sorted(set(re.findall(r'(?:href|data-href|data-url|to)="([^"]*(?:page|pagina|offset|start)[^"]*)"', page)))[:20]:
                 print("   paging?", m)
     finally:

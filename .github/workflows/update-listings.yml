@@ -47,14 +47,18 @@ jobs:
 
       - name: Test how agency pages are read (no changes)
         if: github.event_name == 'workflow_dispatch' && inputs.diagnose != ''
+        env:
+          CODES: ${{ inputs.diagnose }}
         run: |
-          codes="${{ inputs.diagnose }}"
+          codes="$CODES"
           if [ "$codes" = "ALL" ]; then codes="SB,RM,HT,BR,QV,LX,RX,CH"; fi
           python -m scraper --diagnose "$codes"
 
       - name: List links on pages (no changes)
         if: github.event_name == 'workflow_dispatch' && inputs.links != ''
-        run: python -m scraper --links "${{ inputs.links }}"
+        env:
+          URLS: ${{ inputs.links }}
+        run: python -m scraper --links "$URLS"
 
       - name: Read the agency websites
         if: github.event_name != 'workflow_dispatch' || (inputs.diagnose == '' && inputs.links == '')
