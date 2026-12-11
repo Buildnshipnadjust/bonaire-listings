@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-11T14:29:25Z",
-"runs":13,
+"updated":"2026-12-11T16:01:59Z",
+"runs":14,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-11T14:29:25Z",
+"checked":"2026-12-11T16:01:59Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-11T14:29:25Z",
+"checked":"2026-12-11T16:01:59Z",
 "ok":true,
 "found":58,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-11T14:29:25Z"
+"last_ok":"2026-12-11T16:01:59Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-11T14:29:25Z",
+"checked":"2026-12-11T16:01:59Z",
 "ok":true,
 "found":28,
 "added":0,
 "removed":0,
-"changed":0,
+"changed":2,
 "msg":"28 listings on 3 page(s), 5 marked sold",
-"last_ok":"2026-12-11T14:29:25Z"
+"last_ok":"2026-12-11T16:01:59Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-11T14:29:25Z",
+"checked":"2026-12-11T16:01:59Z",
 "ok":true,
 "found":30,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"30 listings on 3 page(s)",
-"last_ok":"2026-12-11T14:29:25Z"
+"last_ok":"2026-12-11T16:01:59Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-11T14:29:25Z",
+"checked":"2026-12-11T16:01:59Z",
 "ok":true,
 "found":27,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"28 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-11T14:29:25Z"
+"last_ok":"2026-12-11T16:01:59Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-11T14:29:25Z",
+"checked":"2026-12-11T16:01:59Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-11T14:29:25Z"
+"last_ok":"2026-12-11T16:01:59Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-11T14:29:25Z",
+"checked":"2026-12-11T16:01:59Z",
 "ok":true,
-"last_ok":"2026-12-11T14:29:25Z",
+"last_ok":"2026-12-11T16:01:59Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-11T14:29:25Z",
+"checked":"2026-12-11T16:01:59Z",
 "ok":true,
-"last_ok":"2026-12-11T14:29:25Z",
+"last_ok":"2026-12-11T16:01:59Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-11T14:29:25Z",
+"checked":"2026-12-11T16:01:59Z",
 "ok":true,
 "found":5,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"5 listings on 3 page(s), 3 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-11T14:29:25Z"
+"last_ok":"2026-12-11T16:01:59Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-11T14:29:25Z",
+"checked":"2026-12-11T16:01:59Z",
 "ok":true,
 "found":39,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"39 listings on 5 page(s), 14 marked sold",
-"last_ok":"2026-12-11T14:29:25Z"
+"last_ok":"2026-12-11T16:01:59Z"
 }
 },
 "listings":[
@@ -2128,7 +2128,7 @@
 "note":"",
 "area":"bel",
 "price":475000,
-"cur":"$",
+"cur":"€",
 "status":"a",
 "kind":"h",
 "beds":2,
@@ -3322,7 +3322,7 @@
 "area":"tk",
 "price":315000,
 "cur":"$",
-"status":"a",
+"status":"p",
 "kind":"a",
 "beds":2,
 "baths":1,
@@ -3382,7 +3382,7 @@
 "area":"tk",
 "price":315000,
 "cur":"$",
-"status":"a",
+"status":"p",
 "kind":"a",
 "beds":2,
 "baths":1,
@@ -6435,7 +6435,7 @@
 "listed":"2026-12-11",
 "dq":"b",
 "hid":9755,
-"photo":"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/t2s5e1sa-266u-hv9s-ldlc-m0hh4akztpw5/redirect/1668442552/timestamp?size=1000",
+"photo":"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/t2s5e1sa-266u-hv9s-ldlc-m0hh4akztpw5/redirect/1797003346/timestamp?size=1000",
 "seen":"2026-12-11T13:20:38Z",
 "was":null,
 "chg":null,
@@ -7124,8 +7124,8 @@
 }
 ],
 "fx":{
-"usd_per_eur":1.0855,
-"date":"2026-12-10",
+"usd_per_eur":1.082,
+"date":"2026-12-11",
 "source":"ECB"
 }
 }
