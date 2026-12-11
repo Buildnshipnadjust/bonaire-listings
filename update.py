@@ -723,6 +723,40 @@ def upload_date(photo):
     m = re.search(r"/(20\d\d)/(\d\d)/(\d\d)/", photo or "")
     return "-".join(m.groups()) if m else None
 
+# --------------------------------------------------------------------------- diagnostics
+def debug_pages(path):
+    """Print where a detail page keeps its pictures (only when debug_urls.txt exists)."""
+    from collections import Counter
+    for url in [l.strip() for l in open(path) if l.strip().startswith("http")]:
+        print("=== DEBUG", url)
+        try:
+            page = fetch(url)
+        except Exception as e:
+            print("   fetch failed:", e)
+            continue
+        raw = re.findall(r"https?:(?:\\?/){2}[^\"'\s)<>]+?\.(?:jpe?g|png|webp|avif)", page, re.I)
+        raw = [u.replace("\\/", "/") for u in raw]
+        print("   image hosts:", Counter(urlsplit(u).netloc for u in raw).most_common(8))
+        seen = []
+        for u in raw:
+            if u not in seen:
+                seen.append(u)
+        for u in seen[:25]:
+            i = page.find(u.split("/")[-1])
+            ctx = re.sub(r"\s+", " ", page[max(0, i - 160):i])[-160:]
+            print("   ", u[:150], "| before:", ctx)
+        root = parse_html(page)
+        classes = Counter()
+        for e in elems(root):
+            if e.tag in ("img", "a", "div", "li") and re.search(r"gallery|slide|carousel|swiper|lightbox|fancybox|photo|image", e.a("class"), re.I):
+                classes[(e.tag, e.a("class")[:60])] += 1
+        print("   gallery-like elements:", classes.most_common(12))
+        for k in ("data-images", "data-gallery", "data-photos"):
+            for e in elems(root):
+                if e.a(k):
+                    print("   ", k, e.a(k)[:300])
+                    break
+
 # --------------------------------------------------------------------------- notification
 NEWS_FILE = os.path.join(HERE, "new_listings.md")
 
@@ -999,6 +1033,8 @@ if __name__ == "__main__":
     ap.add_argument("--out", help="listings.json path")
     ap.add_argument("--verbose", action="store_true")
     a = ap.parse_args()
+    if os.path.exists(os.path.join(HERE, "debug_urls.txt")):
+        debug_pages(os.path.join(HERE, "debug_urls.txt"))
     if a.out:
         OUT = a.out
     if a.fixtures:
