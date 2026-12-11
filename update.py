@@ -642,7 +642,7 @@ def page_images(root, base, skip):
     return res
 
 # a class or id word that marks page furniture (whole words, so "has-menu" on <body> doesn't hide the page)
-NOISE_RE = re.compile(r"(?:^|[\s_-])(related|similar|footer|navbar|menu|sidebar|widget|cookie)(?:$|[\s_-])", re.I)
+NOISE_RE = re.compile(r"(?:^|[\s_-])(related|similar|footer|navbar|menu|sidebar|cookie)(?:$|[\s_-])", re.I)   # not "widget": page builders wrap everything in widgets
 
 def detail_info(url):
     page = fetch(url)
