@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-13T04:38:01Z",
-"runs":16,
+"updated":"2026-12-13T21:52:31Z",
+"runs":17,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-13T04:38:01Z",
+"checked":"2026-12-13T21:52:31Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-13T04:38:01Z",
+"checked":"2026-12-13T21:52:31Z",
 "ok":true,
 "found":58,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-13T04:38:01Z"
+"last_ok":"2026-12-13T21:52:31Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-13T04:38:01Z",
+"checked":"2026-12-13T21:52:31Z",
 "ok":true,
 "found":28,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"28 listings on 3 page(s), 5 marked sold",
-"last_ok":"2026-12-13T04:38:01Z"
+"last_ok":"2026-12-13T21:52:31Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-13T04:38:01Z",
+"checked":"2026-12-13T21:52:31Z",
 "ok":true,
 "found":31,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"31 listings on 3 page(s)",
-"last_ok":"2026-12-13T04:38:01Z"
+"last_ok":"2026-12-13T21:52:31Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-13T04:38:01Z",
+"checked":"2026-12-13T21:52:31Z",
 "ok":true,
 "found":27,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"28 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-13T04:38:01Z"
+"last_ok":"2026-12-13T21:52:31Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-13T04:38:01Z",
+"checked":"2026-12-13T21:52:31Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-13T04:38:01Z"
+"last_ok":"2026-12-13T21:52:31Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-13T04:38:01Z",
+"checked":"2026-12-13T21:52:31Z",
 "ok":true,
-"last_ok":"2026-12-13T04:38:01Z",
+"last_ok":"2026-12-13T21:52:31Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-13T04:38:01Z",
+"checked":"2026-12-13T21:52:31Z",
 "ok":true,
-"last_ok":"2026-12-13T04:38:01Z",
+"last_ok":"2026-12-13T21:52:31Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-13T04:38:01Z",
+"checked":"2026-12-13T21:52:31Z",
 "ok":true,
 "found":5,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"5 listings on 3 page(s), 3 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-13T04:38:01Z"
+"last_ok":"2026-12-13T21:52:31Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-13T04:38:01Z",
+"checked":"2026-12-13T21:52:31Z",
 "ok":true,
 "found":39,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"39 listings on 5 page(s), 14 marked sold",
-"last_ok":"2026-12-13T04:38:01Z"
+"last_ok":"2026-12-13T21:52:31Z"
 }
 },
 "listings":[
