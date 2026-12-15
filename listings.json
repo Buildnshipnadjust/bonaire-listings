@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-14T14:31:13Z",
-"runs":18,
+"updated":"2026-12-15T14:06:47Z",
+"runs":19,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-14T14:31:13Z",
+"checked":"2026-12-15T14:06:47Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-14T14:31:13Z",
+"checked":"2026-12-15T14:06:47Z",
 "ok":true,
 "found":58,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-14T14:31:13Z"
+"last_ok":"2026-12-15T14:06:47Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-14T14:31:13Z",
+"checked":"2026-12-15T14:06:47Z",
 "ok":true,
 "found":28,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"28 listings on 3 page(s), 5 marked sold",
-"last_ok":"2026-12-14T14:31:13Z"
+"last_ok":"2026-12-15T14:06:47Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-14T14:31:13Z",
-"ok":true,
+"checked":"2026-12-15T14:06:47Z",
+"ok":false,
 "found":31,
 "added":0,
 "removed":0,
 "changed":0,
-"msg":"31 listings on 3 page(s)",
+"msg":"could not read the website (URLError: <urlopen error [Errno 101] Network is unreachable>); kept previous listings",
 "last_ok":"2026-12-14T14:31:13Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-14T14:31:13Z",
+"checked":"2026-12-15T14:06:47Z",
 "ok":true,
-"found":27,
-"added":0,
+"found":28,
+"added":1,
 "removed":0,
 "changed":0,
-"msg":"28 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-14T14:31:13Z"
+"msg":"29 listings on 2 page(s), 1 marked sold",
+"last_ok":"2026-12-15T14:06:47Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-14T14:31:13Z",
+"checked":"2026-12-15T14:06:47Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-14T14:31:13Z"
+"last_ok":"2026-12-15T14:06:47Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-14T14:31:13Z",
+"checked":"2026-12-15T14:06:47Z",
 "ok":true,
-"last_ok":"2026-12-14T14:31:13Z",
+"last_ok":"2026-12-15T14:06:47Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-14T14:31:13Z",
+"checked":"2026-12-15T14:06:47Z",
 "ok":true,
-"last_ok":"2026-12-14T14:31:13Z",
+"last_ok":"2026-12-15T14:06:47Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-14T14:31:13Z",
+"checked":"2026-12-15T14:06:47Z",
 "ok":true,
 "found":5,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"5 listings on 3 page(s), 3 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-14T14:31:13Z"
+"last_ok":"2026-12-15T14:06:47Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-14T14:31:13Z",
+"checked":"2026-12-15T14:06:47Z",
 "ok":true,
-"found":39,
-"added":0,
+"found":40,
+"added":1,
 "removed":0,
 "changed":0,
-"msg":"39 listings on 5 page(s), 14 marked sold",
-"last_ok":"2026-12-14T14:31:13Z"
+"msg":"38 listings on 5 page(s), 15 marked sold",
+"last_ok":"2026-12-15T14:06:47Z"
 }
 },
 "listings":[
@@ -4957,6 +4957,36 @@
 },
 {
 "src":"QV",
+"title":"Nikiboko Park",
+"note":"",
+"area":"nik",
+"price":495000,
+"cur":"$",
+"status":"a",
+"kind":"h",
+"beds":3,
+"baths":3,
+"size":"98 m² · plot 114 m²",
+"url":"https://www.qvillas.com/en/for-sale/nikiboko-park",
+"listed":"2026-12-15",
+"dq":"x",
+"hid":0,
+"photo":"https://qvillas.com/media/CACHE/images/properties/2026/12/15/Schermafbeelding_2026-12-15_om_11.35.51/6310e8b849c39684d1145fa2f7f0e026.webp",
+"seen":"2026-12-15T14:06:47Z",
+"was":null,
+"chg":null,
+"miss":0,
+"gal":"2026-12-15",
+"photos":[
+"https://qvillas.com/media/CACHE/images/properties/2026/12/15/Schermafbeelding_2026-12-15_om_11.35.51/6310e8b849c39684d1145fa2f7f0e026.webp",
+"https://qvillas.com/media/CACHE/images/properties/2026/12/15/Image_2026-12-12_at_04.56.44/1cbe566d9723a238a68dd405112284a5.webp",
+"https://qvillas.com/media/CACHE/images/properties/2026/12/10/Schermafbeelding_2026-12-10_om_10.21.59/690b24bc2b039fb167762a6b33011c44.webp",
+"https://qvillas.com/media/CACHE/images/properties/2026/12/10/Schermafbeelding_2026-12-10_om_10.15.08/43ebbf021691567ec540129422e7daf0.webp",
+"https://qvillas.com/media/CACHE/images/properties/2026/12/10/Schermafbeelding_2026-12-10_om_10.15.21/c9448d52dda12c30a8c6e68665a00806.webp"
+]
+},
+{
+"src":"QV",
 "title":"Bonaire Beach Apartment 2",
 "note":"",
 "area":"pv",
@@ -5957,7 +5987,7 @@
 "listed":"2026-12-11",
 "dq":"b",
 "hid":11015,
-"photo":"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/u6u4nzvr-wi2g-dzan-atsa-zky56cjcafin/redirect/1795189200/timestamp?size=1000",
+"photo":"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/u6u4nzvr-wi2g-dzan-atsa-zky56cjcafin/redirect/1797293916/timestamp?size=1000",
 "seen":"2026-12-11T13:20:38Z",
 "was":null,
 "chg":null,
@@ -6211,6 +6241,36 @@
 },
 {
 "src":"CH",
+"title":"Kaya Lima 89",
+"note":"",
+"area":"bel",
+"price":315000,
+"cur":"$",
+"status":"a",
+"kind":"l",
+"beds":0,
+"baths":0,
+"size":"960 m²",
+"url":"https://caribbeanhomesbonaire.com/nl/property/11159/kaya-lima-89",
+"listed":"2026-12-15",
+"dq":"f",
+"hid":11159,
+"photo":"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/dlqnlj71-n793-v7va-aupw-elzmxrpngagj/redirect/1797267247/timestamp?size=1000",
+"seen":"2026-12-15T14:06:47Z",
+"was":null,
+"chg":null,
+"miss":0,
+"gal":"2026-12-15",
+"photos":[
+"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/dlqnlj71-n793-v7va-aupw-elzmxrpngagj/redirect/1797267247/timestamp?size=1000",
+"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/l4lsbsxg-q8yj-sr8j-nqmk-b5bs61n72pvi/redirect/1797267248/timestamp?size=1200",
+"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/8jxqo0aa-15pk-dftt-hpdm-sywn4mabsfab/redirect/1797267248/timestamp?size=1200",
+"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/xzd0mf3v-o0xx-zpvb-x1oz-qwp21z2208yk/redirect/1797267248/timestamp?size=1200",
+"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/3v3ojetd-cs7c-mp1i-cc20-alxotya6ya2r/redirect/1797267248/timestamp?size=1200"
+]
+},
+{
+"src":"CH",
 "title":"Yacht Residence Apartments B04",
 "note":"",
 "area":"kra",
@@ -6257,7 +6317,7 @@
 "seen":"2026-12-11T13:20:38Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "gal":"2026-12-11",
 "photos":[
 "https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/b3rkyl30-kbx7-bhlf-a61h-wjezwr993qkv/redirect/1787147612/timestamp?size=1000",
@@ -6287,7 +6347,7 @@
 "seen":"2026-12-11T13:20:38Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "gal":"2026-12-11",
 "photos":[
 "https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/n6nampgc-0cyk-qs4p-rorq-esj3ndfisl0b/redirect/1760988845/timestamp?size=1000",
@@ -7152,8 +7212,8 @@
 }
 ],
 "fx":{
-"usd_per_eur":1.082,
-"date":"2026-12-11",
+"usd_per_eur":1.0754,
+"date":"2026-12-14",
 "source":"ECB"
 }
 }
