@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-15T14:06:47Z",
-"runs":19,
+"updated":"2026-12-16T08:41:33Z",
+"runs":20,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-15T14:06:47Z",
+"checked":"2026-12-16T08:41:33Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-15T14:06:47Z",
+"checked":"2026-12-16T08:41:33Z",
 "ok":true,
 "found":58,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-15T14:06:47Z"
+"last_ok":"2026-12-16T08:41:33Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-15T14:06:47Z",
+"checked":"2026-12-16T08:41:33Z",
 "ok":true,
 "found":28,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"28 listings on 3 page(s), 5 marked sold",
-"last_ok":"2026-12-15T14:06:47Z"
+"last_ok":"2026-12-16T08:41:33Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-15T14:06:47Z",
-"ok":false,
+"checked":"2026-12-16T08:41:33Z",
+"ok":true,
 "found":31,
 "added":0,
 "removed":0,
 "changed":0,
-"msg":"could not read the website (URLError: <urlopen error [Errno 101] Network is unreachable>); kept previous listings",
-"last_ok":"2026-12-14T14:31:13Z"
+"msg":"31 listings on 3 page(s)",
+"last_ok":"2026-12-16T08:41:33Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-15T14:06:47Z",
+"checked":"2026-12-16T08:41:33Z",
 "ok":true,
 "found":28,
-"added":1,
+"added":0,
 "removed":0,
 "changed":0,
 "msg":"29 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-15T14:06:47Z"
+"last_ok":"2026-12-16T08:41:33Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-15T14:06:47Z",
+"checked":"2026-12-16T08:41:33Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-15T14:06:47Z"
+"last_ok":"2026-12-16T08:41:33Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-15T14:06:47Z",
+"checked":"2026-12-16T08:41:33Z",
 "ok":true,
-"last_ok":"2026-12-15T14:06:47Z",
+"last_ok":"2026-12-16T08:41:33Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-15T14:06:47Z",
+"checked":"2026-12-16T08:41:33Z",
 "ok":true,
-"last_ok":"2026-12-15T14:06:47Z",
+"last_ok":"2026-12-16T08:41:33Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-15T14:06:47Z",
+"checked":"2026-12-16T08:41:33Z",
 "ok":true,
 "found":5,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"5 listings on 3 page(s), 3 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-15T14:06:47Z"
+"last_ok":"2026-12-16T08:41:33Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-15T14:06:47Z",
+"checked":"2026-12-16T08:41:33Z",
 "ok":true,
-"found":40,
-"added":1,
-"removed":0,
+"found":38,
+"added":0,
+"removed":2,
 "changed":0,
 "msg":"38 listings on 5 page(s), 15 marked sold",
-"last_ok":"2026-12-15T14:06:47Z"
+"last_ok":"2026-12-16T08:41:33Z"
 }
 },
 "listings":[
@@ -4381,7 +4381,7 @@
 "listed":"2025-12-01",
 "dq":"x",
 "hid":0,
-"photo":"https://bonairerealestategroup.com/wp-content/uploads/Untitled-design-10-592x444.jpg",
+"photo":"https://bonairerealestategroup.com/wp-content/uploads/suikerpalm-95-grace-media-bonaire-13-592x444.jpg",
 "seen":"2026-12-08T12:00:00Z",
 "was":null,
 "chg":null,
@@ -4971,7 +4971,7 @@
 "listed":"2026-12-15",
 "dq":"x",
 "hid":0,
-"photo":"https://qvillas.com/media/CACHE/images/properties/2026/12/15/Schermafbeelding_2026-12-15_om_11.35.51/6310e8b849c39684d1145fa2f7f0e026.webp",
+"photo":"https://qvillas.com/media/CACHE/images/properties/2026/12/15/Schermafbeelding_2026-12-15_om_11.35.51_TYUxs1W/67c5bc3b87b3f97ebb1593ed7e968937.webp",
 "seen":"2026-12-15T14:06:47Z",
 "was":null,
 "chg":null,
@@ -5987,7 +5987,7 @@
 "listed":"2026-12-11",
 "dq":"b",
 "hid":11015,
-"photo":"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/u6u4nzvr-wi2g-dzan-atsa-zky56cjcafin/redirect/1797293916/timestamp?size=1000",
+"photo":"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/u6u4nzvr-wi2g-dzan-atsa-zky56cjcafin/redirect/1797349637/timestamp?size=1000",
 "seen":"2026-12-11T13:20:38Z",
 "was":null,
 "chg":null,
@@ -6295,66 +6295,6 @@
 "https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/q70krze9-qmks-h8cr-9dc8-hjonumu1rwgi/redirect/1786481369/timestamp?size=1000",
 "https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/trnt2gjs-tfyw-iiqz-5say-elowx312plhp/redirect/1786481369/timestamp?size=1200",
 "https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/nmk18a4g-gtos-xydh-glrd-1j3jrlmi1pca/redirect/1786481369/timestamp?size=1000"
-]
-},
-{
-"src":"CH",
-"title":"Yacht Residence Apartments B10 (1-bed, 1bath)",
-"note":"",
-"area":"kra",
-"price":337500,
-"cur":"$",
-"status":"p",
-"kind":"a",
-"beds":1,
-"baths":1,
-"size":"75 m²",
-"url":"https://caribbeanhomesbonaire.com/nl/property/11117/yacht-residence-apartments-b10-1-bed-1bath",
-"listed":"2026-12-11",
-"dq":"b",
-"hid":11117,
-"photo":"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/b3rkyl30-kbx7-bhlf-a61h-wjezwr993qkv/redirect/1787147612/timestamp?size=1000",
-"seen":"2026-12-11T13:20:38Z",
-"was":null,
-"chg":null,
-"miss":1,
-"gal":"2026-12-11",
-"photos":[
-"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/b3rkyl30-kbx7-bhlf-a61h-wjezwr993qkv/redirect/1787147612/timestamp?size=1000",
-"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/vgl8oqsr-u5tr-z9e7-fqvp-mo9fykk8hj4e/redirect/1787147612/timestamp?size=1200",
-"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/evyyjzpd-goiu-xxj9-5k8l-gwpgia4yvwkc/redirect/1787147612/timestamp?size=1200",
-"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/lbdkulcy-snbu-hpna-0b4f-mxasjfqvkfcw/redirect/1787147612/timestamp?size=1200",
-"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/togxfpih-zxvh-ulnw-gknn-delikr4drurf/redirect/1787147612/timestamp?size=1200"
-]
-},
-{
-"src":"CH",
-"title":"Santa Clara Kavel # 5 E 31",
-"note":"",
-"area":"lac",
-"price":395000,
-"cur":"$",
-"status":"p",
-"kind":"l",
-"beds":0,
-"baths":0,
-"size":"30,200 m²",
-"url":"https://caribbeanhomesbonaire.com/nl/property/10903/santa-clara-kavel-5-e-31",
-"listed":"2026-12-11",
-"dq":"b",
-"hid":10903,
-"photo":"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/n6nampgc-0cyk-qs4p-rorq-esj3ndfisl0b/redirect/1760988845/timestamp?size=1000",
-"seen":"2026-12-11T13:20:38Z",
-"was":null,
-"chg":null,
-"miss":1,
-"gal":"2026-12-11",
-"photos":[
-"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/n6nampgc-0cyk-qs4p-rorq-esj3ndfisl0b/redirect/1760988845/timestamp?size=1000",
-"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/ddahiptm-afey-zvqh-d6on-lsufcapyg5kz/redirect/1760988845/timestamp?size=1200",
-"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/s3ojzvvq-dfhy-lotm-jcya-l0ac5shrv3ei/redirect/1760988845/timestamp?size=1200",
-"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/b1ahgpyr-kicw-j2dp-0ea6-iobsmog7xdmx/redirect/1760988845/timestamp?size=1200",
-"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/7hifkmuu-q4se-8nbk-muun-k5gwfstqcvjj/redirect/1760988845/timestamp?size=1200"
 ]
 },
 {
@@ -7212,8 +7152,8 @@
 }
 ],
 "fx":{
-"usd_per_eur":1.0754,
-"date":"2026-12-14",
+"usd_per_eur":1.0733,
+"date":"2026-12-15",
 "source":"ECB"
 }
 }
