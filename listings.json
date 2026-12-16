@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-16T08:41:33Z",
-"runs":20,
+"updated":"2026-12-16T21:12:20Z",
+"runs":21,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-16T08:41:33Z",
+"checked":"2026-12-16T21:12:20Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-16T08:41:33Z",
+"checked":"2026-12-16T21:12:20Z",
 "ok":true,
 "found":58,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-16T08:41:33Z"
+"last_ok":"2026-12-16T21:12:20Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-16T08:41:33Z",
+"checked":"2026-12-16T21:12:20Z",
 "ok":true,
 "found":28,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"28 listings on 3 page(s), 5 marked sold",
-"last_ok":"2026-12-16T08:41:33Z"
+"last_ok":"2026-12-16T21:12:20Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-16T08:41:33Z",
+"checked":"2026-12-16T21:12:20Z",
 "ok":true,
 "found":31,
 "added":0,
 "removed":0,
-"changed":0,
-"msg":"31 listings on 3 page(s)",
-"last_ok":"2026-12-16T08:41:33Z"
+"changed":1,
+"msg":"28 listings on 3 page(s)",
+"last_ok":"2026-12-16T21:12:20Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-16T08:41:33Z",
+"checked":"2026-12-16T21:12:20Z",
 "ok":true,
 "found":28,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"29 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-16T08:41:33Z"
+"last_ok":"2026-12-16T21:12:20Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-16T08:41:33Z",
+"checked":"2026-12-16T21:12:20Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-16T08:41:33Z"
+"last_ok":"2026-12-16T21:12:20Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-16T08:41:33Z",
+"checked":"2026-12-16T21:12:20Z",
 "ok":true,
-"last_ok":"2026-12-16T08:41:33Z",
+"last_ok":"2026-12-16T21:12:20Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-16T08:41:33Z",
+"checked":"2026-12-16T21:12:20Z",
 "ok":true,
-"last_ok":"2026-12-16T08:41:33Z",
+"last_ok":"2026-12-16T21:12:20Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-16T08:41:33Z",
+"checked":"2026-12-16T21:12:20Z",
 "ok":true,
-"found":5,
-"added":0,
+"found":6,
+"added":1,
 "removed":0,
 "changed":0,
-"msg":"5 listings on 3 page(s), 3 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-16T08:41:33Z"
+"msg":"6 listings on 3 page(s), 3 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
+"last_ok":"2026-12-16T21:12:20Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-16T08:41:33Z",
+"checked":"2026-12-16T21:12:20Z",
 "ok":true,
 "found":38,
 "added":0,
-"removed":2,
+"removed":0,
 "changed":0,
 "msg":"38 listings on 5 page(s), 15 marked sold",
-"last_ok":"2026-12-16T08:41:33Z"
+"last_ok":"2026-12-16T21:12:20Z"
 }
 },
 "listings":[
@@ -4265,7 +4265,7 @@
 "seen":"2026-12-08T12:00:00Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/Kaya-Heru-14-5-1-592x444.jpg",
 "https://bonairerealestategroup.com/wp-content/uploads/Kaya-Heru-14-6-1-592x444.jpg",
@@ -4445,7 +4445,7 @@
 "seen":"2026-12-08T12:00:00Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/La-Palma-21-9-592x444.jpg",
 "https://bonairerealestategroup.com/wp-content/uploads/La-Palma-21-8-592x444.jpg",
@@ -4582,7 +4582,7 @@
 "area":"sab",
 "price":1295000,
 "cur":"$",
-"status":"a",
+"status":"p",
 "kind":"h",
 "beds":4,
 "baths":3,
@@ -4711,7 +4711,7 @@
 "seen":"2026-12-12T09:45:10Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "gal":"2026-12-12",
 "photos":[
 "https://bonairerealestategroup.com/wp-content/uploads/Crown-Terrace-51.jpg",
@@ -5880,6 +5880,36 @@
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_19c7dde0-b9fe-4c02-8a8c-a60b70d14daa.jpg"
 ],
 "gal":"2026-12-11"
+},
+{
+"src":"RX",
+"title":"Lima 87A Belnem",
+"note":"",
+"area":"bel",
+"price":399000,
+"cur":"$",
+"status":"a",
+"kind":"h",
+"beds":2,
+"baths":2,
+"size":"2 m² · plot 377 m²",
+"url":"https://www.bonairehomes.com/en-cc/listings/house/for-sale/belnem/lima-87a/900171001-861",
+"listed":"2026-12-16",
+"dq":"f",
+"hid":861,
+"photo":"https://cdn.gryphtech.com/userimages/90/LargeWM/L_3ae607f2-4b23-4975-95fb-be30918e79e1.jpg",
+"seen":"2026-12-16T21:12:20Z",
+"was":null,
+"chg":null,
+"miss":0,
+"gal":"2026-12-16",
+"photos":[
+"https://cdn.gryphtech.com/userimages/90/LargeWM/L_3ae607f2-4b23-4975-95fb-be30918e79e1.jpg",
+"https://cdn.gryphtech.com/userimages/90/L_3ae607f2-4b23-4975-95fb-be30918e79e1.jpg",
+"https://cdn.gryphtech.com/userimages/90/900171001-11bdf6b7-a2b5-490f-8306-055e437b8dc8.jpg",
+"https://www.bonairehomes.com/images/remax/shadow_pointer.png",
+"https://cdn.gryphtech.com/userimages/90/LargeWM/L_ee9dbd59-af7c-481a-83da-d3cd50cf3a4a.jpg"
+]
 },
 {
 "src":"RX",
@@ -7152,8 +7182,8 @@
 }
 ],
 "fx":{
-"usd_per_eur":1.0733,
-"date":"2026-12-15",
+"usd_per_eur":1.0704,
+"date":"2026-12-16",
 "source":"ECB"
 }
 }
