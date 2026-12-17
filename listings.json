@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-17T13:22:43Z",
-"runs":23,
+"updated":"2026-12-17T22:13:30Z",
+"runs":24,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-17T13:22:43Z",
+"checked":"2026-12-17T22:13:30Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-17T13:22:43Z",
+"checked":"2026-12-17T22:13:30Z",
 "ok":true,
 "found":58,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-17T13:22:43Z"
+"last_ok":"2026-12-17T22:13:30Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-17T13:22:43Z",
+"checked":"2026-12-17T22:13:30Z",
 "ok":true,
-"found":28,
+"found":27,
 "added":0,
-"removed":0,
+"removed":1,
 "changed":0,
 "msg":"27 listings on 3 page(s), 5 marked sold",
-"last_ok":"2026-12-17T13:22:43Z"
+"last_ok":"2026-12-17T22:13:30Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-17T13:22:43Z",
+"checked":"2026-12-17T22:13:30Z",
 "ok":true,
 "found":28,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"28 listings on 3 page(s)",
-"last_ok":"2026-12-17T13:22:43Z"
+"last_ok":"2026-12-17T22:13:30Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-17T13:22:43Z",
+"checked":"2026-12-17T22:13:30Z",
 "ok":true,
-"found":28,
-"added":0,
+"found":29,
+"added":1,
 "removed":0,
 "changed":0,
-"msg":"29 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-17T13:22:43Z"
+"msg":"30 listings on 2 page(s), 1 marked sold",
+"last_ok":"2026-12-17T22:13:30Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-17T13:22:43Z",
+"checked":"2026-12-17T22:13:30Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-17T13:22:43Z"
+"last_ok":"2026-12-17T22:13:30Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-17T13:22:43Z",
+"checked":"2026-12-17T22:13:30Z",
 "ok":true,
-"last_ok":"2026-12-17T13:22:43Z",
+"last_ok":"2026-12-17T22:13:30Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-17T13:22:43Z",
+"checked":"2026-12-17T22:13:30Z",
 "ok":true,
-"last_ok":"2026-12-17T13:22:43Z",
+"last_ok":"2026-12-17T22:13:30Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-17T13:22:43Z",
+"checked":"2026-12-17T22:13:30Z",
 "ok":true,
 "found":6,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"6 listings on 3 page(s), 2 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-17T13:22:43Z"
+"last_ok":"2026-12-17T22:13:30Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-17T13:22:43Z",
+"checked":"2026-12-17T22:13:30Z",
 "ok":true,
 "found":38,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"38 listings on 5 page(s), 15 marked sold",
-"last_ok":"2026-12-17T13:22:43Z"
+"last_ok":"2026-12-17T22:13:30Z"
 }
 },
 "listings":[
@@ -3617,36 +3617,6 @@
 },
 {
 "src":"HT",
-"title":"Caribbean Court D433",
-"note":"",
-"area":"kras",
-"price":535000,
-"cur":"$",
-"status":"p",
-"kind":"a",
-"beds":4,
-"baths":2,
-"size":"123 m²",
-"url":"https://harbourtownbonaire.com/nl/properties/1011-j-a-abraham-boulevard/",
-"listed":"",
-"dq":"",
-"hid":1011,
-"photo":"https://harbourtownbonaire.com/wp-content/uploads/WPL/1011/thimg_Ontwerp-zonder-titel-14-_365x240.jpg",
-"seen":"2026-12-08T12:00:00Z",
-"was":null,
-"chg":null,
-"miss":1,
-"photos":[
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1011/thimg_Ontwerp-zonder-titel-14-_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1011/thimg_caribbean-court-true-media-culture-01_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1011/thimg_caribbean-court-true-media-culture-02_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1011/thimg_caribbean-court-true-media-culture-03_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1011/thimg_caribbean-court-true-media-culture-04_800x500.jpg"
-],
-"gal":"2026-12-11"
-},
-{
-"src":"HT",
 "title":"Hausmann Follies 4",
 "note":"Boulevard, facing the sea",
 "area":"lec",
@@ -5379,6 +5349,36 @@
 },
 {
 "src":"QV",
+"title":"Punt Vierkant 6B",
+"note":"",
+"area":"pv",
+"price":3750000,
+"cur":"$",
+"status":"a",
+"kind":"h",
+"beds":4,
+"baths":4,
+"size":"",
+"url":"https://www.qvillas.com/en/for-sale/punt-vierkant-6b",
+"listed":"2026-12-14",
+"dq":"x",
+"hid":0,
+"photo":"https://qvillas.com/media/CACHE/images/properties/2026/12/14/01_Nos_Shelu_Luxury_Villa_Piet_Boon_-_Sunrentals_Bonaire-093/bba36b7d02c30c3b7aaf0f9566033c5b.webp",
+"seen":"2026-12-17T22:13:30Z",
+"was":null,
+"chg":null,
+"miss":0,
+"gal":"2026-12-17",
+"photos":[
+"https://qvillas.com/media/CACHE/images/properties/2026/12/14/01_Nos_Shelu_Luxury_Villa_Piet_Boon_-_Sunrentals_Bonaire-093/bba36b7d02c30c3b7aaf0f9566033c5b.webp",
+"https://qvillas.com/media/CACHE/images/properties/2026/12/14/12_Nos_Shelu_Luxury_Villa_Piet_Boon_-_Sunrentals_Bonaire-057/decfecfedf2d5d8846f505b6cf3b9535.webp",
+"https://qvillas.com/media/CACHE/images/properties/2026/12/14/06_Nos_Shelu_Luxury_Villa_Piet_Boon_-_Sunrentals_Bonaire-046/1245d2518154891a244e0fa2ba3c4af7.webp",
+"https://qvillas.com/media/CACHE/images/properties/2026/12/14/07_Nos_Shelu_Luxury_Villa_Piet_Boon_-_Sunrentals_Bonaire-047/52b725291eb378263d63d5b5db56c1ec.webp",
+"https://qvillas.com/media/CACHE/images/properties/2026/12/14/08_Nos_Shelu_Luxury_Villa_Piet_Boon_-_Sunrentals_Bonaire-048/2217dcc5b2a9081c5a2cfb1dc672f0c4.webp"
+]
+},
+{
+"src":"QV",
 "title":"Bonaire Beach Villa 1",
 "note":"Oceanfront",
 "area":"pv",
@@ -7094,8 +7094,8 @@
 }
 ],
 "fx":{
-"usd_per_eur":1.0704,
-"date":"2026-12-16",
+"usd_per_eur":1.0711,
+"date":"2026-12-17",
 "source":"ECB"
 }
 }
