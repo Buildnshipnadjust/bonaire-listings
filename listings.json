@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-18T12:57:58Z",
-"runs":26,
+"updated":"2026-12-18T22:09:21Z",
+"runs":27,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-18T12:57:58Z",
+"checked":"2026-12-18T22:09:21Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,31 +16,31 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-18T12:57:58Z",
+"checked":"2026-12-18T22:09:21Z",
 "ok":true,
 "found":58,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-18T12:57:58Z"
+"last_ok":"2026-12-18T22:09:21Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-18T12:57:58Z",
+"checked":"2026-12-18T22:09:21Z",
 "ok":true,
 "found":27,
 "added":0,
 "removed":0,
-"changed":0,
+"changed":1,
 "msg":"27 listings on 3 page(s), 5 marked sold",
-"last_ok":"2026-12-18T12:57:58Z"
+"last_ok":"2026-12-18T22:09:21Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-18T12:57:58Z",
+"checked":"2026-12-18T22:09:21Z",
 "ok":false,
 "found":28,
 "added":0,
@@ -52,33 +52,33 @@
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-18T12:57:58Z",
+"checked":"2026-12-18T22:09:21Z",
 "ok":true,
 "found":29,
 "added":0,
 "removed":0,
-"changed":0,
+"changed":1,
 "msg":"30 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-18T12:57:58Z"
+"last_ok":"2026-12-18T22:09:21Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-18T12:57:58Z",
+"checked":"2026-12-18T22:09:21Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-18T12:57:58Z"
+"last_ok":"2026-12-18T22:09:21Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-18T12:57:58Z",
+"checked":"2026-12-18T22:09:21Z",
 "ok":true,
-"last_ok":"2026-12-18T12:57:58Z",
+"last_ok":"2026-12-18T22:09:21Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-18T12:57:58Z",
+"checked":"2026-12-18T22:09:21Z",
 "ok":true,
-"last_ok":"2026-12-18T12:57:58Z",
+"last_ok":"2026-12-18T22:09:21Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-18T12:57:58Z",
+"checked":"2026-12-18T22:09:21Z",
 "ok":true,
 "found":6,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"6 listings on 3 page(s), 2 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-18T12:57:58Z"
+"last_ok":"2026-12-18T22:09:21Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-18T12:57:58Z",
+"checked":"2026-12-18T22:09:21Z",
 "ok":true,
 "found":38,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"38 listings on 5 page(s), 15 marked sold",
-"last_ok":"2026-12-18T12:57:58Z"
+"last_ok":"2026-12-18T22:09:21Z"
 }
 },
 "listings":[
@@ -3172,7 +3172,7 @@
 "area":"sp",
 "price":225000,
 "cur":"$",
-"status":"a",
+"status":"p",
 "kind":"l",
 "beds":0,
 "baths":0,
@@ -5289,36 +5289,6 @@
 },
 {
 "src":"QV",
-"title":"Vista Alegre",
-"note":"Pool, sea view",
-"area":"kra",
-"price":2500000,
-"cur":"$",
-"status":"a",
-"kind":"h",
-"beds":7,
-"baths":7,
-"size":"700 m² · plot 1,240 m²",
-"url":"https://www.qvillas.com/en/for-sale/vista-alegre",
-"listed":"2025-10-24",
-"dq":"x",
-"hid":0,
-"photo":"https://qvillas.com/media/CACHE/images/properties/2025/10/24/Drone_Punt_vierkant_48-8/5de2b9d0c9f62dcbc410d147e3c42ac9.webp",
-"seen":"2026-12-08T12:00:00Z",
-"was":null,
-"chg":null,
-"miss":0,
-"gal":"2026-12-11",
-"photos":[
-"https://qvillas.com/media/CACHE/images/properties/2025/10/24/Drone_Punt_vierkant_48-8/5de2b9d0c9f62dcbc410d147e3c42ac9.webp",
-"https://qvillas.com/media/CACHE/images/properties/2025/10/24/Punt_vierkant_48-58/4eef75abc770be8782f7fe84cc04d7ea.webp",
-"https://qvillas.com/media/CACHE/images/properties/2025/10/24/Punt_vierkant_48-7/823e3bc88df1da2ceff543e37c19e96b.webp",
-"https://qvillas.com/media/CACHE/images/properties/2025/10/24/Punt_vierkant_48-8/7f21f9b1f13114f28ff0925e1d4683a8.webp",
-"https://qvillas.com/media/CACHE/images/properties/2025/10/24/Punt_vierkant_48-10/0a71b265027e8118ab8ada00c1dc5541.webp"
-]
-},
-{
-"src":"QV",
 "title":"Shores 13",
 "note":"Seafront building plot",
 "area":"sab",
@@ -5615,6 +5585,36 @@
 "https://qvillas.com/media/CACHE/images/properties/2026/11/04/264B7E44-E8E3-4BB1-819B-5E2EC480B6AD_1_105_c/c64d8d9f44803243362edcc8ded45e7c.webp",
 "https://qvillas.com/media/CACHE/images/properties/2026/11/04/BF77FA1E-72B3-4502-8BB2-CC60B5167141_1_105_c/a118d2be8d60bb2bb45338c4fd420322.webp",
 "https://qvillas.com/media/CACHE/images/properties/2026/11/04/9C10710E-7564-4D3D-83F3-649E253513AA_1_105_c/952b1deccc52fa8c049660792c4d728b.webp"
+]
+},
+{
+"src":"QV",
+"title":"Vista Alegre",
+"note":"Pool, sea view",
+"area":"kra",
+"price":null,
+"cur":"$",
+"status":"a",
+"kind":"h",
+"beds":7,
+"baths":7,
+"size":"700 m² · plot 1,240 m²",
+"url":"https://www.qvillas.com/en/for-sale/vista-alegre",
+"listed":"2025-10-24",
+"dq":"x",
+"hid":0,
+"photo":"https://qvillas.com/media/CACHE/images/properties/2025/10/24/Drone_Punt_vierkant_48-8/5de2b9d0c9f62dcbc410d147e3c42ac9.webp",
+"seen":"2026-12-08T12:00:00Z",
+"was":2500000,
+"chg":"2026-12-18",
+"miss":0,
+"gal":"2026-12-11",
+"photos":[
+"https://qvillas.com/media/CACHE/images/properties/2025/10/24/Drone_Punt_vierkant_48-8/5de2b9d0c9f62dcbc410d147e3c42ac9.webp",
+"https://qvillas.com/media/CACHE/images/properties/2025/10/24/Punt_vierkant_48-58/4eef75abc770be8782f7fe84cc04d7ea.webp",
+"https://qvillas.com/media/CACHE/images/properties/2025/10/24/Punt_vierkant_48-7/823e3bc88df1da2ceff543e37c19e96b.webp",
+"https://qvillas.com/media/CACHE/images/properties/2025/10/24/Punt_vierkant_48-8/7f21f9b1f13114f28ff0925e1d4683a8.webp",
+"https://qvillas.com/media/CACHE/images/properties/2025/10/24/Punt_vierkant_48-10/0a71b265027e8118ab8ada00c1dc5541.webp"
 ]
 },
 {
@@ -7094,8 +7094,8 @@
 }
 ],
 "fx":{
-"usd_per_eur":1.0711,
-"date":"2026-12-17",
+"usd_per_eur":1.0704,
+"date":"2026-12-18",
 "source":"ECB"
 }
 }
