@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-22T14:20:10Z",
-"runs":37,
+"updated":"2026-12-22T23:15:15Z",
+"runs":38,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-22T14:20:10Z",
+"checked":"2026-12-22T23:15:15Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-22T14:20:10Z",
+"checked":"2026-12-22T23:15:15Z",
 "ok":true,
 "found":58,
 "added":0,
 "removed":0,
-"changed":0,
+"changed":1,
 "msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-22T14:20:10Z"
+"last_ok":"2026-12-22T23:15:15Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-22T14:20:10Z",
+"checked":"2026-12-22T23:15:15Z",
 "ok":true,
-"found":28,
-"added":1,
-"removed":0,
-"changed":0,
-"msg":"27 listings on 3 page(s), 5 marked sold",
-"last_ok":"2026-12-22T14:20:10Z"
+"found":27,
+"added":0,
+"removed":1,
+"changed":1,
+"msg":"26 listings on 3 page(s), 6 marked sold",
+"last_ok":"2026-12-22T23:15:15Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-22T14:20:10Z",
+"checked":"2026-12-22T23:15:15Z",
 "ok":true,
 "found":30,
-"added":0,
-"removed":0,
+"added":1,
+"removed":1,
 "changed":0,
-"msg":"29 listings on 3 page(s)",
-"last_ok":"2026-12-22T14:20:10Z"
+"msg":"30 listings on 3 page(s)",
+"last_ok":"2026-12-22T23:15:15Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-22T14:20:10Z",
+"checked":"2026-12-22T23:15:15Z",
 "ok":true,
 "found":29,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"30 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-22T14:20:10Z"
+"last_ok":"2026-12-22T23:15:15Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-22T14:20:10Z",
+"checked":"2026-12-22T23:15:15Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-22T14:20:10Z"
+"last_ok":"2026-12-22T23:15:15Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-22T14:20:10Z",
+"checked":"2026-12-22T23:15:15Z",
 "ok":true,
-"last_ok":"2026-12-22T14:20:10Z",
+"last_ok":"2026-12-22T23:15:15Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-22T14:20:10Z",
+"checked":"2026-12-22T23:15:15Z",
 "ok":true,
-"last_ok":"2026-12-22T14:20:10Z",
+"last_ok":"2026-12-22T23:15:15Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-22T14:20:10Z",
+"checked":"2026-12-22T23:15:15Z",
 "ok":true,
 "found":6,
 "added":0,
 "removed":0,
 "changed":0,
-"msg":"4 listings on 1 page(s), 2 marked sold (+18 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-22T14:20:10Z"
+"msg":"6 listings on 3 page(s), 2 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
+"last_ok":"2026-12-22T23:15:15Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-22T14:20:10Z",
+"checked":"2026-12-22T23:15:15Z",
 "ok":true,
 "found":37,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"37 listings on 5 page(s), 15 marked sold",
-"last_ok":"2026-12-22T14:20:10Z"
+"last_ok":"2026-12-22T23:15:15Z"
 }
 },
 "listings":[
@@ -1854,36 +1854,6 @@
 },
 {
 "src":"RM",
-"title":"Kaya Grandi condo",
-"note":"",
-"area":"kra",
-"price":395000,
-"cur":"$",
-"status":"a",
-"kind":"a",
-"beds":2,
-"baths":2,
-"size":"",
-"url":"https://www.7thheavenproperties.com/real-estate/bonaire/kaya-grandi-condo-for-sale-900171001-807/",
-"listed":"2025-02-12",
-"dq":"e",
-"hid":0,
-"photo":"https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/02/l_0bf54cc2-6d66-4920-bd3a-adc9e28ecb10.jpeg",
-"seen":"2026-12-08T12:00:00Z",
-"was":null,
-"chg":null,
-"miss":0,
-"photos":[
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/02/l_0bf54cc2-6d66-4920-bd3a-adc9e28ecb10.jpeg",
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/02/l_4f53b24e-37c1-4257-8375-00c1f3f3d82e.jpeg",
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/02/l_d13ebf37-5a4a-4629-a134-fa6140dcc75a.jpeg",
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/02/l_f4c28540-7fd2-47a3-81e1-d011ba5a88ad.jpeg",
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/02/l_3b75c2a4-f9a3-4290-b6af-29d1d99ca61a.jpeg"
-],
-"gal":"2026-12-11"
-},
-{
-"src":"RM",
 "title":"Resort Bonaire penthouse F22",
 "note":"",
 "area":"bel",
@@ -1999,6 +1969,36 @@
 "https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/02/l_25839976-8238-4216-a5be-c7afc48ed778.jpeg",
 "https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/02/l_0a852567-5b2e-4a3e-9a3a-c651eafeacc9.jpeg",
 "https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/02/l_44437116-e993-4594-8140-961e8eb04654.jpeg"
+],
+"gal":"2026-12-11"
+},
+{
+"src":"RM",
+"title":"Kaya Grandi condo",
+"note":"",
+"area":"kra",
+"price":429000,
+"cur":"$",
+"status":"a",
+"kind":"a",
+"beds":2,
+"baths":2,
+"size":"",
+"url":"https://www.7thheavenproperties.com/real-estate/bonaire/kaya-grandi-condo-for-sale-900171001-807/",
+"listed":"2025-02-12",
+"dq":"e",
+"hid":0,
+"photo":"https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/02/l_0bf54cc2-6d66-4920-bd3a-adc9e28ecb10.jpeg",
+"seen":"2026-12-08T12:00:00Z",
+"was":395000,
+"chg":"2026-12-22",
+"miss":0,
+"photos":[
+"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/02/l_0bf54cc2-6d66-4920-bd3a-adc9e28ecb10.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/02/l_4f53b24e-37c1-4257-8375-00c1f3f3d82e.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/02/l_d13ebf37-5a4a-4629-a134-fa6140dcc75a.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/02/l_f4c28540-7fd2-47a3-81e1-d011ba5a88ad.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/02/l_3b75c2a4-f9a3-4290-b6af-29d1d99ca61a.jpeg"
 ],
 "gal":"2026-12-11"
 },
@@ -3305,7 +3305,7 @@
 "seen":"2026-12-08T12:00:00Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1206/thimg_3_800x500.jpg",
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1206/thimg_10_800x500.jpg",
@@ -3582,36 +3582,6 @@
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1185/thimg_8_800x500.jpg",
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1185/thimg_9_800x500.jpg",
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1185/thimg_10_800x500.jpg"
-],
-"gal":"2026-12-11"
-},
-{
-"src":"HT",
-"title":"Bara di Karta 100",
-"note":"Rancho San Miquel",
-"area":"kun",
-"price":499000,
-"cur":"$",
-"status":"a",
-"kind":"h",
-"beds":6,
-"baths":4,
-"size":"314 m² · plot 13,150 m²",
-"url":"https://harbourtownbonaire.com/nl/properties/1137-bara-di-karta/",
-"listed":"",
-"dq":"",
-"hid":1137,
-"photo":"https://harbourtownbonaire.com/wp-content/uploads/WPL/1137/thimg_1_365x240.jpg",
-"seen":"2026-12-08T12:00:00Z",
-"was":525000,
-"chg":"2026-12-22",
-"miss":1,
-"photos":[
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1137/thimg_1_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1137/thimg_4_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1137/thimg_7_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1137/thimg_10_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1137/thimg_13_800x500.jpg"
 ],
 "gal":"2026-12-11"
 },
@@ -3922,7 +3892,7 @@
 "area":"hato",
 "price":1625000,
 "cur":"$",
-"status":"a",
+"status":"p",
 "kind":"c",
 "beds":0,
 "baths":12,
@@ -4396,6 +4366,36 @@
 },
 {
 "src":"BR",
+"title":"Sirena Residence 9A14",
+"note":"",
+"area":"kra",
+"price":750000,
+"cur":"$",
+"status":"a",
+"kind":"h",
+"beds":3,
+"baths":2,
+"size":"123 m² · plot 535 m²",
+"url":"https://bonairerealestategroup.com/property/sirena-residence/",
+"listed":"2026-12-22",
+"dq":"f",
+"hid":0,
+"photo":"https://bonairerealestategroup.com/wp-content/uploads/sirena-residence-9a14-grace-media-bonaire-01-1-e1797950244532-592x444.jpg",
+"seen":"2026-12-22T23:15:15Z",
+"was":null,
+"chg":null,
+"miss":0,
+"gal":"2026-12-22",
+"photos":[
+"https://bonairerealestategroup.com/wp-content/uploads/sirena-residence-9a14-grace-media-bonaire-01-1-e1797950244532-592x444.jpg",
+"https://bonairerealestategroup.com/wp-content/uploads/Transparent-BG-768x256.png",
+"https://bonairerealestategroup.com/wp-content/uploads/Sirena-4-1-592x444.jpg",
+"https://bonairerealestategroup.com/wp-content/uploads/sirena-residence-9a14-grace-media-bonaire-01-e1797956087364-592x444.jpg",
+"https://bonairerealestategroup.com/wp-content/uploads/sirena-residence-9a14-grace-media-bonaire-01-1170x785.jpg"
+]
+},
+{
+"src":"BR",
 "title":"Suikerpalm 95",
 "note":"",
 "area":"sp",
@@ -4803,36 +4803,6 @@
 "https://bonairerealestategroup.com/wp-content/uploads/11-20-592x444.jpg",
 "https://bonairerealestategroup.com/wp-content/uploads/12-18-592x444.jpg",
 "https://bonairerealestategroup.com/wp-content/uploads/14-18-592x444.jpg"
-],
-"gal":"2026-12-11"
-},
-{
-"src":"BR",
-"title":"Sirena Residence",
-"note":"Call for price",
-"area":"kra",
-"price":null,
-"cur":"$",
-"status":"s",
-"kind":"h",
-"beds":3,
-"baths":2.5,
-"size":"123 m² · plot 535 m²",
-"url":"https://bonairerealestategroup.com/property/sirena-residence-coming-soon/",
-"listed":"2026-11-01",
-"dq":"x",
-"hid":0,
-"photo":"https://bonairerealestategroup.com/wp-content/uploads/Kaya-Sirena-9-A7-592x444.jpg",
-"seen":"2026-12-08T12:00:00Z",
-"was":null,
-"chg":null,
-"miss":1,
-"photos":[
-"https://bonairerealestategroup.com/wp-content/uploads/Kaya-Sirena-9-A7-592x444.jpg",
-"https://bonairerealestategroup.com/wp-content/uploads/Kaya-Sirena-9-A7-3-1-592x444.jpg",
-"https://bonairerealestategroup.com/wp-content/uploads/Kaya-Sirena-9-A7-4-592x444.jpg",
-"https://bonairerealestategroup.com/wp-content/uploads/Kaya-Sirena-9-A7-5-592x444.jpg",
-"https://bonairerealestategroup.com/wp-content/uploads/Kaya-Sirena-9-A7-6-592x444.jpg"
 ],
 "gal":"2026-12-11"
 },
@@ -5962,7 +5932,7 @@
 "seen":"2026-12-11T13:20:38Z",
 "was":null,
 "chg":null,
-"miss":1,
+"miss":0,
 "photos":[
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_c9b94bd4-8457-41fe-9a9e-17e8c05932e9.jpg",
 "https://cdn.gryphtech.com/userimages/90/L_c9b94bd4-8457-41fe-9a9e-17e8c05932e9.jpg",
@@ -5992,7 +5962,7 @@
 "seen":"2026-12-11T13:20:38Z",
 "was":null,
 "chg":null,
-"miss":1,
+"miss":0,
 "photos":[
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_473d05b3-1008-462b-bb16-6c8aa31df519.jpg",
 "https://cdn.gryphtech.com/userimages/90/L_473d05b3-1008-462b-bb16-6c8aa31df519.jpg",
@@ -7153,8 +7123,8 @@
 }
 ],
 "fx":{
-"usd_per_eur":1.0707,
-"date":"2026-12-21",
+"usd_per_eur":1.069,
+"date":"2026-12-22",
 "source":"ECB"
 }
 }
