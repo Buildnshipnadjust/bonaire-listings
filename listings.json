@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-22T23:15:15Z",
-"runs":38,
+"updated":"2026-12-23T06:12:17Z",
+"runs":39,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-22T23:15:15Z",
+"checked":"2026-12-23T06:12:17Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-22T23:15:15Z",
+"checked":"2026-12-23T06:12:17Z",
 "ok":true,
 "found":58,
 "added":0,
 "removed":0,
-"changed":1,
+"changed":0,
 "msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-22T23:15:15Z"
+"last_ok":"2026-12-23T06:12:17Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-22T23:15:15Z",
+"checked":"2026-12-23T06:12:17Z",
 "ok":true,
-"found":27,
+"found":26,
 "added":0,
 "removed":1,
-"changed":1,
+"changed":0,
 "msg":"26 listings on 3 page(s), 6 marked sold",
-"last_ok":"2026-12-22T23:15:15Z"
+"last_ok":"2026-12-23T06:12:17Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-22T23:15:15Z",
+"checked":"2026-12-23T06:12:17Z",
 "ok":true,
 "found":30,
-"added":1,
-"removed":1,
+"added":0,
+"removed":0,
 "changed":0,
 "msg":"30 listings on 3 page(s)",
-"last_ok":"2026-12-22T23:15:15Z"
+"last_ok":"2026-12-23T06:12:17Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-22T23:15:15Z",
+"checked":"2026-12-23T06:12:17Z",
 "ok":true,
 "found":29,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"30 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-22T23:15:15Z"
+"last_ok":"2026-12-23T06:12:17Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-22T23:15:15Z",
+"checked":"2026-12-23T06:12:17Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-22T23:15:15Z"
+"last_ok":"2026-12-23T06:12:17Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-22T23:15:15Z",
+"checked":"2026-12-23T06:12:17Z",
 "ok":true,
-"last_ok":"2026-12-22T23:15:15Z",
+"last_ok":"2026-12-23T06:12:17Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-22T23:15:15Z",
+"checked":"2026-12-23T06:12:17Z",
 "ok":true,
-"last_ok":"2026-12-22T23:15:15Z",
+"last_ok":"2026-12-23T06:12:17Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-22T23:15:15Z",
+"checked":"2026-12-23T06:12:17Z",
 "ok":true,
 "found":6,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"6 listings on 3 page(s), 2 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-22T23:15:15Z"
+"last_ok":"2026-12-23T06:12:17Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-22T23:15:15Z",
+"checked":"2026-12-23T06:12:17Z",
 "ok":true,
 "found":37,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"37 listings on 5 page(s), 15 marked sold",
-"last_ok":"2026-12-22T23:15:15Z"
+"last_ok":"2026-12-23T06:12:17Z"
 }
 },
 "listings":[
@@ -3282,36 +3282,6 @@
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1201/thimg_Hato-Business-Park-render-3_800x500.jpg",
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1201/thimg_Hato-Business-Park-render-2_800x500.jpg",
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1201/thimg_Verkoop-Fase-2-HBP_2_800x500.png"
-],
-"gal":"2026-12-11"
-},
-{
-"src":"HT",
-"title":"Kaminda Gurubu 12",
-"note":"Finca Verde, opposite Bona Bista",
-"area":"bb",
-"price":310000,
-"cur":"$",
-"status":"p",
-"kind":"h",
-"beds":2,
-"baths":2,
-"size":"144 m² · plot 474 m²",
-"url":"https://harbourtownbonaire.com/nl/properties/1206-kaminda-gurubu/",
-"listed":"",
-"dq":"",
-"hid":1206,
-"photo":"https://harbourtownbonaire.com/wp-content/uploads/WPL/1206/thimg_3_365x240.jpg",
-"seen":"2026-12-08T12:00:00Z",
-"was":null,
-"chg":null,
-"miss":1,
-"photos":[
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1206/thimg_3_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1206/thimg_10_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1206/thimg_20_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1206/thimg_22_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1206/thimg_24_800x500.jpg"
 ],
 "gal":"2026-12-11"
 },
