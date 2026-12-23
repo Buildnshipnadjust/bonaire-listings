@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-23T13:58:59Z",
-"runs":40,
+"updated":"2026-12-23T23:10:52Z",
+"runs":41,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-23T13:58:59Z",
+"checked":"2026-12-23T23:10:52Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-23T13:58:59Z",
+"checked":"2026-12-23T23:10:52Z",
 "ok":true,
 "found":58,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-23T13:58:59Z"
+"last_ok":"2026-12-23T23:10:52Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-23T13:58:59Z",
+"checked":"2026-12-23T23:10:52Z",
 "ok":true,
-"found":26,
-"added":0,
+"found":27,
+"added":1,
 "removed":0,
 "changed":0,
-"msg":"26 listings on 3 page(s), 6 marked sold",
-"last_ok":"2026-12-23T13:58:59Z"
+"msg":"26 listings on 3 page(s), 7 marked sold",
+"last_ok":"2026-12-23T23:10:52Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-23T13:58:59Z",
+"checked":"2026-12-23T23:10:52Z",
 "ok":true,
 "found":30,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"30 listings on 3 page(s)",
-"last_ok":"2026-12-23T13:58:59Z"
+"last_ok":"2026-12-23T23:10:52Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-23T13:58:59Z",
+"checked":"2026-12-23T23:10:52Z",
 "ok":true,
-"found":29,
-"added":0,
+"found":30,
+"added":1,
 "removed":0,
 "changed":0,
-"msg":"30 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-23T13:58:59Z"
+"msg":"31 listings on 2 page(s), 1 marked sold",
+"last_ok":"2026-12-23T23:10:52Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-23T13:58:59Z",
+"checked":"2026-12-23T23:10:52Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-23T13:58:59Z"
+"last_ok":"2026-12-23T23:10:52Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-23T13:58:59Z",
+"checked":"2026-12-23T23:10:52Z",
 "ok":true,
-"last_ok":"2026-12-23T13:58:59Z",
+"last_ok":"2026-12-23T23:10:52Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-23T13:58:59Z",
+"checked":"2026-12-23T23:10:52Z",
 "ok":true,
-"last_ok":"2026-12-23T13:58:59Z",
+"last_ok":"2026-12-23T23:10:52Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-23T13:58:59Z",
+"checked":"2026-12-23T23:10:52Z",
 "ok":true,
 "found":6,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"6 listings on 3 page(s), 2 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-23T13:58:59Z"
+"last_ok":"2026-12-23T23:10:52Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-23T13:58:59Z",
+"checked":"2026-12-23T23:10:52Z",
 "ok":true,
-"found":37,
-"added":0,
+"found":38,
+"added":1,
 "removed":0,
 "changed":0,
-"msg":"37 listings on 5 page(s), 15 marked sold",
-"last_ok":"2026-12-23T13:58:59Z"
+"msg":"38 listings on 5 page(s), 15 marked sold",
+"last_ok":"2026-12-23T23:10:52Z"
 }
 },
 "listings":[
@@ -3227,6 +3227,36 @@
 },
 {
 "src":"HT",
+"title":"Kaya Aruaco",
+"note":"",
+"area":"naw",
+"price":230000,
+"cur":"$",
+"status":"a",
+"kind":"h",
+"beds":1,
+"baths":2,
+"size":"941 m² · plot 941 m²",
+"url":"https://harbourtownbonaire.com/nl/properties/1224-kaya-aruaco/",
+"listed":"2026-12-23",
+"dq":"f",
+"hid":1224,
+"photo":"https://harbourtownbonaire.com/wp-content/uploads/WPL/1224/thimg_1_365x240.jpg",
+"seen":"2026-12-23T23:10:52Z",
+"was":null,
+"chg":null,
+"miss":0,
+"gal":"2026-12-23",
+"photos":[
+"https://harbourtownbonaire.com/wp-content/uploads/WPL/1224/thimg_1_800x500.jpg",
+"https://harbourtownbonaire.com/wp-content/uploads/WPL/1224/thimg_6_800x500.jpg",
+"https://harbourtownbonaire.com/wp-content/uploads/WPL/1224/thimg_9_800x500.jpg",
+"https://harbourtownbonaire.com/wp-content/uploads/WPL/1224/thimg_12_800x500.jpg",
+"https://harbourtownbonaire.com/wp-content/uploads/WPL/1224/thimg_15_800x500.jpg"
+]
+},
+{
+"src":"HT",
 "title":"Hato Business Park",
 "note":"Commercial units, price from",
 "area":"hato",
@@ -3785,7 +3815,7 @@
 "seen":"2026-12-08T12:00:00Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1180/thimg_3_800x500.jpg",
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1180/thimg_6_800x500.jpg",
@@ -5528,6 +5558,36 @@
 },
 {
 "src":"QV",
+"title":"Casa Rosanan",
+"note":"",
+"area":"unk",
+"price":null,
+"cur":"$",
+"status":"a",
+"kind":"h",
+"beds":5,
+"baths":4,
+"size":"1,227 m²",
+"url":"https://www.qvillas.com/en/for-sale/casa-rosanan",
+"listed":"2026-11-30",
+"dq":"x",
+"hid":0,
+"photo":"https://qvillas.com/media/CACHE/images/properties/2026/11/30/pool/f5038ffc35935ce6afb99f1c82009728.webp",
+"seen":"2026-12-23T23:10:52Z",
+"was":null,
+"chg":null,
+"miss":0,
+"gal":"2026-12-23",
+"photos":[
+"https://qvillas.com/media/CACHE/images/properties/2026/11/30/pool/f5038ffc35935ce6afb99f1c82009728.webp",
+"https://qvillas.com/media/CACHE/images/properties/2026/12/16/Crown_shores_27-2/b317ec1ab950e162be91da1e43e64091.webp",
+"https://qvillas.com/media/CACHE/images/properties/2026/12/16/porch_2/1bacf21f6fcaaeff5cb956843c05bbf8.webp",
+"https://qvillas.com/media/CACHE/images/properties/2026/12/16/porch_3/0a476c0b4612bfe9d1189b6b05fc6b33.webp",
+"https://qvillas.com/media/CACHE/images/properties/2026/12/16/porch/10b7bf4e01b29b9aac884cc3eea715a2.webp"
+]
+},
+{
+"src":"QV",
 "title":"Villa Laman",
 "note":"Oceanfront, price on request",
 "area":"hato",
@@ -6985,6 +7045,36 @@
 },
 {
 "src":"CH",
+"title":"Blue Bay Bonaire",
+"note":"",
+"area":"lec",
+"price":null,
+"cur":"$",
+"status":"a",
+"kind":"l",
+"beds":0,
+"baths":0,
+"size":"",
+"url":"https://caribbeanhomesbonaire.com/nl/property/10360/blue-bay-bonaire",
+"listed":"2026-12-23",
+"dq":"f",
+"hid":10360,
+"photo":"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/xyohba6l-sdfk-mfxa-lysr-vclp8vw4ensg/redirect/1793048430/timestamp?size=1000",
+"seen":"2026-12-23T23:10:52Z",
+"was":null,
+"chg":null,
+"miss":0,
+"gal":"2026-12-23",
+"photos":[
+"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/xyohba6l-sdfk-mfxa-lysr-vclp8vw4ensg/redirect/1793048430/timestamp?size=1000",
+"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/yfhtkzux-dq2p-egcf-k45n-oeisybwimild/redirect/1793048431/timestamp?size=1200",
+"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/0c6ihtz7-joae-vaqv-ouoa-03onrj0ha40e/redirect/1793048431/timestamp?size=1200",
+"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/7zcjcjpu-yqrz-iubj-epx7-w6ply8ylzuut/redirect/1793048431/timestamp?size=1200",
+"https://files.caagsoftware.com/tenants/38955b53-fc0d-4d5d-851b-9aaeea2cf93e/files/vaimnila-0otz-xtok-ocsi-exxv4wxks8km/redirect/1793048431/timestamp?size=1200"
+]
+},
+{
+"src":"CH",
 "title":"LAMAN CURAÇAO Pelikan Luxury Water Villas",
 "note":"",
 "area":"unk",
@@ -7093,8 +7183,8 @@
 }
 ],
 "fx":{
-"usd_per_eur":1.069,
-"date":"2026-12-22",
+"usd_per_eur":1.0678,
+"date":"2026-12-23",
 "source":"ECB"
 }
 }
