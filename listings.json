@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-28T06:52:40Z",
-"runs":52,
+"updated":"2026-12-28T22:38:06Z",
+"runs":53,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-28T06:52:40Z",
+"checked":"2026-12-28T22:38:06Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-28T06:52:40Z",
+"checked":"2026-12-28T22:38:06Z",
 "ok":true,
 "found":58,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-28T06:52:40Z"
+"last_ok":"2026-12-28T22:38:06Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-28T06:52:40Z",
+"checked":"2026-12-28T22:38:06Z",
 "ok":true,
 "found":26,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"26 listings on 3 page(s), 7 marked sold",
-"last_ok":"2026-12-28T06:52:40Z"
+"last_ok":"2026-12-28T22:38:06Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-28T06:52:40Z",
+"checked":"2026-12-28T22:38:06Z",
 "ok":true,
 "found":31,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"31 listings on 3 page(s)",
-"last_ok":"2026-12-28T06:52:40Z"
+"last_ok":"2026-12-28T22:38:06Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-28T06:52:40Z",
+"checked":"2026-12-28T22:38:06Z",
 "ok":true,
 "found":30,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"31 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-28T06:52:40Z"
+"last_ok":"2026-12-28T22:38:06Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-28T06:52:40Z",
+"checked":"2026-12-28T22:38:06Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-28T06:52:40Z"
+"last_ok":"2026-12-28T22:38:06Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-28T06:52:40Z",
+"checked":"2026-12-28T22:38:06Z",
 "ok":true,
-"last_ok":"2026-12-28T06:52:40Z",
+"last_ok":"2026-12-28T22:38:06Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-28T06:52:40Z",
+"checked":"2026-12-28T22:38:06Z",
 "ok":true,
-"last_ok":"2026-12-28T06:52:40Z",
+"last_ok":"2026-12-28T22:38:06Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-28T06:52:40Z",
+"checked":"2026-12-28T22:38:06Z",
 "ok":true,
-"found":6,
-"added":0,
+"found":7,
+"added":1,
 "removed":0,
 "changed":0,
-"msg":"6 listings on 3 page(s), 2 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-28T06:52:40Z"
+"msg":"7 listings on 3 page(s), 2 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
+"last_ok":"2026-12-28T22:38:06Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-28T06:52:40Z",
+"checked":"2026-12-28T22:38:06Z",
 "ok":true,
 "found":38,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"38 listings on 5 page(s), 15 marked sold",
-"last_ok":"2026-12-28T06:52:40Z"
+"last_ok":"2026-12-28T22:38:06Z"
 }
 },
 "listings":[
@@ -5897,7 +5897,7 @@
 "listed":"2026-12-16",
 "dq":"f",
 "hid":861,
-"photo":"https://cdn.gryphtech.com/userimages/90/LargeWM/L_3ae607f2-4b23-4975-95fb-be30918e79e1.jpg",
+"photo":"https://cdn.gryphtech.com/userimages/90/LargeWM/L_83968b1b-f634-4161-a34b-1600b534bc8d.jpg",
 "seen":"2026-12-16T21:12:20Z",
 "was":null,
 "chg":null,
@@ -5907,7 +5907,6 @@
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_3ae607f2-4b23-4975-95fb-be30918e79e1.jpg",
 "https://cdn.gryphtech.com/userimages/90/L_3ae607f2-4b23-4975-95fb-be30918e79e1.jpg",
 "https://cdn.gryphtech.com/userimages/90/900171001-11bdf6b7-a2b5-490f-8306-055e437b8dc8.jpg",
-"https://www.bonairehomes.com/images/remax/shadow_pointer.png",
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_ee9dbd59-af7c-481a-83da-d3cd50cf3a4a.jpg"
 ]
 },
@@ -5940,6 +5939,36 @@
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_b4089e2d-4359-4f06-bed1-503fd78cc298.jpg"
 ],
 "gal":"2026-12-11"
+},
+{
+"src":"RX",
+"title":"Bonaire Oceanfront Apartment 11 Kralendijk",
+"note":"",
+"area":"kra",
+"price":499000,
+"cur":"$",
+"status":"s",
+"kind":"a",
+"beds":2,
+"baths":2,
+"size":"2 m²",
+"url":"https://www.bonairehomes.com/en-cc/listings/condo/apartment/for-sale/kralendijk/bonaire-oceanfront-apartment-11/900171011-111",
+"listed":"2026-12-28",
+"dq":"f",
+"hid":111,
+"photo":"https://cdn.gryphtech.com/userimages/90/LargeWM/L_29e2eba6-ea9c-404e-8e14-5e7dc26d5880.jpg",
+"seen":"2026-12-28T22:38:06Z",
+"was":null,
+"chg":null,
+"miss":0,
+"gal":"2026-12-28",
+"photos":[
+"https://cdn.gryphtech.com/userimages/90/LargeWM/L_29e2eba6-ea9c-404e-8e14-5e7dc26d5880.jpg",
+"https://cdn.gryphtech.com/userimages/90/L_29e2eba6-ea9c-404e-8e14-5e7dc26d5880.jpg",
+"https://cdn.gryphtech.com/userimages/90/LargeWM/L_736874b3-e841-4ce5-9581-99b2a25049f3.jpg",
+"https://cdn.gryphtech.com/userimages/90/LargeWM/L_3bb3d07d-6789-493c-9913-59d925b66108.jpg",
+"https://cdn.gryphtech.com/userimages/90/LargeWM/L_6c68a928-4cbf-42ca-9e3f-daece38fab77.jpg"
+]
 },
 {
 "src":"RX",
@@ -5995,7 +6024,6 @@
 "photos":[
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_473d05b3-1008-462b-bb16-6c8aa31df519.jpg",
 "https://cdn.gryphtech.com/userimages/90/L_473d05b3-1008-462b-bb16-6c8aa31df519.jpg",
-"https://cdn.gryphtech.com/userimages/90/900171011-74010a6e-59bc-4b18-9895-04676e6126ea.jpg",
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_6c50b268-536c-4ad7-825e-a825b2830a86.jpg",
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_67893115-aa16-405f-b273-37a981c3a1da.jpg"
 ],
@@ -7182,8 +7210,8 @@
 }
 ],
 "fx":{
-"usd_per_eur":1.0695,
-"date":"2026-12-24",
+"usd_per_eur":1.0677,
+"date":"2026-12-28",
 "source":"ECB"
 }
 }
