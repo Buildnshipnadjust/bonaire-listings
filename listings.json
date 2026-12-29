@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-29T07:20:33Z",
-"runs":54,
+"updated":"2026-12-29T20:06:15Z",
+"runs":55,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-29T07:20:33Z",
+"checked":"2026-12-29T20:06:15Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-29T07:20:33Z",
+"checked":"2026-12-29T20:06:15Z",
 "ok":true,
-"found":58,
-"added":0,
+"found":59,
+"added":1,
 "removed":0,
 "changed":0,
-"msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-29T07:20:33Z"
+"msg":"59 listings on 7 page(s)",
+"last_ok":"2026-12-29T20:06:15Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-29T07:20:33Z",
+"checked":"2026-12-29T20:06:15Z",
 "ok":true,
 "found":26,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"26 listings on 3 page(s), 7 marked sold",
-"last_ok":"2026-12-29T07:20:33Z"
+"last_ok":"2026-12-29T20:06:15Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-29T07:20:33Z",
+"checked":"2026-12-29T20:06:15Z",
 "ok":true,
 "found":31,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"31 listings on 3 page(s)",
-"last_ok":"2026-12-29T07:20:33Z"
+"last_ok":"2026-12-29T20:06:15Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-29T07:20:33Z",
+"checked":"2026-12-29T20:06:15Z",
 "ok":true,
 "found":30,
 "added":0,
 "removed":0,
-"changed":0,
+"changed":1,
 "msg":"31 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-29T07:20:33Z"
+"last_ok":"2026-12-29T20:06:15Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-29T07:20:33Z",
+"checked":"2026-12-29T20:06:15Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-29T07:20:33Z"
+"last_ok":"2026-12-29T20:06:15Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-29T07:20:33Z",
+"checked":"2026-12-29T20:06:15Z",
 "ok":true,
-"last_ok":"2026-12-29T07:20:33Z",
+"last_ok":"2026-12-29T20:06:15Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-29T07:20:33Z",
+"checked":"2026-12-29T20:06:15Z",
 "ok":true,
-"last_ok":"2026-12-29T07:20:33Z",
+"last_ok":"2026-12-29T20:06:15Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-29T07:20:33Z",
+"checked":"2026-12-29T20:06:15Z",
 "ok":true,
-"found":7,
-"added":0,
+"found":8,
+"added":1,
 "removed":0,
 "changed":0,
-"msg":"7 listings on 3 page(s), 2 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-29T07:20:33Z"
+"msg":"7 listings on 3 page(s), 2 marked sold (+56 also listed by 7th Heaven Properties, shown there)",
+"last_ok":"2026-12-29T20:06:15Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-29T07:20:33Z",
+"checked":"2026-12-29T20:06:15Z",
 "ok":true,
 "found":38,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"38 listings on 5 page(s), 15 marked sold",
-"last_ok":"2026-12-29T07:20:33Z"
+"last_ok":"2026-12-29T20:06:15Z"
 }
 },
 "listings":[
@@ -1881,6 +1881,36 @@
 "https://mljdb885ttsd.i.optimole.com/w:1152/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_78643217-fd1f-49a3-abb0-8e79cc98456a.jpeg"
 ],
 "gal":"2026-12-11"
+},
+{
+"src":"RM",
+"title":"2 Bedroom Home for Sale, Belnem, Bonaire",
+"note":"",
+"area":"bel",
+"price":399000,
+"cur":"$",
+"status":"a",
+"kind":"h",
+"beds":2,
+"baths":2,
+"size":"plot 377 m²",
+"url":"https://www.7thheavenproperties.com/real-estate/bonaire/belnem-home-for-sale-900171001-861/",
+"listed":"2026-12-29",
+"dq":"f",
+"hid":0,
+"photo":"https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_3ae607f2-4b23-4975-95fb-be30918e79e1.jpeg",
+"seen":"2026-12-29T20:06:15Z",
+"was":null,
+"chg":null,
+"miss":0,
+"gal":"2026-12-29",
+"photos":[
+"https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_3ae607f2-4b23-4975-95fb-be30918e79e1.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1152/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_ee9dbd59-af7c-481a-83da-d3cd50cf3a4a.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1152/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_cbabb7dc-c815-460a-8df1-4e060181f442.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1152/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_937ebadc-334c-4869-a384-3a3025b0a427.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1152/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_7bc04d95-eec1-4a04-b198-059d8a9198e3.jpeg"
+]
 },
 {
 "src":"RM",
@@ -5232,7 +5262,7 @@
 "area":"lec",
 "price":1500000,
 "cur":"$",
-"status":"a",
+"status":"p",
 "kind":"l",
 "beds":0,
 "baths":0,
@@ -5901,7 +5931,7 @@
 "seen":"2026-12-16T21:12:20Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "gal":"2026-12-16",
 "photos":[
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_3ae607f2-4b23-4975-95fb-be30918e79e1.jpg",
@@ -5939,6 +5969,36 @@
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_b4089e2d-4359-4f06-bed1-503fd78cc298.jpg"
 ],
 "gal":"2026-12-11"
+},
+{
+"src":"RX",
+"title":"Lighthouse Beach Resort 36 Belnem",
+"note":"",
+"area":"bel",
+"price":495000,
+"cur":"$",
+"status":"s",
+"kind":"h",
+"beds":2,
+"baths":2,
+"size":"2 m²",
+"url":"https://www.bonairehomes.com/en-cc/listings/townhouse/for-sale/belnem/lighthouse-beach-resort-36/900171013-35",
+"listed":"2026-12-29",
+"dq":"f",
+"hid":35,
+"photo":"https://cdn.gryphtech.com/userimages/90/LargeWM/L_88a0a8bc-142c-4de3-a937-1962ea7b4b96.jpg",
+"seen":"2026-12-29T20:06:15Z",
+"was":null,
+"chg":null,
+"miss":0,
+"gal":"2026-12-29",
+"photos":[
+"https://cdn.gryphtech.com/userimages/90/LargeWM/L_88a0a8bc-142c-4de3-a937-1962ea7b4b96.jpg",
+"https://cdn.gryphtech.com/userimages/90/L_88a0a8bc-142c-4de3-a937-1962ea7b4b96.jpg",
+"https://cdn.gryphtech.com/userimages/90/900171013-6e7b1843-370d-4b0f-bd51-f4d8b18ce7f4.jpg",
+"https://www.bonairehomes.com/images/remax/shadow_pointer.png",
+"https://cdn.gryphtech.com/userimages/90/LargeWM/L_8433c2d2-bdd7-48cb-8d5f-706179d7ad74.jpg"
+]
 },
 {
 "src":"RX",
@@ -7210,8 +7270,8 @@
 }
 ],
 "fx":{
-"usd_per_eur":1.0677,
-"date":"2026-12-28",
+"usd_per_eur":1.0662,
+"date":"2026-12-29",
 "source":"ECB"
 }
 }
