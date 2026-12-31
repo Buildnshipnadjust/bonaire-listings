@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-31T06:42:23Z",
-"runs":58,
+"updated":"2026-12-31T19:57:41Z",
+"runs":59,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-31T06:42:23Z",
+"checked":"2026-12-31T19:57:41Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-31T06:42:23Z",
+"checked":"2026-12-31T19:57:41Z",
 "ok":true,
-"found":59,
-"added":0,
+"found":60,
+"added":1,
 "removed":0,
 "changed":0,
-"msg":"59 listings on 7 page(s)",
-"last_ok":"2026-12-31T06:42:23Z"
+"msg":"58 listings on 7 page(s)",
+"last_ok":"2026-12-31T19:57:41Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-31T06:42:23Z",
+"checked":"2026-12-31T19:57:41Z",
 "ok":true,
 "found":25,
 "added":0,
 "removed":0,
 "changed":0,
-"msg":"25 listings on 3 page(s), 8 marked sold",
-"last_ok":"2026-12-31T06:42:23Z"
+"msg":"24 listings on 3 page(s), 8 marked sold",
+"last_ok":"2026-12-31T19:57:41Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-31T06:42:23Z",
+"checked":"2026-12-31T19:57:41Z",
 "ok":true,
 "found":31,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"31 listings on 3 page(s)",
-"last_ok":"2026-12-31T06:42:23Z"
+"last_ok":"2026-12-31T19:57:41Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-31T06:42:23Z",
+"checked":"2026-12-31T19:57:41Z",
 "ok":true,
 "found":30,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"31 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-31T06:42:23Z"
+"last_ok":"2026-12-31T19:57:41Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-31T06:42:23Z",
+"checked":"2026-12-31T19:57:41Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-31T06:42:23Z"
+"last_ok":"2026-12-31T19:57:41Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-31T06:42:23Z",
+"checked":"2026-12-31T19:57:41Z",
 "ok":true,
-"last_ok":"2026-12-31T06:42:23Z",
+"last_ok":"2026-12-31T19:57:41Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-31T06:42:23Z",
+"checked":"2026-12-31T19:57:41Z",
 "ok":true,
-"last_ok":"2026-12-31T06:42:23Z",
+"last_ok":"2026-12-31T19:57:41Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-31T06:42:23Z",
+"checked":"2026-12-31T19:57:41Z",
 "ok":true,
 "found":7,
 "added":0,
 "removed":0,
 "changed":0,
-"msg":"7 listings on 3 page(s), 2 marked sold (+56 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-31T06:42:23Z"
+"msg":"6 listings on 3 page(s), 2 marked sold (+57 also listed by 7th Heaven Properties, shown there)",
+"last_ok":"2026-12-31T19:57:41Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-31T06:42:23Z",
+"checked":"2026-12-31T19:57:41Z",
 "ok":true,
 "found":38,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"38 listings on 5 page(s), 14 marked sold",
-"last_ok":"2026-12-31T06:42:23Z"
+"last_ok":"2026-12-31T19:57:41Z"
 }
 },
 "listings":[
@@ -2244,6 +2244,36 @@
 },
 {
 "src":"RM",
+"title":"2 Bedroom Apartment 11 for Sale, Bonaire Oceanfront Apartments, Kralendijk, Bonaire",
+"note":"",
+"area":"kra",
+"price":499000,
+"cur":"$",
+"status":"a",
+"kind":"a",
+"beds":2,
+"baths":2,
+"size":"",
+"url":"https://www.7thheavenproperties.com/real-estate/bonaire/bonaire-oceanfront-apartment-11-for-sale-900171011-111/",
+"listed":"2026-12-31",
+"dq":"f",
+"hid":0,
+"photo":"https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_29e2eba6-ea9c-404e-8e14-5e7dc26d5880.jpeg",
+"seen":"2026-12-31T19:57:41Z",
+"was":null,
+"chg":null,
+"miss":0,
+"gal":"2026-12-31",
+"photos":[
+"https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_29e2eba6-ea9c-404e-8e14-5e7dc26d5880.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1152/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_736874b3-e841-4ce5-9581-99b2a25049f3.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1152/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_3bb3d07d-6789-493c-9913-59d925b66108.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1152/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_6c68a928-4cbf-42ca-9e3f-daece38fab77.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1152/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_d948c830-4dfe-4c47-9c62-ac4e03647879.jpeg"
+]
+},
+{
+"src":"RM",
 "title":"Cha Cha Cha Beach apartment",
 "note":"",
 "area":"kras",
@@ -2499,7 +2529,7 @@
 "seen":"2026-12-08T12:00:00Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "gal":"2026-12-11",
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/01/l_58e284a9-678f-4301-98e2-4abb82221f73.jpeg",
@@ -3065,7 +3095,7 @@
 "seen":"2026-12-08T12:00:00Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "gal":"2026-12-11",
 "photos":[
 "https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/09/l_729206c7-ca55-46ec-86ad-e06a3c44adf7.jpeg",
@@ -3395,7 +3425,7 @@
 "seen":"2026-12-08T12:00:00Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1170/thimg_6_800x500.jpg",
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1170/thimg_4_800x500.jpg",
@@ -5961,7 +5991,7 @@
 "seen":"2026-12-28T22:38:06Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "gal":"2026-12-28",
 "photos":[
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_29e2eba6-ea9c-404e-8e14-5e7dc26d5880.jpg",
@@ -7211,8 +7241,8 @@
 }
 ],
 "fx":{
-"usd_per_eur":1.0597,
-"date":"2026-12-30",
+"usd_per_eur":1.0585,
+"date":"2026-12-31",
 "source":"ECB"
 }
 }
