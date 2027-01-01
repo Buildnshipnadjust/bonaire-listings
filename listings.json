@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2026-12-31T19:57:41Z",
-"runs":59,
+"updated":"2027-01-01T07:09:38Z",
+"runs":60,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2026-12-31T19:57:41Z",
+"checked":"2027-01-01T07:09:38Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2026-12-31T19:57:41Z",
+"checked":"2027-01-01T07:09:38Z",
 "ok":true,
-"found":60,
-"added":1,
-"removed":0,
+"found":58,
+"added":0,
+"removed":2,
 "changed":0,
 "msg":"58 listings on 7 page(s)",
-"last_ok":"2026-12-31T19:57:41Z"
+"last_ok":"2027-01-01T07:09:38Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2026-12-31T19:57:41Z",
+"checked":"2027-01-01T07:09:38Z",
 "ok":true,
-"found":25,
+"found":24,
 "added":0,
-"removed":0,
+"removed":1,
 "changed":0,
 "msg":"24 listings on 3 page(s), 8 marked sold",
-"last_ok":"2026-12-31T19:57:41Z"
+"last_ok":"2027-01-01T07:09:38Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2026-12-31T19:57:41Z",
+"checked":"2027-01-01T07:09:38Z",
 "ok":true,
 "found":31,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"31 listings on 3 page(s)",
-"last_ok":"2026-12-31T19:57:41Z"
+"last_ok":"2027-01-01T07:09:38Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2026-12-31T19:57:41Z",
+"checked":"2027-01-01T07:09:38Z",
 "ok":true,
 "found":30,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"31 listings on 2 page(s), 1 marked sold",
-"last_ok":"2026-12-31T19:57:41Z"
+"last_ok":"2027-01-01T07:09:38Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2026-12-31T19:57:41Z",
+"checked":"2027-01-01T07:09:38Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2026-12-31T19:57:41Z"
+"last_ok":"2027-01-01T07:09:38Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2026-12-31T19:57:41Z",
+"checked":"2027-01-01T07:09:38Z",
 "ok":true,
-"last_ok":"2026-12-31T19:57:41Z",
+"last_ok":"2027-01-01T07:09:38Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2026-12-31T19:57:41Z",
+"checked":"2027-01-01T07:09:38Z",
 "ok":true,
-"last_ok":"2026-12-31T19:57:41Z",
+"last_ok":"2027-01-01T07:09:38Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2026-12-31T19:57:41Z",
+"checked":"2027-01-01T07:09:38Z",
 "ok":true,
-"found":7,
+"found":6,
 "added":0,
-"removed":0,
+"removed":1,
 "changed":0,
-"msg":"6 listings on 3 page(s), 2 marked sold (+57 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2026-12-31T19:57:41Z"
+"msg":"6 listings on 3 page(s), 4 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
+"last_ok":"2027-01-01T07:09:38Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2026-12-31T19:57:41Z",
+"checked":"2027-01-01T07:09:38Z",
 "ok":true,
 "found":38,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"38 listings on 5 page(s), 14 marked sold",
-"last_ok":"2026-12-31T19:57:41Z"
+"last_ok":"2027-01-01T07:09:38Z"
 }
 },
 "listings":[
@@ -2511,35 +2511,6 @@
 },
 {
 "src":"RM",
-"title":"Kaya Luna 7",
-"note":"",
-"area":"bel",
-"price":595000,
-"cur":"$",
-"status":"a",
-"kind":"h",
-"beds":6,
-"baths":4,
-"size":"",
-"url":"https://www.7thheavenproperties.com/real-estate/bonaire/belnem-kaya-luna-7-property-for-sale-900171001-838/",
-"listed":"2025-12-04",
-"dq":"e",
-"hid":0,
-"photo":"https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/01/l_58e284a9-678f-4301-98e2-4abb82221f73.jpeg",
-"seen":"2026-12-08T12:00:00Z",
-"was":null,
-"chg":null,
-"miss":1,
-"gal":"2026-12-11",
-"photos":[
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/01/l_58e284a9-678f-4301-98e2-4abb82221f73.jpeg",
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/01/l_c72314e5-58b6-48e1-b8b2-7efc514d35ff.jpeg",
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/01/l_8d24244d-93f1-49aa-b1ab-9ec7cce596f3.jpeg",
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/01/l_d52b814b-4668-46a2-9907-671eabde5df9.jpeg"
-]
-},
-{
-"src":"RM",
 "title":"Grand Windsock Villa 15",
 "note":"",
 "area":"bel",
@@ -3077,36 +3048,6 @@
 },
 {
 "src":"RM",
-"title":"Kaya Grandi commercial building",
-"note":"",
-"area":"kra",
-"price":1500000,
-"cur":"$",
-"status":"a",
-"kind":"c",
-"beds":0,
-"baths":0,
-"size":"",
-"url":"https://www.7thheavenproperties.com/real-estate/bonaire/kralendijk-commercial-building-for-sale-900171001-825/",
-"listed":"2025-06-11",
-"dq":"e",
-"hid":0,
-"photo":"https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/09/l_729206c7-ca55-46ec-86ad-e06a3c44adf7.jpeg",
-"seen":"2026-12-08T12:00:00Z",
-"was":null,
-"chg":null,
-"miss":1,
-"gal":"2026-12-11",
-"photos":[
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/09/l_729206c7-ca55-46ec-86ad-e06a3c44adf7.jpeg",
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/09/l_c020f511-76b5-4c0b-80d0-4d6ffddc3758.jpeg",
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/09/l_fb77e398-8b92-49d9-ac27-9aa72bbfd883.jpeg",
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/09/l_7c3c0a48-e46c-4707-85f4-3a4e55a8843a.jpeg",
-"https://mljdb885ttsd.i.optimole.com/w:1000/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2025/09/l_4de6ed87-06a6-40ce-ab61-7d0450f495df.jpeg"
-]
-},
-{
-"src":"RM",
 "title":"Caribbean Club apartment building",
 "note":"Three units",
 "area":"cc",
@@ -3402,36 +3343,6 @@
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1155/thimg_10_800x500.jpg",
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1155/thimg_Exterieur-Regatta-Residence-43-6_800x500.jpg",
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1155/thimg_12_800x500.jpg"
-],
-"gal":"2026-12-11"
-},
-{
-"src":"HT",
-"title":"Regatta Residence, block K",
-"note":"",
-"area":"tk",
-"price":315000,
-"cur":"$",
-"status":"a",
-"kind":"a",
-"beds":2,
-"baths":1,
-"size":"75 m²",
-"url":"https://harbourtownbonaire.com/nl/properties/1170-kaya-monseigneur-nieuwindt/",
-"listed":"",
-"dq":"",
-"hid":1170,
-"photo":"https://harbourtownbonaire.com/wp-content/uploads/WPL/1170/thimg_6_365x240.jpg",
-"seen":"2026-12-08T12:00:00Z",
-"was":null,
-"chg":null,
-"miss":1,
-"photos":[
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1170/thimg_6_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1170/thimg_4_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1170/thimg_10_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1170/thimg_Exterieur-Regatta-Residence-43-6_800x500.jpg",
-"https://harbourtownbonaire.com/wp-content/uploads/WPL/1170/thimg_12_800x500.jpg"
 ],
 "gal":"2026-12-11"
 },
@@ -5969,36 +5880,6 @@
 "https://cdn.gryphtech.com/userimages/90/900171013-6e7b1843-370d-4b0f-bd51-f4d8b18ce7f4.jpg",
 "https://www.bonairehomes.com/images/remax/shadow_pointer.png",
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_8433c2d2-bdd7-48cb-8d5f-706179d7ad74.jpg"
-]
-},
-{
-"src":"RX",
-"title":"Bonaire Oceanfront Apartment 11 Kralendijk",
-"note":"",
-"area":"kra",
-"price":499000,
-"cur":"$",
-"status":"s",
-"kind":"a",
-"beds":2,
-"baths":2,
-"size":"2 m²",
-"url":"https://www.bonairehomes.com/en-cc/listings/condo/apartment/for-sale/kralendijk/bonaire-oceanfront-apartment-11/900171011-111",
-"listed":"2026-12-28",
-"dq":"f",
-"hid":111,
-"photo":"https://cdn.gryphtech.com/userimages/90/LargeWM/L_29e2eba6-ea9c-404e-8e14-5e7dc26d5880.jpg",
-"seen":"2026-12-28T22:38:06Z",
-"was":null,
-"chg":null,
-"miss":1,
-"gal":"2026-12-28",
-"photos":[
-"https://cdn.gryphtech.com/userimages/90/LargeWM/L_29e2eba6-ea9c-404e-8e14-5e7dc26d5880.jpg",
-"https://cdn.gryphtech.com/userimages/90/L_29e2eba6-ea9c-404e-8e14-5e7dc26d5880.jpg",
-"https://cdn.gryphtech.com/userimages/90/LargeWM/L_736874b3-e841-4ce5-9581-99b2a25049f3.jpg",
-"https://cdn.gryphtech.com/userimages/90/LargeWM/L_3bb3d07d-6789-493c-9913-59d925b66108.jpg",
-"https://cdn.gryphtech.com/userimages/90/LargeWM/L_6c68a928-4cbf-42ca-9e3f-daece38fab77.jpg"
 ]
 },
 {
