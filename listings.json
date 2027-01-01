@@ -1,14 +1,14 @@
 {
 "version":1,
-"updated":"2027-01-01T07:09:38Z",
-"runs":60,
+"updated":"2027-01-01T19:59:16Z",
+"runs":61,
 "note":"Bonaire property listings. Updated every 6 hours by update.py (GitHub Actions).",
 "sources":{
 "SB":{
 "name":"Sunbelt Realty",
 "ok":false,
 "found":57,
-"checked":"2027-01-01T07:09:38Z",
+"checked":"2027-01-01T19:59:16Z",
 "msg":"the website refuses automatic reading (HTTP 403); kept the listings from the last successful check",
 "last_ok":"2026-12-08T12:00:00Z",
 "site":"https://www.sunbeltbonaire.com/en/for-sale"
@@ -16,69 +16,69 @@
 "RM":{
 "name":"7th Heaven Properties",
 "site":"https://www.7thheavenproperties.com/real-estate/bonaire/",
-"checked":"2027-01-01T07:09:38Z",
+"checked":"2027-01-01T19:59:16Z",
 "ok":true,
-"found":58,
-"added":0,
-"removed":2,
+"found":59,
+"added":1,
+"removed":0,
 "changed":0,
-"msg":"58 listings on 7 page(s)",
-"last_ok":"2027-01-01T07:09:38Z"
+"msg":"59 listings on 7 page(s)",
+"last_ok":"2027-01-01T19:59:16Z"
 },
 "HT":{
 "name":"Harbourtown Real Estate",
 "site":"https://harbourtownbonaire.com/te-koop",
-"checked":"2027-01-01T07:09:38Z",
+"checked":"2027-01-01T19:59:16Z",
 "ok":true,
 "found":24,
 "added":0,
-"removed":1,
+"removed":0,
 "changed":0,
-"msg":"24 listings on 3 page(s), 8 marked sold",
-"last_ok":"2027-01-01T07:09:38Z"
+"msg":"23 listings on 3 page(s), 9 marked sold",
+"last_ok":"2027-01-01T19:59:16Z"
 },
 "BR":{
 "name":"Bonaire Real Estate Group",
 "site":"https://bonairerealestategroup.com/listings-for-sale/",
-"checked":"2027-01-01T07:09:38Z",
-"ok":true,
+"checked":"2027-01-01T19:59:16Z",
+"ok":false,
 "found":31,
 "added":0,
 "removed":0,
 "changed":0,
-"msg":"31 listings on 3 page(s)",
+"msg":"could not read the website (URLError: <urlopen error [Errno 101] Network is unreachable>); kept previous listings",
 "last_ok":"2027-01-01T07:09:38Z"
 },
 "QV":{
 "name":"Qvillas",
 "site":"https://www.qvillas.com/en/for-sale",
-"checked":"2027-01-01T07:09:38Z",
+"checked":"2027-01-01T19:59:16Z",
 "ok":true,
 "found":30,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"31 listings on 2 page(s), 1 marked sold",
-"last_ok":"2027-01-01T07:09:38Z"
+"last_ok":"2027-01-01T19:59:16Z"
 },
 "LX":{
 "name":"Lux Realty Bonaire (on Second Home)",
 "site":"https://www.secondhome.nl/en/makelaar/lux-realty-bonaire",
-"checked":"2027-01-01T07:09:38Z",
+"checked":"2027-01-01T19:59:16Z",
 "ok":true,
 "found":4,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"4 listings on 2 page(s)",
-"last_ok":"2027-01-01T07:09:38Z"
+"last_ok":"2027-01-01T19:59:16Z"
 },
 "PV":{
 "name":"Private seller (on Second Home)",
 "site":"",
-"checked":"2027-01-01T07:09:38Z",
+"checked":"2027-01-01T19:59:16Z",
 "ok":true,
-"last_ok":"2027-01-01T07:09:38Z",
+"last_ok":"2027-01-01T19:59:16Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -87,9 +87,9 @@
 "SW":{
 "name":"Sunwise Bonaire",
 "site":"https://sunwisebonaire.com/blog/homes-for-sale-bonaire-find-your-dream-property",
-"checked":"2027-01-01T07:09:38Z",
+"checked":"2027-01-01T19:59:16Z",
 "ok":true,
-"last_ok":"2027-01-01T07:09:38Z",
+"last_ok":"2027-01-01T19:59:16Z",
 "found":1,
 "added":0,
 "removed":0,
@@ -98,26 +98,26 @@
 "RX":{
 "name":"RE/MAX Paradise Homes",
 "site":"https://www.bonairehomes.com/listings?ListingClass=-1&TransactionTypeUID=261",
-"checked":"2027-01-01T07:09:38Z",
+"checked":"2027-01-01T19:59:16Z",
 "ok":true,
 "found":6,
 "added":0,
-"removed":1,
+"removed":0,
 "changed":0,
-"msg":"6 listings on 3 page(s), 4 marked sold (+55 also listed by 7th Heaven Properties, shown there)",
-"last_ok":"2027-01-01T07:09:38Z"
+"msg":"5 listings on 3 page(s), 4 marked sold (+56 also listed by 7th Heaven Properties, shown there)",
+"last_ok":"2027-01-01T19:59:16Z"
 },
 "CH":{
 "name":"Caribbean Homes Bonaire",
 "site":"https://caribbeanhomesbonaire.com/nl/te-koop/",
-"checked":"2027-01-01T07:09:38Z",
+"checked":"2027-01-01T19:59:16Z",
 "ok":true,
 "found":38,
 "added":0,
 "removed":0,
 "changed":0,
 "msg":"38 listings on 5 page(s), 14 marked sold",
-"last_ok":"2027-01-01T07:09:38Z"
+"last_ok":"2027-01-01T19:59:16Z"
 }
 },
 "listings":[
@@ -2244,6 +2244,36 @@
 },
 {
 "src":"RM",
+"title":"2 Bedroom Ocean-View Townhouse for Sale, Lighthouse Beach Resort, Belnem, Bonaire",
+"note":"",
+"area":"bel",
+"price":495000,
+"cur":"$",
+"status":"a",
+"kind":"h",
+"beds":2,
+"baths":2,
+"size":"plot 120 m²",
+"url":"https://www.7thheavenproperties.com/real-estate/bonaire/lighthouse-beach-resort-townhouse-for-sale-900171013-35/",
+"listed":"2027-01-01",
+"dq":"f",
+"hid":0,
+"photo":"https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_88a0a8bc-142c-4de3-a937-1962ea7b4b96.jpeg",
+"seen":"2027-01-01T19:59:16Z",
+"was":null,
+"chg":null,
+"miss":0,
+"gal":"2027-01-01",
+"photos":[
+"https://mljdb885ttsd.i.optimole.com/w:370/h:245/q:eco/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_88a0a8bc-142c-4de3-a937-1962ea7b4b96.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1152/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_8433c2d2-bdd7-48cb-8d5f-706179d7ad74.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1152/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_37ce6598-29b5-4ca5-be94-746519138881.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1152/h:600/q:mauto/rt:fill/g:ce/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2026/12/l_fbbb6898-83be-4f78-8889-a3173eb27540.jpeg",
+"https://mljdb885ttsd.i.optimole.com/w:1200/h:400/q:mauto/ig:avif/f:best/https://www.7thheavenproperties.com/wp-content/uploads/2021/05/bonaire-beach-coast.jpg"
+]
+},
+{
+"src":"RM",
 "title":"2 Bedroom Apartment 11 for Sale, Bonaire Oceanfront Apartments, Kralendijk, Bonaire",
 "note":"",
 "area":"kra",
@@ -3276,7 +3306,7 @@
 "seen":"2026-12-08T12:00:00Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "photos":[
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1123/thimg_Hato-Business-Park-render-1_800x500.jpg",
 "https://harbourtownbonaire.com/wp-content/uploads/WPL/1123/thimg_Impressie-Vogelvlucht_800x500.jpg",
@@ -5872,7 +5902,7 @@
 "seen":"2026-12-29T20:06:15Z",
 "was":null,
 "chg":null,
-"miss":0,
+"miss":1,
 "gal":"2026-12-29",
 "photos":[
 "https://cdn.gryphtech.com/userimages/90/LargeWM/L_88a0a8bc-142c-4de3-a937-1962ea7b4b96.jpg",
